@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { getIronSession } from 'iron-session';
+import { sessionOptions, SessionData } from '@/lib/session';
 import { google } from 'googleapis';
 import { v4 as uuidv4 } from 'uuid';
 
@@ -10,6 +12,12 @@ const REFRESH_TOKEN = process.env.GOOGLE_DRIVE_REFRESH_TOKEN;
 const FOLDER_ID = process.env.GOOGLE_DRIVE_FOLDER_ID;
 
 export async function POST(request: NextRequest) {
+  const res = NextResponse.json({ ok: true });
+  const session = await getIronSession<SessionData>(request, res, sessionOptions);
+  if (!session.isAdmin) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
   try {
     if (!CLIENT_ID || !CLIENT_SECRET || !REFRESH_TOKEN) {
       return NextResponse.json(

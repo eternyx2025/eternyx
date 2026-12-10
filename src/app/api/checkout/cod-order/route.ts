@@ -3,6 +3,7 @@ import { customerService } from '@/services/customerService';
 import { discountService } from '@/services/discountService';
 import { inventoryService } from '@/services/inventoryService';
 import { emailService } from '@/services/emailService';
+import { computeServerOrderTotal } from '@/lib/checkoutPricing';
 import { v4 as uuidv4 } from 'uuid';
 
 export const dynamic = 'force-dynamic';
@@ -25,6 +26,14 @@ export async function POST(request: Request) {
     const cleanName = name.trim();
     const cleanPhone = phone ? String(phone).trim() : '';
 
+    // 1b. Recompute authoritative order total on the server
+    let serverPricing;
+    try {
+      serverPricing = await computeServerOrderTotal(items, discountCode);
+    } catch (priceErr: any) {
+      return Response.json({ error: priceErr.message || 'Invalid cart items' }, { status: 400 });
+    }
+
     // 2. Process / Ensure Customer Profile
     const customer = await customerService.createOrUpdate(cleanEmail, cleanName, 0, cleanPhone);
     if (!customer) {
@@ -38,7 +47,7 @@ export async function POST(request: Request) {
       customer_id: customer.id,
       customer_name: cleanName,
       customer_email: cleanEmail,
-      total: Number(total),
+      total: serverPricing.total,
       status: 'Processing',
       payment_status: 'Pending',
       payment_method: 'COD',

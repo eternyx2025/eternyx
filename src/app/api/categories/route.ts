@@ -1,4 +1,6 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
+import { getIronSession } from 'iron-session';
+import { sessionOptions, SessionData } from '@/lib/session';
 import { settingsService } from '@/services/settingsService';
 import { productService } from '@/services/productService';
 import { DEFAULT_CATEGORIES } from '@/lib/types';
@@ -28,7 +30,13 @@ export async function GET() {
   }
 }
 
-export async function POST(req: Request) {
+export async function POST(req: NextRequest) {
+  const res = NextResponse.json({ ok: true });
+  const session = await getIronSession<SessionData>(req, res, sessionOptions);
+  if (!session.isAdmin) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
   try {
     const body = await req.json();
     if (Array.isArray(body.categories)) {

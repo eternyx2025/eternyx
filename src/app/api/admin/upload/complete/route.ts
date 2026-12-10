@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { getIronSession } from 'iron-session';
+import { sessionOptions, SessionData } from '@/lib/session';
 import { google } from 'googleapis';
 
 export const dynamic = 'force-dynamic';
@@ -18,6 +20,12 @@ const getDriveClient = () => {
 };
 
 export async function POST(request: NextRequest) {
+  const res = NextResponse.json({ ok: true });
+  const session = await getIronSession<SessionData>(request, res, sessionOptions);
+  if (!session.isAdmin) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
   try {
     const body = await request.json();
     const { fileId, isVideo = true } = body;

@@ -1,3 +1,6 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { getIronSession } from 'iron-session';
+import { sessionOptions, SessionData } from '@/lib/session';
 import { google } from 'googleapis';
 import { Readable } from 'stream';
 import { v4 as uuidv4 } from 'uuid';
@@ -26,7 +29,13 @@ const getDriveClient = () => {
   return google.drive({ version: 'v3', auth: oauth2Client });
 };
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
+  const res = NextResponse.json({ ok: true });
+  const session = await getIronSession<SessionData>(request, res, sessionOptions);
+  if (!session.isAdmin) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
   try {
     const contentType = request.headers.get('content-type') || '';
     const urlObj = new URL(request.url);

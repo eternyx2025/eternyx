@@ -1,6 +1,7 @@
 import { razorpay } from '@/lib/razorpay';
 import { orderService } from '@/services/orderService';
 import { customerService } from '@/services/customerService';
+import { computeServerOrderTotal } from '@/lib/checkoutPricing';
 import { v4 as uuidv4 } from 'uuid';
 
 export const dynamic = 'force-dynamic';
@@ -14,7 +15,15 @@ export async function POST(request: Request) {
       return Response.json({ error: 'Missing required checkout fields' }, { status: 400 });
     }
 
-    // 1. Process/Ensure Customer Profile exists
+    // 1. Recompute authoritative order total on the server
+    let serverPricing;
+    try {
+      serverPricing = await computeServerOrderTotal(items, discountCode);
+    } catch (priceErr: any) {
+      return Response.json({ error: priceErr.message || 'Invalid cart items' }, { status: 400 });
+    }
+
+    // 1b. Process/Ensure Customer Profile exists
     const customer = await customerService.createOrUpdate(email, name, 0, phone); // Start with 0 spend; increment after payment confirms
     if (!customer) {
       return Response.json({ error: 'Failed to process customer profile' }, { status: 500 });
@@ -22,7 +31,7 @@ export async function POST(request: Request) {
 
     // 2. Call Razorpay API to create checkout order
     // Note: Razorpay amount must be in paise (smallest currency unit, e.g. INR 1.00 = 100 paise)
-    const amountInPaise = Math.round(Number(total) * 100);
+    const amountInPaise = Math.max(100, Math.round(serverPricing.total * 100));
     const options = {
       amount: amountInPaise,
       currency: 'INR',
@@ -41,7 +50,7 @@ export async function POST(request: Request) {
       customer_id: customer.id,
       customer_name: name.trim(),
       customer_email: email.toLowerCase().trim(),
-      total: Number(total),
+      total: serverPricing.total,
       status: 'Pending',
       payment_status: 'Pending',
       razorpay_order_id: rzpOrder.id,

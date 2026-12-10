@@ -9,8 +9,15 @@ export async function middleware(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
 
-  // Protect all /admin routes except /admin/login and auth endpoints
-  if (pathname.startsWith('/admin') && !pathname.startsWith('/admin/login') && !pathname.startsWith('/api/admin/auth')) {
+  // Protect all /api/admin/* endpoints except /api/admin/auth/*
+  if (pathname.startsWith('/api/admin') && !pathname.startsWith('/api/admin/auth')) {
+    if (!session.isAdmin) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+  }
+
+  // Protect all /admin pages except /admin/login
+  if (pathname.startsWith('/admin') && !pathname.startsWith('/admin/login')) {
     if (!session.isAdmin) {
       return NextResponse.redirect(new URL('/admin/login', request.url));
     }
@@ -25,5 +32,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/api/admin/((?!upload).*)'],
+  matcher: ['/admin/:path*', '/api/admin/:path*'],
 };
