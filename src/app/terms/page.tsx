@@ -181,7 +181,7 @@ export default function TermsPage() {
       <style>{`
         .terms-page-container {
           min-height: 100vh;
-          background: #FAF6F4;
+          background: #F2F9FF;
           color: #1A1617;
           padding: 140px 24px 80px 24px;
           display: flex;
@@ -235,7 +235,7 @@ export default function TermsPage() {
           letter-spacing: 0.08em;
           text-transform: uppercase;
           color: #7A6E6A;
-          border: 1px solid #EDE1DC;
+          border: 1px solid #DCECF9;
           border-radius: 20px;
           padding: 6px 14px;
           transition: all 0.2s ease;
@@ -247,7 +247,7 @@ export default function TermsPage() {
         .pill-link:hover {
           color: #1A1617;
           border-color: #D99458;
-          background: #FAF6F4;
+          background: #F2F9FF;
         }
 
         .terms-content-section {
@@ -257,7 +257,7 @@ export default function TermsPage() {
 
         .terms-card {
           background: #FFFFFF;
-          border: 1px solid #EDE1DC;
+          border: 1px solid #DCECF9;
           border-radius: 12px;
           padding: 48px 40px;
           box-shadow: 0 4px 20px rgba(26, 22, 23, 0.03);
@@ -320,7 +320,7 @@ export default function TermsPage() {
         }
 
         .address-box {
-          background: #FAF6F4;
+          background: #F2F9FF;
           border-left: 3px solid #D99458;
           padding: 16px 20px;
           border-radius: 0 6px 6px 0;
@@ -352,7 +352,7 @@ export default function TermsPage() {
 
         .terms-divider {
           height: 1px;
-          background: #EDE1DC;
+          background: #DCECF9;
           margin: 32px 0;
         }
 
@@ -361,7 +361,7 @@ export default function TermsPage() {
           gap: 16px;
           margin-top: 40px;
           padding-top: 24px;
-          border-top: 1px solid #EDE1DC;
+          border-top: 1px solid #DCECF9;
           flex-wrap: wrap;
         }
 
@@ -379,7 +379,7 @@ export default function TermsPage() {
 
         .terms-action-btn.primary {
           background: #1A1617;
-          color: #FAF6F4;
+          color: #F4FAFF;
           border: 1px solid #1A1617;
         }
 
@@ -389,9 +389,9 @@ export default function TermsPage() {
         }
 
         .terms-action-btn.secondary {
-          background: #FAF6F4;
+          background: #F2F9FF;
           color: #1A1617;
-          border: 1px solid #EDE1DC;
+          border: 1px solid #DCECF9;
         }
 
         .terms-action-btn.secondary:hover {

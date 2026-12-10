@@ -8,15 +8,17 @@ export async function GET() {
     const publicSettings = {
       storeName: settings.storeName || 'Eternyx Luxury Fragrances',
       email: settings.email || 'support@eternyx.com',
-      phone: settings.phone || '+1 (555) 123-4567',
+      phone: settings.phone || '+91 92796 81063',
       currency: settings.currency || 'INR',
       primaryColor: settings.primaryColor || '#d4af37',
       tagline: settings.tagline || 'The Art of Invisible Luxury',
       footerConfig: settings.footerConfig || null,
-      footerText: settings.footerText || '© 2026 Eternyx. All rights reserved.',
+      footerText: settings.footerText || '© 2026 ETERNYX. All rights reserved.',
       instagramUrl: settings.instagramUrl || '',
       facebookUrl: settings.facebookUrl || '',
       twitterUrl: settings.twitterUrl || '',
+      linkedinUrl: settings.linkedinUrl || '',
+      youtubeUrl: settings.youtubeUrl || '',
       philosophyConfig: settings.philosophyConfig || null,
       categories: settings.categories || null
     };

@@ -250,6 +250,7 @@ function CheckoutContent() {
         price: item.price,
         quantity: item.quantity,
         image: item.image,
+        ...(item.bundleItems ? { bundleItems: item.bundleItems } : {}),
       }));
 
       // 2. Call local backend endpoint to establish pending MySQL order and Razorpay order payload
@@ -495,7 +496,7 @@ function CheckoutContent() {
         <style jsx>{`
           .checkout-success-view {
             min-height: 100vh;
-            background: #FAF6F4;
+            background: #F2F9FF;
             color: #1A1617;
             display: flex;
             align-items: center;
@@ -504,7 +505,7 @@ function CheckoutContent() {
           }
           .success-card {
             background: #FFFFFF;
-            border: 1px solid #EDE1DC;
+            border: 1px solid #DCECF9;
             max-width: 480px;
             width: 100%;
             padding: 40px;
@@ -538,8 +539,8 @@ function CheckoutContent() {
             font-style: italic;
           }
           .receipt-box {
-            background: #FAF6F4;
-            border: 1px solid #EDE1DC;
+            background: #F2F9FF;
+            border: 1px solid #DCECF9;
             border-radius: 10px;
             padding: 20px;
             margin-bottom: 30px;
@@ -550,7 +551,7 @@ function CheckoutContent() {
             justify-content: space-between;
             align-items: center;
             padding: 10px 0;
-            border-bottom: 1px solid #EDE1DC;
+            border-bottom: 1px solid #DCECF9;
           }
           .receipt-line:last-child {
             border-bottom: none;
@@ -575,8 +576,8 @@ function CheckoutContent() {
             font-weight: 600;
           }
           .save-account-box {
-            background: #FAF6F4;
-            border: 1px solid #EDE1DC;
+            background: #F2F9FF;
+            border: 1px solid #DCECF9;
             border-radius: 10px;
             padding: 20px;
             text-align: left;
@@ -604,7 +605,7 @@ function CheckoutContent() {
           .input-group input {
             flex: 1;
             background: #FFFFFF;
-            border: 1px solid #EDE1DC;
+            border: 1px solid #DCECF9;
             color: #1A1617;
             padding: 10px 14px;
             font-size: 0.82rem;
@@ -616,7 +617,7 @@ function CheckoutContent() {
           }
           .input-group button {
             background: #1A1617;
-            color: #FAF6F4;
+            color: #F4FAFF;
             border: 1px solid #1A1617;
             padding: 0 20px;
             font-size: 0.75rem;
@@ -649,7 +650,7 @@ function CheckoutContent() {
           .back-store-btn {
             background: #1A1617;
             border: 1px solid #1A1617;
-            color: #FAF6F4;
+            color: #F4FAFF;
             width: 100%;
             padding: 14px;
             font-size: 0.75rem;
@@ -850,7 +851,7 @@ function CheckoutContent() {
                     <div 
                       onClick={() => setPaymentMethod('razorpay')}
                       style={{
-                        border: paymentMethod === 'razorpay' ? '1.5px solid #D99458' : '1px solid #EDE1DC',
+                        border: paymentMethod === 'razorpay' ? '1.5px solid #D99458' : '1px solid #DCECF9',
                         background: paymentMethod === 'razorpay' ? 'rgba(217, 148, 88, 0.08)' : '#FFFFFF',
                         padding: '14px 16px',
                         borderRadius: '8px',
@@ -881,7 +882,7 @@ function CheckoutContent() {
                     <div 
                       onClick={() => setPaymentMethod('cod')}
                       style={{
-                        border: paymentMethod === 'cod' ? '1.5px solid #D99458' : '1px solid #EDE1DC',
+                        border: paymentMethod === 'cod' ? '1.5px solid #D99458' : '1px solid #DCECF9',
                         background: paymentMethod === 'cod' ? 'rgba(217, 148, 88, 0.08)' : '#FFFFFF',
                         padding: '14px 16px',
                         borderRadius: '8px',
@@ -1053,7 +1054,7 @@ function CheckoutContent() {
       <style jsx>{`
         .checkout-page-wrapper {
           min-height: 100vh;
-          background-color: #FAF6F4;
+          background-color: #F2F9FF;
           width: 100%;
         }
         .checkout-container {
@@ -1068,7 +1069,7 @@ function CheckoutContent() {
           flex-direction: column;
           gap: 10px;
           margin-bottom: 28px;
-          border-bottom: 1px solid #EDE1DC;
+          border-bottom: 1px solid #DCECF9;
           padding-bottom: 20px;
         }
         .back-btn {
@@ -1117,7 +1118,7 @@ function CheckoutContent() {
           font-weight: 700;
         }
         .progress-separator {
-          color: #EDE1DC;
+          color: #DCECF9;
         }
         .checkout-grid {
           display: grid;
@@ -1132,7 +1133,7 @@ function CheckoutContent() {
         }
         .auth-card, .shipping-card, .summary-card {
           background: #FFFFFF;
-          border: 1px solid #EDE1DC;
+          border: 1px solid #DCECF9;
           padding: 26px;
           border-radius: 12px;
           box-shadow: 0 4px 20px rgba(26, 22, 23, 0.03);
@@ -1141,7 +1142,7 @@ function CheckoutContent() {
           display: flex;
           justify-content: space-between;
           align-items: center;
-          border-bottom: 1px solid #EDE1DC;
+          border-bottom: 1px solid #DCECF9;
           padding-bottom: 12px;
           margin-bottom: 18px;
           flex-wrap: wrap;
@@ -1182,8 +1183,8 @@ function CheckoutContent() {
           gap: 10px;
           font-size: 0.72rem;
           color: #1A1617;
-          background: #FAF6F4;
-          border: 1px solid #EDE1DC;
+          background: #F2F9FF;
+          border: 1px solid #DCECF9;
           padding: 4px 12px;
           border-radius: 20px;
           font-weight: 500;
@@ -1229,7 +1230,7 @@ function CheckoutContent() {
         }
         .field-group input {
           background: #FFFFFF;
-          border: 1px solid #EDE1DC;
+          border: 1px solid #DCECF9;
           color: #1A1617;
           padding: 11px 14px;
           font-size: 0.85rem;
@@ -1247,7 +1248,7 @@ function CheckoutContent() {
         .field-group input:disabled {
           opacity: 0.6;
           cursor: not-allowed;
-          background: #FAF6F4;
+          background: #F2F9FF;
         }
         .row-group {
           display: flex;
@@ -1260,8 +1261,8 @@ function CheckoutContent() {
           display: flex;
           align-items: center;
           gap: 10px;
-          background: #FAF6F4;
-          border: 1px solid #EDE1DC;
+          background: #F2F9FF;
+          border: 1px solid #DCECF9;
           padding: 12px 14px;
           border-radius: 8px;
           font-size: 0.74rem;
@@ -1271,7 +1272,7 @@ function CheckoutContent() {
         }
         .action-btn {
           background: #1A1617;
-          color: #FAF6F4;
+          color: #F4FAFF;
           border: 1px solid #1A1617;
           padding: 14px;
           font-size: 0.78rem;
@@ -1304,7 +1305,7 @@ function CheckoutContent() {
           top: 115px;
         }
         .summary-card h2 {
-          border-bottom: 1px solid #EDE1DC;
+          border-bottom: 1px solid #DCECF9;
           padding-bottom: 12px;
           margin-bottom: 18px;
         }
@@ -1322,7 +1323,7 @@ function CheckoutContent() {
           align-items: flex-start;
           gap: 12px;
           padding-bottom: 14px;
-          border-bottom: 1px solid #EDE1DC;
+          border-bottom: 1px solid #DCECF9;
         }
         .summary-item:last-child {
           border-bottom: none;
@@ -1332,10 +1333,10 @@ function CheckoutContent() {
           width: 48px;
           height: 60px;
           border-radius: 6px;
-          background: #FAF6F4;
+          background: #F2F9FF;
           overflow: hidden;
           flex-shrink: 0;
-          border: 1px solid #EDE1DC;
+          border: 1px solid #DCECF9;
         }
         .item-thumbnail img {
           width: 100%;
@@ -1380,8 +1381,8 @@ function CheckoutContent() {
         .qty-selector {
           display: flex;
           align-items: center;
-          border: 1px solid #EDE1DC;
-          background: #FAF6F4;
+          border: 1px solid #DCECF9;
+          background: #F2F9FF;
           border-radius: 6px;
           height: 24px;
           width: fit-content;
@@ -1402,7 +1403,7 @@ function CheckoutContent() {
         }
         .qty-btn:hover {
           color: #D99458;
-          background: #EDE1DC;
+          background: #DCECF9;
         }
         .qty-value {
           font-size: 0.75rem;
@@ -1441,8 +1442,8 @@ function CheckoutContent() {
         }
         .promo-box input {
           flex: 1;
-          background: #FAF6F4;
-          border: 1px solid #EDE1DC;
+          background: #F2F9FF;
+          border: 1px solid #DCECF9;
           color: #1A1617;
           padding: 9px 12px;
           font-size: 0.75rem;
@@ -1457,7 +1458,7 @@ function CheckoutContent() {
         .promo-btn {
           background: #1A1617;
           border: 1px solid #1A1617;
-          color: #FAF6F4;
+          color: #F4FAFF;
           padding: 9px 16px;
           font-size: 0.7rem;
           text-transform: uppercase;
@@ -1492,7 +1493,7 @@ function CheckoutContent() {
           font-weight: 600;
         }
         .price-breakdown {
-          border-top: 1px solid #EDE1DC;
+          border-top: 1px solid #DCECF9;
           padding-top: 16px;
           display: flex;
           flex-direction: column;
@@ -1514,7 +1515,7 @@ function CheckoutContent() {
           font-weight: 600;
         }
         .breakdown-row.total {
-          border-top: 1px solid #EDE1DC;
+          border-top: 1px solid #DCECF9;
           padding-top: 12px;
           margin-top: 4px;
           font-size: 0.88rem;
@@ -1570,13 +1571,13 @@ export default function CheckoutPage() {
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            background: #FAF6F4;
+            background: #F2F9FF;
             color: #1A1617;
           }
           .spinner {
             width: 40px;
             height: 40px;
-            border: 2px solid #EDE1DC;
+            border: 2px solid #DCECF9;
             border-top: 2px solid #D99458;
             border-radius: 50%;
             animation: spin 1s linear infinite;

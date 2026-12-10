@@ -54,7 +54,7 @@ export default function AnnouncementBar({ announcements = [] }: AnnouncementBarP
       <style jsx>{`
         .fraganote-announcement-bar {
           background: #1A1617;
-          color: #FAF6F4;
+          color: #F4FAFF;
           height: 38px;
           display: flex;
           align-items: center;
@@ -95,7 +95,7 @@ export default function AnnouncementBar({ announcements = [] }: AnnouncementBarP
           font-size: 0.8rem;
         }
         .marquee-text {
-          color: #FAF6F4;
+          color: #F4FAFF;
         }
         .coupon-pill {
           background: rgba(217, 148, 88, 0.15);

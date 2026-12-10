@@ -110,7 +110,7 @@ export default function StoryPage() {
       <style jsx>{`
         .story-container {
           min-height: 100vh;
-          background-color: #FAF6F4;
+          background-color: #F2F9FF;
           padding: 140px 50px 80px 50px;
           display: flex;
           flex-direction: column;
@@ -191,7 +191,7 @@ export default function StoryPage() {
           align-items: center;
           justify-content: center;
           background: #FFFFFF;
-          border: 1px solid #EDE1DC;
+          border: 1px solid #DCECF9;
           border-radius: 6px;
           padding: 40px;
           position: relative;
@@ -284,7 +284,7 @@ export default function StoryPage() {
           width: 12px;
           height: 12px;
           border-radius: 50%;
-          background: #FAF6F4;
+          background: #F2F9FF;
           border: 2px solid #D99458;
           z-index: 2;
           margin-top: 24px;
@@ -293,7 +293,7 @@ export default function StoryPage() {
         .node-line {
           flex: 1;
           width: 1.5px;
-          background: #EDE1DC;
+          background: #DCECF9;
           z-index: 1;
         }
 
@@ -309,7 +309,7 @@ export default function StoryPage() {
 
         .glass-card {
           background: #FFFFFF;
-          border: 1px solid #EDE1DC;
+          border: 1px solid #DCECF9;
           border-radius: 6px;
           box-shadow: 0 4px 16px rgba(26, 22, 23, 0.03);
         }

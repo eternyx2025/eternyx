@@ -435,6 +435,8 @@ export default function Navbar() {
           </div>
 
           {[
+            { href: '/combos', label: 'Combos & Bundles' },
+            { href: '/track', label: 'Track My Order' },
             { href: '/alchemy', label: 'The Alchemy' },
             { href: '/story', label: 'Our Story' },
             { href: '/bespoke', label: 'Bespoke' },

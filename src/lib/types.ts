@@ -16,6 +16,8 @@ export interface Product {
   additional_images?: string[];
   created_at?: string;
   hook?: string;
+  check_pills?: string[];
+  why_bullets?: { title: string; text: string }[];
   specs?: {
     longevity?: string;
     projection?: string;
@@ -137,6 +139,44 @@ export interface HomepageTitles {
   brandTagline: string;
 }
 
+export interface ComboItemSelection {
+  productId: string;
+  size: string;
+  quantity?: number;
+}
+
+export interface Combo {
+  id: string;
+  name: string;
+  description: string;
+  mode: 'fixed' | 'pick_any';
+  items: ComboItemSelection[];
+  pick_count: number;
+  combo_price: number;
+  compare_at_price: number;
+  badge: string | null;
+  image_url: string;
+  active: boolean;
+  position: number;
+  created_at?: string;
+}
+
+export interface HydratedComboProduct {
+  productId: string;
+  name: string;
+  price: number;
+  image_url: string;
+  volume: string;
+  size: string;
+  quantity: number;
+  inStock: boolean;
+  notes: string[];
+}
+
+export interface HydratedCombo extends Combo {
+  resolvedItems: HydratedComboProduct[];
+}
+
 export interface OrderItem {
   id?: number;
   name: string;
@@ -144,6 +184,7 @@ export interface OrderItem {
   price: number;
   quantity: number;
   image: string;
+  bundleItems?: { name: string; size: string; quantity?: number }[];
 }
 
 export interface Order {
@@ -225,7 +266,9 @@ export interface Review {
   product_name: string;
   customer: string;
   rating: number;
+  headline?: string;
   comment: string;
+  image_url?: string;
   status: string;
   created_at?: string;
   date?: string;

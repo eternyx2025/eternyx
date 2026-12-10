@@ -2,6 +2,43 @@ import { query } from '@/lib/db';
 import { Product } from '@/lib/types';
 import { v4 as uuidv4 } from 'uuid';
 
+let productColumnsEnsured = false;
+
+async function ensureProductColumns() {
+  if (productColumnsEnsured) return;
+  try {
+    const cols = await query<any[]>('SHOW COLUMNS FROM products');
+    const colNames = new Set(cols.map((c: any) => String(c.Field).toLowerCase()));
+    const additions: [string, string][] = [
+      ['rating', 'DECIMAL(3, 2) DEFAULT 4.80'],
+      ['hook', 'TEXT DEFAULT NULL'],
+      ['check_pills', 'LONGTEXT DEFAULT NULL'],
+      ['why_bullets', 'LONGTEXT DEFAULT NULL'],
+      ['fragrance_journey', 'LONGTEXT DEFAULT NULL'],
+      ['key_features', 'LONGTEXT DEFAULT NULL'],
+      ['faqs', 'LONGTEXT DEFAULT NULL'],
+    ];
+    for (const [col, def] of additions) {
+      if (!colNames.has(col)) {
+        await query(`ALTER TABLE products ADD COLUMN ${col} ${def}`);
+      }
+    }
+    productColumnsEnsured = true;
+  } catch (e) {
+    console.error('Failed to ensure product columns:', e);
+  }
+}
+
+function safeJsonParse<T>(val: any, fallback: T): T {
+  if (val === null || val === undefined || val === '') return fallback;
+  if (typeof val !== 'string') return val as T;
+  try {
+    return JSON.parse(val) as T;
+  } catch {
+    return fallback;
+  }
+}
+
 function parseProduct(p: any): Product {
   return {
     ...p,
@@ -17,17 +54,45 @@ function parseProduct(p: any): Product {
     is_bestseller: Boolean(p.is_bestseller),
     is_gifting: Boolean(p.is_gifting),
     gifting_category: p.gifting_category || '',
-    top_notes: typeof p.top_notes === 'string' ? JSON.parse(p.top_notes) : (p.top_notes || []),
-    heart_notes: typeof p.heart_notes === 'string' ? JSON.parse(p.heart_notes) : (p.heart_notes || []),
-    base_notes: typeof p.base_notes === 'string' ? JSON.parse(p.base_notes) : (p.base_notes || []),
-    sizes: typeof p.sizes === 'string' ? JSON.parse(p.sizes) : (p.sizes || []),
-    additional_images: typeof p.additional_images === 'string' ? JSON.parse(p.additional_images) : (p.additional_images || []),
+    hook: p.hook || undefined,
+    check_pills: safeJsonParse(p.check_pills, undefined),
+    why_bullets: safeJsonParse(p.why_bullets, undefined),
+    fragrance_journey: safeJsonParse(p.fragrance_journey, undefined),
+    key_features: safeJsonParse(p.key_features, undefined),
+    faqs: safeJsonParse(p.faqs, undefined),
+    top_notes: safeJsonParse(p.top_notes, []),
+    heart_notes: safeJsonParse(p.heart_notes, []),
+    base_notes: safeJsonParse(p.base_notes, []),
+    sizes: safeJsonParse(p.sizes, []),
+    additional_images: safeJsonParse(p.additional_images, []),
   };
 }
+
+const JSON_COLUMNS = new Set([
+  'top_notes',
+  'heart_notes',
+  'base_notes',
+  'sizes',
+  'additional_images',
+  'check_pills',
+  'why_bullets',
+  'fragrance_journey',
+  'key_features',
+  'faqs',
+]);
+
+const BOOLEAN_COLUMNS = new Set([
+  'visible',
+  'is_trending',
+  'is_new_launch',
+  'is_bestseller',
+  'is_gifting',
+]);
 
 export const productService = {
   getAll: async (): Promise<Product[]> => {
     try {
+      await ensureProductColumns();
       const products = await query<any[]>('SELECT * FROM products ORDER BY position ASC');
       return products.map(parseProduct);
     } catch (e) {
@@ -38,6 +103,7 @@ export const productService = {
 
   getById: async (id: string): Promise<Product | null> => {
     try {
+      await ensureProductColumns();
       const products = await query<any[]>('SELECT * FROM products WHERE id = ?', [id]);
       if (products.length === 0) return null;
       return parseProduct(products[0]);
@@ -50,34 +116,47 @@ export const productService = {
   create: async (data: Omit<Product, 'id' | 'position' | 'created_at'>): Promise<Product | null> => {
     const id = uuidv4();
     try {
+      await ensureProductColumns();
       const countRes = await query<any[]>('SELECT COUNT(*) as count FROM products');
       const position = countRes[0].count;
-      
-      const top = JSON.stringify(data.top_notes || []);
-      const heart = JSON.stringify(data.heart_notes || []);
-      const base = JSON.stringify(data.base_notes || []);
-      const sizes = JSON.stringify(data.sizes || []);
-      const additionalImages = JSON.stringify(data.additional_images || []);
 
       await query(
-        `INSERT INTO products (id, name, description, price, category, volume, image_url, position, visible, badge, top_notes, heart_notes, base_notes, sizes, additional_images)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO products (
+          id, name, description, price, compare_at_price, rating, category, gender, note_profile, volume,
+          image_url, position, visible, badge, is_bestseller, is_new_launch, is_trending, is_gifting,
+          top_notes, heart_notes, base_notes, sizes, additional_images,
+          hook, check_pills, why_bullets, fragrance_journey, key_features, faqs
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
           id,
           data.name,
-          data.description,
+          data.description || '',
           data.price,
+          data.compare_at_price ?? null,
+          data.rating ?? 4.8,
           data.category,
-          data.volume,
+          data.gender || 'UNISEX',
+          data.note_profile || null,
+          data.volume || '100 ml',
           data.image_url,
           position,
           data.visible ? 1 : 0,
           data.badge || null,
-          top,
-          heart,
-          base,
-          sizes,
-          additionalImages
+          data.is_bestseller ? 1 : 0,
+          data.is_new_launch ? 1 : 0,
+          data.is_trending ? 1 : 0,
+          data.is_gifting ? 1 : 0,
+          JSON.stringify(data.top_notes || []),
+          JSON.stringify(data.heart_notes || []),
+          JSON.stringify(data.base_notes || []),
+          JSON.stringify(data.sizes || []),
+          JSON.stringify(data.additional_images || []),
+          data.hook || null,
+          data.check_pills ? JSON.stringify(data.check_pills) : null,
+          data.why_bullets ? JSON.stringify(data.why_bullets) : null,
+          data.fragrance_journey ? JSON.stringify(data.fragrance_journey) : null,
+          data.key_features ? JSON.stringify(data.key_features) : null,
+          data.faqs ? JSON.stringify(data.faqs) : null,
         ]
       );
       return await productService.getById(id);
@@ -88,24 +167,31 @@ export const productService = {
   },
 
   update: async (id: string, data: Partial<Product>): Promise<Product | null> => {
+    await ensureProductColumns();
     const fields: string[] = [];
     const values: any[] = [];
-    
+
     for (const [key, rawValue] of Object.entries(data)) {
       if (key !== 'id' && key !== 'created_at' && rawValue !== undefined) {
         fields.push(`${key} = ?`);
-        if (key === 'visible' || ['is_trending', 'is_new_launch', 'is_bestseller', 'is_gifting'].includes(key)) {
+        if (BOOLEAN_COLUMNS.has(key)) {
           values.push(rawValue ? 1 : 0);
-        } else if (['top_notes', 'heart_notes', 'base_notes', 'sizes', 'additional_images'].includes(key)) {
-          values.push(Array.isArray(rawValue) ? JSON.stringify(rawValue) : (typeof rawValue === 'string' ? rawValue : '[]'));
-        } else if (rawValue === '' && ['badge', 'description', 'volume'].includes(key)) {
+        } else if (JSON_COLUMNS.has(key)) {
+          if (rawValue === null) {
+            values.push(null);
+          } else if (typeof rawValue === 'string') {
+            values.push(rawValue);
+          } else {
+            values.push(JSON.stringify(rawValue));
+          }
+        } else if (rawValue === '' && ['badge', 'description', 'volume', 'hook', 'note_profile'].includes(key)) {
           values.push(null);
         } else {
           values.push(rawValue ?? null);
         }
       }
     }
-    
+
     if (fields.length > 0) {
       values.push(id);
       try {
@@ -115,7 +201,7 @@ export const productService = {
         return null;
       }
     }
-    
+
     return await productService.getById(id);
   },
 

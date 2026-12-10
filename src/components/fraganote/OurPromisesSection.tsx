@@ -18,27 +18,6 @@ export default function OurPromisesSection({
   const repeatCount = Math.max(2, Math.ceil(10 / promises.length));
   const loopList = Array.from({ length: repeatCount }, () => promises).flat();
 
-  const renderBadge = (promise: HomepagePromise, idx: number, prefix: string) => {
-    const iconSrc = promise.iconUrl ? formatImageUrl(promise.iconUrl) : '';
-    return (
-      <div key={`${prefix}-${promise.id || idx}-${idx}`} className="promise-badge-item">
-        <div className="promise-circle">
-          {iconSrc ? (
-            <img
-              src={iconSrc}
-              alt={promise.title}
-              className="promise-icon-img"
-              referrerPolicy="no-referrer"
-            />
-          ) : (
-            <span className="promise-seal-text">{promise.title}</span>
-          )}
-        </div>
-        <span className="promise-label">{promise.title}</span>
-      </div>
-    );
-  };
-
   return (
     <section className="fraganote-promises-section">
       <div className="container">
@@ -47,18 +26,56 @@ export default function OurPromisesSection({
 
       <div className="promises-marquee-wrapper">
         <div className="promises-marquee-group">
-          {loopList.map((promise, idx) => renderBadge(promise, idx, 'g1'))}
+          {loopList.map((promise, idx) => {
+            const iconSrc = promise.iconUrl ? formatImageUrl(promise.iconUrl) : '';
+            return (
+              <div key={`g1-${promise.id || idx}-${idx}`} className="promise-badge-item">
+                <div className="promise-circle">
+                  {iconSrc ? (
+                    <img
+                      src={iconSrc}
+                      alt={promise.title}
+                      className="promise-icon-img"
+                      referrerPolicy="no-referrer"
+                    />
+                  ) : (
+                    <span className="promise-seal-text">{promise.title}</span>
+                  )}
+                </div>
+                <span className="promise-label">{promise.title}</span>
+              </div>
+            );
+          })}
         </div>
         <div className="promises-marquee-group" aria-hidden="true">
-          {loopList.map((promise, idx) => renderBadge(promise, idx, 'g2'))}
+          {loopList.map((promise, idx) => {
+            const iconSrc = promise.iconUrl ? formatImageUrl(promise.iconUrl) : '';
+            return (
+              <div key={`g2-${promise.id || idx}-${idx}`} className="promise-badge-item">
+                <div className="promise-circle">
+                  {iconSrc ? (
+                    <img
+                      src={iconSrc}
+                      alt={promise.title}
+                      className="promise-icon-img"
+                      referrerPolicy="no-referrer"
+                    />
+                  ) : (
+                    <span className="promise-seal-text">{promise.title}</span>
+                  )}
+                </div>
+                <span className="promise-label">{promise.title}</span>
+              </div>
+            );
+          })}
         </div>
       </div>
 
       <style jsx>{`
         .fraganote-promises-section {
-          background: #FAF6F4;
+          background: #F2F9FF;
           padding: 60px 0 50px 0;
-          border-top: 1px solid #EDE1DC;
+          border-top: 1px solid #DCECF9;
           overflow: hidden;
         }
         .container {

@@ -6,6 +6,7 @@ import { DragDropContext, Droppable, Draggable, DropResult } from '@hello-pangea
 import { Product, DEFAULT_CATEGORIES } from '@/lib/types';
 import Image from 'next/image';
 import { compressImage } from '@/lib/compressImage';
+import richProducts from '@/data/products.json';
 
 export default function ProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -20,6 +21,7 @@ export default function ProductsPage() {
   const [formDescription, setFormDescription] = useState('');
   const [formPrice, setFormPrice] = useState(180);
   const [formComparePrice, setFormComparePrice] = useState<number | ''>('');
+  const [formRating, setFormRating] = useState<number>(4.8);
   const [formCategory, setFormCategory] = useState('MENS');
   const [formGender, setFormGender] = useState('UNISEX');
   const [formNoteProfile, setFormNoteProfile] = useState('');
@@ -32,6 +34,20 @@ export default function ProductsPage() {
   const [formIsNewLaunch, setFormIsNewLaunch] = useState(false);
   const [formIsTrending, setFormIsTrending] = useState(false);
   const [formIsGifting, setFormIsGifting] = useState(false);
+
+  // Rich Product Page Fields
+  const [formHook, setFormHook] = useState('');
+  const [formTopNotes, setFormTopNotes] = useState('');
+  const [formHeartNotes, setFormHeartNotes] = useState('');
+  const [formBaseNotes, setFormBaseNotes] = useState('');
+  const [formSizes, setFormSizes] = useState<{ size: string; stock: number }[]>([{ size: '100ml', stock: 50 }]);
+  const [formCheckPills, setFormCheckPills] = useState('');
+  const [formWhyBullets, setFormWhyBullets] = useState<{ title: string; text: string }[]>([]);
+  const [formJourneyOpening, setFormJourneyOpening] = useState('');
+  const [formJourneyHeart, setFormJourneyHeart] = useState('');
+  const [formJourneyDryDown, setFormJourneyDryDown] = useState('');
+  const [formSpecsList, setFormSpecsList] = useState<{ key: string; value: string }[]>([]);
+  const [formFaqs, setFormFaqs] = useState<{ question: string; answer: string }[]>([]);
 
   const [uploading, setUploading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -125,11 +141,43 @@ export default function ProductsPage() {
 
   const openDrawer = (product: Product | null = null) => {
     if (product) {
+      const richFallback = (richProducts as any[]).find(
+        (rp) => rp.name?.toLowerCase() === product.name?.toLowerCase()
+      );
+      const effectiveTopNotes =
+        Array.isArray(product.top_notes) && product.top_notes.length > 0
+          ? product.top_notes
+          : richFallback?.scent_notes?.top || [];
+      const effectiveHeartNotes =
+        Array.isArray(product.heart_notes) && product.heart_notes.length > 0
+          ? product.heart_notes
+          : richFallback?.scent_notes?.mid || [];
+      const effectiveBaseNotes =
+        Array.isArray(product.base_notes) && product.base_notes.length > 0
+          ? product.base_notes
+          : richFallback?.scent_notes?.base || [];
+      const effectiveJourney =
+        product.fragrance_journey &&
+        (product.fragrance_journey.opening || product.fragrance_journey.heart || product.fragrance_journey.dry_down)
+          ? product.fragrance_journey
+          : richFallback?.fragrance_journey;
+      const effectiveSpecs =
+        product.key_features !== undefined && product.key_features !== null
+          ? product.key_features
+          : richFallback?.key_features;
+      const effectiveFaqs =
+        product.faqs !== undefined && product.faqs !== null
+          ? product.faqs
+          : Array.isArray(richFallback?.faqs)
+          ? richFallback.faqs
+          : [];
+
       setEditingProduct(product);
       setFormName(product.name);
       setFormDescription(product.description || '');
       setFormPrice(product.price);
       setFormComparePrice(product.compare_at_price ?? '');
+      setFormRating(product.rating ?? 4.8);
       setFormCategory((product.category || 'MENS').toUpperCase().trim());
       setFormGender(product.gender || 'UNISEX');
       setFormNoteProfile(product.note_profile || '');
@@ -142,12 +190,33 @@ export default function ProductsPage() {
       setFormIsNewLaunch(Boolean(product.is_new_launch));
       setFormIsTrending(Boolean(product.is_trending));
       setFormIsGifting(Boolean(product.is_gifting));
+      setFormHook(product.hook ?? richFallback?.hook ?? '');
+      setFormTopNotes(Array.isArray(effectiveTopNotes) ? effectiveTopNotes.join(', ') : '');
+      setFormHeartNotes(Array.isArray(effectiveHeartNotes) ? effectiveHeartNotes.join(', ') : '');
+      setFormBaseNotes(Array.isArray(effectiveBaseNotes) ? effectiveBaseNotes.join(', ') : '');
+      setFormSizes(
+        Array.isArray(product.sizes) && product.sizes.length > 0
+          ? product.sizes
+          : [{ size: product.volume || '100ml', stock: 50 }]
+      );
+      setFormCheckPills(Array.isArray(product.check_pills) ? product.check_pills.join(', ') : '');
+      setFormWhyBullets(Array.isArray(product.why_bullets) ? product.why_bullets : []);
+      setFormJourneyOpening(effectiveJourney?.opening || '');
+      setFormJourneyHeart(effectiveJourney?.heart || '');
+      setFormJourneyDryDown(effectiveJourney?.dry_down || '');
+      setFormSpecsList(
+        effectiveSpecs && typeof effectiveSpecs === 'object'
+          ? Object.entries(effectiveSpecs).map(([k, v]) => ({ key: k, value: String(v) }))
+          : []
+      );
+      setFormFaqs(Array.isArray(effectiveFaqs) ? effectiveFaqs : []);
     } else {
       setEditingProduct(null);
       setFormName('');
       setFormDescription('');
       setFormPrice(180);
       setFormComparePrice('');
+      setFormRating(4.8);
       setFormCategory(categories[0] || 'MENS');
       setFormGender('UNISEX');
       setFormNoteProfile('');
@@ -160,6 +229,18 @@ export default function ProductsPage() {
       setFormIsNewLaunch(false);
       setFormIsTrending(false);
       setFormIsGifting(false);
+      setFormHook('');
+      setFormTopNotes('');
+      setFormHeartNotes('');
+      setFormBaseNotes('');
+      setFormSizes([{ size: '100ml', stock: 50 }]);
+      setFormCheckPills('');
+      setFormWhyBullets([]);
+      setFormJourneyOpening('');
+      setFormJourneyHeart('');
+      setFormJourneyDryDown('');
+      setFormSpecsList([]);
+      setFormFaqs([]);
     }
     setIsDrawerOpen(true);
   };
@@ -237,11 +318,28 @@ export default function ProductsPage() {
     }
 
     setSubmitting(true);
+    const parseCsv = (val: string) =>
+      val
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+    const specsRecord: Record<string, string> = {};
+    formSpecsList.forEach((row) => {
+      if (row.key.trim() && row.value.trim()) {
+        specsRecord[row.key.trim()] = row.value.trim();
+      }
+    });
+
+    const hasJourney =
+      formJourneyOpening.trim() || formJourneyHeart.trim() || formJourneyDryDown.trim();
+
     const payload = {
       name: formName,
       description: formDescription,
       price: Number(formPrice),
       compare_at_price: formComparePrice !== '' ? Number(formComparePrice) : null,
+      rating: Number(formRating) || 4.8,
       category: formCategory,
       gender: formGender,
       note_profile: formNoteProfile.trim() || null,
@@ -254,6 +352,29 @@ export default function ProductsPage() {
       is_new_launch: formIsNewLaunch,
       is_trending: formIsTrending,
       is_gifting: formIsGifting,
+      hook: formHook.trim() || null,
+      top_notes: parseCsv(formTopNotes),
+      heart_notes: parseCsv(formHeartNotes),
+      base_notes: parseCsv(formBaseNotes),
+      sizes: formSizes.filter((s) => s.size.trim()),
+      check_pills: formCheckPills.trim() ? parseCsv(formCheckPills) : null,
+      why_bullets:
+        formWhyBullets.filter((b) => b.title.trim() || b.text.trim()).length > 0
+          ? formWhyBullets.filter((b) => b.title.trim() || b.text.trim())
+          : null,
+      fragrance_journey: hasJourney
+        ? {
+            opening: formJourneyOpening.trim(),
+            heart: formJourneyHeart.trim(),
+            dry_down: formJourneyDryDown.trim(),
+          }
+        : null,
+      key_features: editingProduct || Object.keys(specsRecord).length > 0 ? specsRecord : null,
+      faqs: editingProduct
+        ? formFaqs.filter((f) => f.question.trim() && f.answer.trim())
+        : formFaqs.filter((f) => f.question.trim() && f.answer.trim()).length > 0
+        ? formFaqs.filter((f) => f.question.trim() && f.answer.trim())
+        : null,
     };
 
     try {
@@ -451,6 +572,19 @@ export default function ProductsPage() {
               </div>
             </div>
 
+            <div className="form-group">
+              <label>Default Star Rating (shown when product has 0 reviews)</label>
+              <input
+                type="number"
+                step="0.1"
+                min="1"
+                max="5"
+                value={formRating}
+                onChange={(e) => setFormRating(Number(e.target.value))}
+                placeholder="4.8"
+              />
+            </div>
+
             <div className="form-row">
               <div className="form-group">
                 <label>Gender Tag</label>
@@ -528,6 +662,291 @@ export default function ProductsPage() {
                 placeholder="Fragrance description..."
                 rows={4}
               />
+            </div>
+
+            <div className="form-group">
+              <label>Short Hook / Product Subtitle</label>
+              <input
+                type="text"
+                value={formHook}
+                onChange={(e) => setFormHook(e.target.value)}
+                placeholder="e.g. Charisma you can wear — vibrant citrus, warm spice, rich leather."
+              />
+            </div>
+
+            <div className="form-group">
+              <label>Top Notes (comma-separated)</label>
+              <input
+                type="text"
+                value={formTopNotes}
+                onChange={(e) => setFormTopNotes(e.target.value)}
+                placeholder="e.g. Blood Mandarin, Grapefruit, Mint"
+              />
+            </div>
+
+            <div className="form-row">
+              <div className="form-group">
+                <label>Heart Notes (comma-separated)</label>
+                <input
+                  type="text"
+                  value={formHeartNotes}
+                  onChange={(e) => setFormHeartNotes(e.target.value)}
+                  placeholder="e.g. Cinnamon, Rose, Spices"
+                />
+              </div>
+              <div className="form-group">
+                <label>Base Notes (comma-separated)</label>
+                <input
+                  type="text"
+                  value={formBaseNotes}
+                  onChange={(e) => setFormBaseNotes(e.target.value)}
+                  placeholder="e.g. Leather, Amber, Woody Notes"
+                />
+              </div>
+            </div>
+
+            <div className="form-group">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
+                <label style={{ margin: 0 }}>Available Sizes &amp; Stock</label>
+                <button
+                  type="button"
+                  onClick={() => setFormSizes((prev) => [...prev, { size: '50ml', stock: 25 }])}
+                  style={{ background: 'none', border: '1px solid rgba(212,175,55,0.45)', color: '#d4af37', borderRadius: '4px', padding: '3px 8px', fontSize: '0.72rem', cursor: 'pointer' }}
+                >
+                  + Add Size
+                </button>
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                {formSizes.map((sz, idx) => (
+                  <div key={idx} style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                    <input
+                      type="text"
+                      value={sz.size}
+                      onChange={(e) =>
+                        setFormSizes((prev) =>
+                          prev.map((item, i) => (i === idx ? { ...item, size: e.target.value } : item))
+                        )
+                      }
+                      placeholder="100ml"
+                      style={{ flex: 1 }}
+                    />
+                    <input
+                      type="number"
+                      value={sz.stock}
+                      onChange={(e) =>
+                        setFormSizes((prev) =>
+                          prev.map((item, i) => (i === idx ? { ...item, stock: Number(e.target.value) } : item))
+                        )
+                      }
+                      placeholder="Stock"
+                      style={{ width: '90px' }}
+                    />
+                    {formSizes.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => setFormSizes((prev) => prev.filter((_, i) => i !== idx))}
+                        style={{ background: 'rgba(239,68,68,0.12)', border: '1px solid rgba(239,68,68,0.3)', color: '#f87171', borderRadius: '4px', padding: '6px 10px', cursor: 'pointer' }}
+                      >
+                        ✕
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="form-group">
+              <label>
+                Product Check Pills Override (optional, comma-separated)
+              </label>
+              <input
+                type="text"
+                value={formCheckPills}
+                onChange={(e) => setFormCheckPills(e.target.value)}
+                placeholder="Leave blank to use Store Settings → Product Page defaults"
+              />
+            </div>
+
+            <div className="form-group">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
+                <label style={{ margin: 0 }}>Custom &quot;Why Choose&quot; Bullets (optional override)</label>
+                <button
+                  type="button"
+                  onClick={() => setFormWhyBullets((prev) => [...prev, { title: '', text: '' }])}
+                  style={{ background: 'none', border: '1px solid rgba(212,175,55,0.45)', color: '#d4af37', borderRadius: '4px', padding: '3px 8px', fontSize: '0.72rem', cursor: 'pointer' }}
+                >
+                  + Add Bullet
+                </button>
+              </div>
+              {formWhyBullets.map((b, idx) => (
+                <div key={idx} style={{ display: 'flex', gap: '6px', marginBottom: '6px', alignItems: 'center' }}>
+                  <input
+                    type="text"
+                    value={b.title}
+                    onChange={(e) =>
+                      setFormWhyBullets((prev) =>
+                        prev.map((it, i) => (i === idx ? { ...it, title: e.target.value } : it))
+                      )
+                    }
+                    placeholder="Bold title"
+                    style={{ width: '38%' }}
+                  />
+                  <input
+                    type="text"
+                    value={b.text}
+                    onChange={(e) =>
+                      setFormWhyBullets((prev) =>
+                        prev.map((it, i) => (i === idx ? { ...it, text: e.target.value } : it))
+                      )
+                    }
+                    placeholder="Detail description"
+                    style={{ flex: 1 }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setFormWhyBullets((prev) => prev.filter((_, i) => i !== idx))}
+                    style={{ background: 'rgba(239,68,68,0.12)', border: '1px solid rgba(239,68,68,0.3)', color: '#f87171', borderRadius: '4px', padding: '6px 9px', cursor: 'pointer' }}
+                  >
+                    ✕
+                  </button>
+                </div>
+              ))}
+            </div>
+
+            <div className="form-group">
+              <label>Scent Journey (0–30 Min / 30m–3h / 3h+ Dry Down)</label>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <input
+                  type="text"
+                  value={formJourneyOpening}
+                  onChange={(e) => setFormJourneyOpening(e.target.value)}
+                  placeholder="0–30 MIN (Opening notes impression)"
+                />
+                <input
+                  type="text"
+                  value={formJourneyHeart}
+                  onChange={(e) => setFormJourneyHeart(e.target.value)}
+                  placeholder="30 MIN–3 HRS (Heart accord evolution)"
+                />
+                <input
+                  type="text"
+                  value={formJourneyDryDown}
+                  onChange={(e) => setFormJourneyDryDown(e.target.value)}
+                  placeholder="3 HRS+ (Dry down & sillage)"
+                />
+              </div>
+            </div>
+
+            <div className="form-group">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
+                <label style={{ margin: 0 }}>Specifications (Key / Value)</label>
+                <button
+                  type="button"
+                  onClick={() => setFormSpecsList((prev) => [...prev, { key: '', value: '' }])}
+                  style={{ background: 'none', border: '1px solid rgba(212,175,55,0.45)', color: '#d4af37', borderRadius: '4px', padding: '3px 8px', fontSize: '0.72rem', cursor: 'pointer' }}
+                >
+                  + Add Spec
+                </button>
+              </div>
+              {formSpecsList.map((row, idx) => (
+                <div key={idx} style={{ display: 'flex', gap: '6px', marginBottom: '6px', alignItems: 'center' }}>
+                  <input
+                    type="text"
+                    value={row.key}
+                    onChange={(e) =>
+                      setFormSpecsList((prev) =>
+                        prev.map((it, i) => (i === idx ? { ...it, key: e.target.value } : it))
+                      )
+                    }
+                    placeholder="e.g. Concentration"
+                    style={{ width: '40%' }}
+                  />
+                  <input
+                    type="text"
+                    value={row.value}
+                    onChange={(e) =>
+                      setFormSpecsList((prev) =>
+                        prev.map((it, i) => (i === idx ? { ...it, value: e.target.value } : it))
+                      )
+                    }
+                    placeholder="e.g. 25% Extrait"
+                    style={{ flex: 1 }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setFormSpecsList((prev) => prev.filter((_, i) => i !== idx))}
+                    style={{ background: 'rgba(239,68,68,0.12)', border: '1px solid rgba(239,68,68,0.3)', color: '#f87171', borderRadius: '4px', padding: '6px 9px', cursor: 'pointer' }}
+                  >
+                    ✕
+                  </button>
+                </div>
+              ))}
+            </div>
+
+            <div className="form-group">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px', gap: '8px', flexWrap: 'wrap' }}>
+                <label style={{ margin: 0 }}>Product FAQs (Edit, Remove or Add)</label>
+                <div style={{ display: 'flex', gap: '6px' }}>
+                  {formFaqs.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setFormFaqs([])}
+                      style={{ background: 'none', border: '1px solid rgba(239,68,68,0.35)', color: '#f87171', borderRadius: '4px', padding: '3px 8px', fontSize: '0.7rem', cursor: 'pointer' }}
+                    >
+                      Clear All
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setFormFaqs((prev) => [...prev, { question: '', answer: '' }])}
+                    style={{ background: 'none', border: '1px solid rgba(212,175,55,0.45)', color: '#d4af37', borderRadius: '4px', padding: '3px 8px', fontSize: '0.72rem', cursor: 'pointer' }}
+                  >
+                    + Add FAQ
+                  </button>
+                </div>
+              </div>
+              {formFaqs.map((faq, idx) => (
+                <div key={idx} style={{ border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', padding: '10px', marginBottom: '8px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                  <div style={{ display: 'flex', gap: '6px' }}>
+                    <input
+                      type="text"
+                      value={faq.question}
+                      onChange={(e) =>
+                        setFormFaqs((prev) =>
+                          prev.map((it, i) => (i === idx ? { ...it, question: e.target.value } : it))
+                        )
+                      }
+                      placeholder="Question"
+                      style={{ flex: 1 }}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setFormFaqs((prev) => prev.filter((_, i) => i !== idx))}
+                      style={{ background: 'rgba(239,68,68,0.12)', border: '1px solid rgba(239,68,68,0.3)', color: '#f87171', borderRadius: '4px', padding: '4px 9px', cursor: 'pointer' }}
+                    >
+                      ✕
+                    </button>
+                  </div>
+                  <textarea
+                    rows={2}
+                    value={faq.answer}
+                    onChange={(e) =>
+                      setFormFaqs((prev) =>
+                        prev.map((it, i) => (i === idx ? { ...it, answer: e.target.value } : it))
+                      )
+                    }
+                    placeholder="Answer"
+                  />
+                </div>
+              ))}
+            </div>
+
+            <div style={{ fontSize: '0.76rem', color: 'rgba(255,255,255,0.55)', padding: '10px 12px', background: 'rgba(212,175,55,0.08)', border: '1px solid rgba(212,175,55,0.2)', borderRadius: '6px' }}>
+              Global product page badges, countdown timer, dispatch details, policies &amp; offer tickets can be edited in{' '}
+              <Link href="/admin/settings?tab=Product+Page" style={{ color: '#d4af37', textDecoration: 'underline' }}>
+                Store Settings → Product Page
+              </Link>
+              .
             </div>
 
             <div className="form-group">

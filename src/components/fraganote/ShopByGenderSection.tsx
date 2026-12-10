@@ -72,7 +72,7 @@ export default function ShopByGenderSection({
 
       <style jsx>{`
         .fraganote-gender-section {
-          background: #FAF6F4;
+          background: #F2F9FF;
           padding: 50px 0;
         }
         .container {
@@ -117,7 +117,7 @@ export default function ShopByGenderSection({
         }
         .gender-tab.active {
           background: #1A1617;
-          color: #FAF6F4;
+          color: #F4FAFF;
           border-color: #1A1617;
         }
         .products-grid {

@@ -181,7 +181,7 @@ export default function ContactPage() {
       <style jsx>{`
         .contact-container {
           min-height: 100vh;
-          background-color: #FAF6F4;
+          background-color: #F2F9FF;
           padding: 140px 50px 80px 50px;
           display: flex;
           flex-direction: column;
@@ -241,7 +241,7 @@ export default function ContactPage() {
 
         .glass-card {
           background: #FFFFFF;
-          border: 1px solid #EDE1DC;
+          border: 1px solid #DCECF9;
           border-radius: 6px;
           box-shadow: 0 4px 16px rgba(26, 22, 23, 0.03);
         }
@@ -288,7 +288,7 @@ export default function ContactPage() {
         .form-group select,
         .form-group textarea {
           background: #FFFFFF;
-          border: 1.5px solid #EDE1DC;
+          border: 1.5px solid #DCECF9;
           padding: 11px 14px;
           color: #1A1617;
           font-size: 0.88rem;
@@ -313,7 +313,7 @@ export default function ContactPage() {
         .submit-btn {
           margin-top: 10px;
           background: #1A1617;
-          color: #FAF6F4;
+          color: #F4FAFF;
           border: none;
           padding: 13px;
           font-size: 0.82rem;
@@ -365,8 +365,8 @@ export default function ContactPage() {
         }
 
         .reset-btn {
-          background: #FAF6F4;
-          border: 1px solid #EDE1DC;
+          background: #F2F9FF;
+          border: 1px solid #DCECF9;
           color: #1A1617;
           padding: 10px 20px;
           font-size: 0.78rem;
@@ -435,7 +435,7 @@ export default function ContactPage() {
           display: flex;
           flex-direction: column;
           gap: 12px;
-          border-top: 1px solid #EDE1DC;
+          border-top: 1px solid #DCECF9;
           padding-top: 16px;
         }
 

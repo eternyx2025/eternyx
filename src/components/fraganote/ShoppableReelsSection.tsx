@@ -96,8 +96,12 @@ export default function ShoppableReelsSection({
                 ? parseFloat(matchedProduct.price.replace(/[^0-9.]/g, '')) || 999
                 : Number(matchedProduct.price) || 999;
 
-              const comparePrice = matchedProduct.compare_at_price || Math.round(numericPrice * 1.5);
-              const discount = Math.round(((comparePrice - numericPrice) / comparePrice) * 100);
+              const comparePrice = matchedProduct.compare_at_price && Number(matchedProduct.compare_at_price) > numericPrice
+                ? Number(matchedProduct.compare_at_price)
+                : 0;
+              const discount = comparePrice > numericPrice
+                ? Math.round(((comparePrice - numericPrice) / comparePrice) * 100)
+                : 0;
 
               const isPlaying = playingId === reelId;
               const reelThumb = formatImageUrl(reel.image) || formatImageUrl(matchedProduct.image_url || matchedProduct.image) || 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=600&q=80';
@@ -138,9 +142,13 @@ export default function ShoppableReelsSection({
                   <div className="reel-product-info">
                     <h4 className="reel-prod-title">{matchedProduct.name}</h4>
                     <div className="reel-prod-price-row">
-                      <span className="reel-prod-price">₹{numericPrice}</span>
-                      <span className="reel-prod-mrp">₹{comparePrice}</span>
-                      <span className="reel-prod-discount">{discount}% off</span>
+                      <span className="reel-prod-price">₹{numericPrice.toLocaleString('en-IN')}</span>
+                      {comparePrice > numericPrice && (
+                        <>
+                          <span className="reel-prod-mrp">₹{comparePrice.toLocaleString('en-IN')}</span>
+                          <span className="reel-prod-discount">{discount}% off</span>
+                        </>
+                      )}
                     </div>
 
                     <button
@@ -170,7 +178,7 @@ export default function ShoppableReelsSection({
 
       <style jsx>{`
         .fraganote-reels-section {
-          background: #FAF6F4;
+          background: #F2F9FF;
           padding: 60px 0;
         }
         .container {
@@ -209,7 +217,7 @@ export default function ShoppableReelsSection({
           background: #FFFFFF;
           box-shadow: 0 4px 14px rgba(26, 22, 23, 0.12);
           color: #1A1617;
-          border: 1px solid #EDE1DC;
+          border: 1px solid #DCECF9;
           font-size: 1.8rem;
           line-height: 1;
           display: flex;
@@ -221,7 +229,7 @@ export default function ShoppableReelsSection({
         }
         .carousel-arrow:hover {
           background: #1A1617;
-          color: #FAF6F4;
+          color: #F4FAFF;
         }
         .carousel-arrow.prev {
           left: -14px;
@@ -285,7 +293,7 @@ export default function ShoppableReelsSection({
           top: 12px;
           right: 12px;
           background: rgba(26, 22, 23, 0.7);
-          color: #FAF6F4;
+          color: #F4FAFF;
           padding: 4px 8px;
           border-radius: 9999px;
           font-size: 0.6rem;
@@ -330,7 +338,7 @@ export default function ShoppableReelsSection({
         .reel-add-cart-btn {
           width: 100%;
           background: #1A1617;
-          color: #FAF6F4;
+          color: #F4FAFF;
           border: none;
           padding: 9px 12px;
           border-radius: 9999px;

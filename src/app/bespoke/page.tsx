@@ -421,7 +421,7 @@ export default function BespokePage() {
       <style jsx>{`
         .bespoke-container {
           min-height: 100vh;
-          background-color: #FAF6F4;
+          background-color: #F2F9FF;
           padding: 140px 50px 80px 50px;
           display: flex;
           flex-direction: column;
@@ -468,7 +468,7 @@ export default function BespokePage() {
 
         .glass-card {
           background: #FFFFFF;
-          border: 1px solid #EDE1DC;
+          border: 1px solid #DCECF9;
           border-radius: 6px;
           padding: 40px;
           box-shadow: 0 4px 16px rgba(26, 22, 23, 0.03);
@@ -491,7 +491,7 @@ export default function BespokePage() {
         .bar-track {
           width: 100%;
           height: 3px;
-          background: #EDE1DC;
+          background: #DCECF9;
           border-radius: 2px;
         }
 
@@ -517,8 +517,8 @@ export default function BespokePage() {
         }
 
         .option-btn {
-          background: #FAF6F4;
-          border: 1.5px solid #EDE1DC;
+          background: #F2F9FF;
+          border: 1.5px solid #DCECF9;
           padding: 24px;
           border-radius: 6px;
           cursor: pointer;
@@ -580,10 +580,10 @@ export default function BespokePage() {
 
         .result-img-box {
           height: 320px;
-          background: #FAF6F4;
+          background: #F2F9FF;
           border-radius: 6px;
           overflow: hidden;
-          border: 1px solid #EDE1DC;
+          border: 1px solid #DCECF9;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -635,7 +635,7 @@ export default function BespokePage() {
 
         .add-cart-btn {
           background: #1A1617;
-          color: #FAF6F4;
+          color: #F4FAFF;
           border: none;
           padding: 12px 24px;
           font-size: 0.8rem;
@@ -652,9 +652,9 @@ export default function BespokePage() {
         }
 
         .reset-btn {
-          background: #FAF6F4;
+          background: #F2F9FF;
           color: #1A1617;
-          border: 1.5px solid #EDE1DC;
+          border: 1.5px solid #DCECF9;
           padding: 12px 24px;
           font-size: 0.8rem;
           font-weight: 600;
@@ -758,7 +758,7 @@ export default function BespokePage() {
         .form-group select,
         .form-group textarea {
           background: #FFFFFF;
-          border: 1.5px solid #EDE1DC;
+          border: 1.5px solid #DCECF9;
           padding: 11px 14px;
           color: #1A1617;
           font-size: 0.88rem;
@@ -783,7 +783,7 @@ export default function BespokePage() {
         .submit-booking-btn {
           margin-top: 10px;
           background: #1A1617;
-          color: #FAF6F4;
+          color: #F4FAFF;
           border: none;
           padding: 13px;
           font-size: 0.82rem;
@@ -835,8 +835,8 @@ export default function BespokePage() {
         }
 
         .reset-btn-sub {
-          background: #FAF6F4;
-          border: 1.5px solid #EDE1DC;
+          background: #F2F9FF;
+          border: 1.5px solid #DCECF9;
           color: #1A1617;
           padding: 10px 20px;
           font-size: 0.78rem;

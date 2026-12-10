@@ -3,8 +3,9 @@
 import { useState, useEffect } from 'react';
 import { compressImage } from '@/lib/compressImage';
 import { PhilosophyConfig, DEFAULT_PHILOSOPHY, DEFAULT_CATEGORIES } from '@/lib/types';
+import { DEFAULT_PRODUCT_PAGE_CONFIG, ProductPageConfig } from '@/lib/productPageDefaults';
 
-type Tab = 'General' | 'Branding' | 'Categories' | 'About Us' | 'Shipping' | 'Taxes' | 'Notifications' | 'Footer' | 'Security';
+type Tab = 'General' | 'Branding' | 'Categories' | 'About Us' | 'Product Page' | 'Shipping' | 'Taxes' | 'Notifications' | 'Footer' | 'Security';
 
 interface FooterLink {
   label: string;
@@ -14,6 +15,13 @@ interface FooterLink {
 interface FooterColumn {
   title: string;
   links: FooterLink[];
+}
+
+interface FooterSocialItem {
+  id: string;
+  platform: string;
+  url: string;
+  iconUrl?: string;
 }
 
 export default function SettingsPage() {
@@ -107,9 +115,62 @@ export default function SettingsPage() {
   const [footerCopyright, setFooterCopyright] = useState('');
   const [footerColumns, setFooterColumns] = useState<FooterColumn[]>([]);
   const [footerBottomLinks, setFooterBottomLinks] = useState<FooterLink[]>([]);
+  const [footerHours, setFooterHours] = useState('Timing: 10:00am to 7:00pm, Monday to Friday');
+  const [footerContactHeading, setFooterContactHeading] = useState('Contact us');
+  const [footerSubscribeEnabled, setFooterSubscribeEnabled] = useState(true);
+  const [footerSubscribeTitle, setFooterSubscribeTitle] = useState('Subscribe');
+  const [footerSubscribeDesc, setFooterSubscribeDesc] = useState(
+    'Enter your email below to be the first to know about new collections and product launches.'
+  );
+  const [footerBrandWordmark, setFooterBrandWordmark] = useState('ETERNYX');
+  const [footerBrandTagline, setFooterBrandTagline] = useState('Memories • Feelings • Notes • Fragrances');
+  const [footerSocialItems, setFooterSocialItems] = useState<FooterSocialItem[]>([]);
+  const [uploadingSocialIdx, setUploadingSocialIdx] = useState<number | null>(null);
   const [instagramUrl, setInstagramUrl] = useState('');
   const [facebookUrl, setFacebookUrl] = useState('');
   const [twitterUrl, setTwitterUrl] = useState('');
+  const [linkedinUrl, setLinkedinUrl] = useState('');
+  const [youtubeUrl, setYoutubeUrl] = useState('');
+
+  const handleAddSocialItem = () => {
+    setFooterSocialItems([
+      ...footerSocialItems,
+      { id: `soc-${Date.now()}`, platform: 'Instagram', url: 'https://instagram.com', iconUrl: '' },
+    ]);
+  };
+
+  const handleUpdateSocialItem = (idx: number, field: 'platform' | 'url' | 'iconUrl', val: string) => {
+    setFooterSocialItems(
+      footerSocialItems.map((item, sIdx) => (sIdx === idx ? { ...item, [field]: val } : item))
+    );
+  };
+
+  const handleRemoveSocialItem = (idx: number) => {
+    setFooterSocialItems(footerSocialItems.filter((_, sIdx) => sIdx !== idx));
+  };
+
+  const handleSocialIconUpload = async (idx: number, e: React.ChangeEvent<HTMLInputElement>) => {
+    const rawFile = e.target.files?.[0];
+    if (!rawFile) return;
+    setUploadingSocialIdx(idx);
+    try {
+      const file = await compressImage(rawFile, { maxWidth: 256, maxHeight: 256, quality: 0.9, mimeType: 'image/webp' });
+      const res = await fetch(`/api/admin/upload?filename=${encodeURIComponent(file.name)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': file.type || 'image/webp', 'x-filename': file.name },
+        body: file,
+      });
+      if (res.ok) {
+        const d = await res.json();
+        handleUpdateSocialItem(idx, 'iconUrl', d.url);
+      }
+    } catch (err) {
+      console.error('Social icon upload failed:', err);
+    } finally {
+      setUploadingSocialIdx(null);
+      e.target.value = '';
+    }
+  };
 
   const handleAddColumn = () => {
     setFooterColumns([...footerColumns, { title: 'New Category', links: [] }]);
@@ -211,6 +272,9 @@ export default function SettingsPage() {
   const [taxLabel, setTaxLabel] = useState('GST');
   const [taxIncluded, setTaxIncluded] = useState(true);
 
+  // ── Product Page Template ──
+  const [ppConfig, setPpConfig] = useState<ProductPageConfig>(DEFAULT_PRODUCT_PAGE_CONFIG);
+
   // ── Notifications ──
   const [notifyNewOrder, setNotifyNewOrder] = useState(true);
   const [notifyLowStock, setNotifyLowStock] = useState(true);
@@ -230,7 +294,7 @@ export default function SettingsPage() {
         if (data) {
           setStoreName(data.storeName || 'Eternyx Luxury Fragrances');
           setEmail(data.email || 'support@eternyx.com');
-          setPhone(data.phone || '+91 98765 43210');
+          setPhone(data.phone || '+91 92796 81063');
           setCurrency(data.currency || 'INR');
           setMaintenance(Boolean(data.maintenance));
           setPrimaryColor(data.primaryColor || '#d4af37');
@@ -254,6 +318,8 @@ export default function SettingsPage() {
           setInstagramUrl(data.instagramUrl || '');
           setFacebookUrl(data.facebookUrl || '');
           setTwitterUrl(data.twitterUrl || '');
+          setLinkedinUrl(data.linkedinUrl || '');
+          setYoutubeUrl(data.youtubeUrl || '');
 
           // Load Categories
           if (Array.isArray(data.categories) && data.categories.length > 0) {
@@ -275,48 +341,73 @@ export default function SettingsPage() {
           setPhilosophyButtonUrl(phil.buttonUrl || DEFAULT_PHILOSOPHY.buttonUrl);
           setPhilosophyImageUrl(phil.imageUrl || DEFAULT_PHILOSOPHY.imageUrl);
 
+          // Load Product Page Config
+          if (data.product_page_config) {
+            setPpConfig({ ...DEFAULT_PRODUCT_PAGE_CONFIG, ...data.product_page_config });
+          }
+
           // Load Footer settings with fallback defaults
           const fc = data.footerConfig || {};
           
-          const defaultCols = [
+          const defaultCols: FooterColumn[] = [
             {
-              title: 'Collections',
+              title: 'Shop',
               links: [
-                { label: 'CANDY', url: '/shop?q=CANDY' },
-                { label: 'AFTER MEET', url: '/shop?q=AFTER+MEET' },
-                { label: 'AZURA', url: '/shop?q=AZURA' },
-                { label: 'MEMORABLE', url: '/shop?q=MEMORABLE' },
-                { label: 'Shop All Fragrances', url: '/shop' }
+                { label: 'Bestsellers', url: '/shop' },
+                { label: 'New launches', url: '/shop' },
+                { label: 'Gifting', url: '/shop' },
+                { label: 'Combos', url: '/combos' }
               ]
             },
             {
-              title: 'Services',
+              title: 'About',
               links: [
-                { label: 'Bespoke Scent Consultation', url: '/bespoke' }
+                { label: 'About us', url: '/story' },
+                { label: 'Careers', url: '/contact' },
+                { label: 'FAQs', url: '/contact' },
+                { label: 'Our Philosophy', url: '/story' }
               ]
             },
             {
-              title: 'Brand Story',
+              title: 'Need help?',
               links: [
-                { label: 'The Heritage', url: '/story' }
-              ]
-            },
-            {
-              title: 'Support & Store',
-              links: [
-                { label: 'Contact Us', url: '/contact' }
+                { label: 'Track order', url: '/track' },
+                { label: 'Shipping & Delivery', url: '/terms' },
+                { label: 'Return & refund policy', url: '/terms' },
+                { label: 'Privacy policy', url: '/privacy' }
               ]
             }
           ];
-          const defaultBottom = [
+          const defaultBottom: FooterLink[] = [
             { label: 'Privacy Policy', url: '/privacy' },
             { label: 'Terms and Conditions', url: '/terms' },
             { label: 'Returns & Refunds', url: '/terms#returns' },
             { label: 'Shipping Info', url: '/terms#shipping' }
           ];
 
-          setFooterDisclaimer(fc.disclaimer || 'ETERNYX fragrances are handcrafted in Grasse, France, using organically-sourced natural materials and pure botanical essences. Spontaneous scent dispersion and natural sediment are hallmarks of artisan quality. Free standard shipping applies to all orders above ₹999. Individual results and scent endurance may vary depending on ambient humidity and skin temperature.');
-          setFooterCopyright(fc.copyright || data.footerText || '© 2026 ETERNYX Luxury. All rights reserved.');
+          setFooterDisclaimer(fc.disclaimer ?? '');
+          setFooterCopyright(fc.copyright ?? data.footerText ?? '© 2026 ETERNYX. All rights reserved.');
+          setFooterHours(fc.hours || 'Timing: 10:00am to 7:00pm, Monday to Friday');
+          setFooterContactHeading(fc.contactHeading || 'Contact us');
+          setFooterSubscribeEnabled(fc.subscribeEnabled !== false);
+          setFooterSubscribeTitle(fc.subscribeTitle || 'Subscribe');
+          setFooterSubscribeDesc(
+            fc.subscribeDesc ||
+              'Enter your email below to be the first to know about new collections and product launches.'
+          );
+          setFooterBrandWordmark(fc.brandWordmark || 'ETERNYX');
+          setFooterBrandTagline(fc.brandTagline || 'Memories • Feelings • Notes • Fragrances');
+
+          if (Array.isArray(fc.socialItems) && fc.socialItems.length > 0) {
+            setFooterSocialItems(fc.socialItems);
+          } else {
+            setFooterSocialItems([
+              { id: 'ig', platform: 'Instagram', url: data.instagramUrl || 'https://instagram.com', iconUrl: '' },
+              { id: 'fb', platform: 'Facebook', url: data.facebookUrl || 'https://facebook.com', iconUrl: '' },
+              { id: 'li', platform: 'LinkedIn', url: data.linkedinUrl || 'https://linkedin.com', iconUrl: '' },
+              { id: 'yt', platform: 'YouTube', url: data.youtubeUrl || 'https://youtube.com', iconUrl: '' },
+            ]);
+          }
           
           if (fc.columns && fc.columns.length > 0) {
             setFooterColumns(fc.columns);
@@ -357,15 +448,26 @@ export default function SettingsPage() {
           footerConfig: {
             disclaimer: footerDisclaimer,
             copyright: footerCopyright,
+            hours: footerHours,
+            contactHeading: footerContactHeading,
+            subscribeEnabled: footerSubscribeEnabled,
+            subscribeTitle: footerSubscribeTitle,
+            subscribeDesc: footerSubscribeDesc,
+            brandWordmark: footerBrandWordmark,
+            brandTagline: footerBrandTagline,
+            socialItems: footerSocialItems,
             columns: footerColumns,
             bottomLinks: footerBottomLinks
           },
-          instagramUrl,
-          facebookUrl,
-          twitterUrl,
+          instagramUrl: footerSocialItems.find(s => s.platform.toLowerCase().includes('insta'))?.url || instagramUrl,
+          facebookUrl: footerSocialItems.find(s => s.platform.toLowerCase().includes('face'))?.url || facebookUrl,
+          twitterUrl: footerSocialItems.find(s => s.platform.toLowerCase().includes('twit') || s.platform.toLowerCase() === 'x')?.url || twitterUrl,
+          linkedinUrl: footerSocialItems.find(s => s.platform.toLowerCase().includes('link'))?.url || linkedinUrl,
+          youtubeUrl: footerSocialItems.find(s => s.platform.toLowerCase().includes('you'))?.url || youtubeUrl,
           freeShippingThreshold, standardRate, expressRate, shippingOrigin,
           taxEnabled, taxRate, taxLabel, taxIncluded,
           notifyNewOrder, notifyLowStock, notifyNewReview, notifyNewBooking, notifyNewInquiry, notifyEmail,
+          product_page_config: ppConfig,
         }),
       });
       if (res.ok) {
@@ -391,6 +493,12 @@ export default function SettingsPage() {
   const [secError, setSecError] = useState('');
 
   useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const t = new URLSearchParams(window.location.search).get('tab');
+      if (t && TABS.includes(t as Tab)) {
+        setTab(t as Tab);
+      }
+    }
     fetch('/api/admin/auth/change-credentials')
       .then(res => res.json())
       .then(data => {
@@ -441,7 +549,7 @@ export default function SettingsPage() {
     }
   };
 
-  const TABS: Tab[] = ['General', 'Branding', 'Categories', 'About Us', 'Shipping', 'Taxes', 'Notifications', 'Footer', 'Security'];
+  const TABS: Tab[] = ['General', 'Branding', 'Categories', 'About Us', 'Product Page', 'Shipping', 'Taxes', 'Notifications', 'Footer', 'Security'];
 
   return (
     <div className="settings-container">
@@ -798,6 +906,514 @@ export default function SettingsPage() {
               </>
             )}
 
+            {/* ── PRODUCT PAGE TEMPLATE ── */}
+            {tab === 'Product Page' && (
+              <>
+                <section className="settings-card">
+                  <h2>Feature Check Pills (Top Badges)</h2>
+                  <p className="section-desc">
+                    Displayed right beneath the product price (unless overridden on an individual product).
+                  </p>
+                  {ppConfig.checkPills.map((pill, idx) => (
+                    <div key={idx} style={{ display: 'flex', gap: '8px', marginBottom: '8px', alignItems: 'center' }}>
+                      <input
+                        type="text"
+                        value={pill}
+                        onChange={(e) => {
+                          const next = [...ppConfig.checkPills];
+                          next[idx] = e.target.value;
+                          setPpConfig({ ...ppConfig, checkPills: next });
+                        }}
+                        style={{ flex: 1 }}
+                      />
+                      <button
+                        type="button"
+                        className="btn-delete-link"
+                        onClick={() =>
+                          setPpConfig({
+                            ...ppConfig,
+                            checkPills: ppConfig.checkPills.filter((_, i) => i !== idx),
+                          })
+                        }
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  ))}
+                  <button
+                    type="button"
+                    className="btn-add-link"
+                    onClick={() =>
+                      setPpConfig({ ...ppConfig, checkPills: [...ppConfig.checkPills, 'New Highlight'] })
+                    }
+                  >
+                    + Add Check Pill
+                  </button>
+                </section>
+
+                <section className="settings-card">
+                  <h2>Section Labels, Buttons &amp; Accordion Titles</h2>
+                  <p className="section-desc">Customize every button, section label, and accordion heading on the product page.</p>
+                  <div className="form-row">
+                    <div className="form-group">
+                      <label>Quantity Label</label>
+                      <input
+                        type="text"
+                        value={ppConfig.quantityLabel}
+                        onChange={(e) => setPpConfig({ ...ppConfig, quantityLabel: e.target.value })}
+                      />
+                    </div>
+                    <div className="form-group">
+                      <label>Scent Pyramid Label</label>
+                      <input
+                        type="text"
+                        value={ppConfig.scentPyramidLabel}
+                        onChange={(e) => setPpConfig({ ...ppConfig, scentPyramidLabel: e.target.value })}
+                      />
+                    </div>
+                  </div>
+                  <div className="form-row">
+                    <div className="form-group">
+                      <label>Add to Cart Button Text</label>
+                      <input
+                        type="text"
+                        value={ppConfig.addToCartLabel}
+                        onChange={(e) => setPpConfig({ ...ppConfig, addToCartLabel: e.target.value })}
+                      />
+                    </div>
+                    <div className="form-group">
+                      <label>Buy Now Button Text</label>
+                      <input
+                        type="text"
+                        value={ppConfig.buyNowLabel}
+                        onChange={(e) => setPpConfig({ ...ppConfig, buyNowLabel: e.target.value })}
+                      />
+                    </div>
+                  </div>
+                  <div className="form-row">
+                    <div className="form-group">
+                      <label>Scent Journey Accordion Title</label>
+                      <input
+                        type="text"
+                        value={ppConfig.journeyAccordionTitle}
+                        onChange={(e) => setPpConfig({ ...ppConfig, journeyAccordionTitle: e.target.value })}
+                      />
+                    </div>
+                    <div className="form-group">
+                      <label>Specifications Accordion Title</label>
+                      <input
+                        type="text"
+                        value={ppConfig.specsAccordionTitle}
+                        onChange={(e) => setPpConfig({ ...ppConfig, specsAccordionTitle: e.target.value })}
+                      />
+                    </div>
+                  </div>
+                  <div className="form-row">
+                    <div className="form-group">
+                      <label>Reviews Heading</label>
+                      <input
+                        type="text"
+                        value={ppConfig.reviewsSectionLabel}
+                        onChange={(e) => setPpConfig({ ...ppConfig, reviewsSectionLabel: e.target.value })}
+                      />
+                    </div>
+                    <div className="form-group">
+                      <label>Write Review Button Text</label>
+                      <input
+                        type="text"
+                        value={ppConfig.writeReviewBtnText}
+                        onChange={(e) => setPpConfig({ ...ppConfig, writeReviewBtnText: e.target.value })}
+                      />
+                    </div>
+                  </div>
+                </section>
+
+                <section className="settings-card">
+                  <h2>&quot;Why Choose&quot; Value Section</h2>
+                  <p className="section-desc">Headline and key value bullets shown above the Add to Cart bar.</p>
+                  <div className="form-group">
+                    <label>Section Heading</label>
+                    <input
+                      type="text"
+                      value={ppConfig.whyTitle}
+                      onChange={(e) => setPpConfig({ ...ppConfig, whyTitle: e.target.value })}
+                    />
+                  </div>
+                  {ppConfig.whyBullets.map((b, idx) => (
+                    <div key={idx} style={{ display: 'flex', gap: '8px', marginBottom: '8px', alignItems: 'center' }}>
+                      <input
+                        type="text"
+                        value={b.title}
+                        onChange={(e) => {
+                          const next = ppConfig.whyBullets.map((item, i) =>
+                            i === idx ? { ...item, title: e.target.value } : item
+                          );
+                          setPpConfig({ ...ppConfig, whyBullets: next });
+                        }}
+                        placeholder="Bold Title"
+                        style={{ width: '36%' }}
+                      />
+                      <input
+                        type="text"
+                        value={b.text}
+                        onChange={(e) => {
+                          const next = ppConfig.whyBullets.map((item, i) =>
+                            i === idx ? { ...item, text: e.target.value } : item
+                          );
+                          setPpConfig({ ...ppConfig, whyBullets: next });
+                        }}
+                        placeholder="Explanation"
+                        style={{ flex: 1 }}
+                      />
+                      <button
+                        type="button"
+                        className="btn-delete-link"
+                        onClick={() =>
+                          setPpConfig({
+                            ...ppConfig,
+                            whyBullets: ppConfig.whyBullets.filter((_, i) => i !== idx),
+                          })
+                        }
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  ))}
+                  <button
+                    type="button"
+                    className="btn-add-link"
+                    onClick={() =>
+                      setPpConfig({
+                        ...ppConfig,
+                        whyBullets: [...ppConfig.whyBullets, { title: '', text: '' }],
+                      })
+                    }
+                  >
+                    + Add Bullet Point
+                  </button>
+                </section>
+
+                <section className="settings-card">
+                  <h2>Live Dispatch Strip &amp; Policy Popups</h2>
+                  <p className="section-desc">Control the countdown cutoff, dispatch badges, and Shipping / Returns links.</p>
+                  <div className="form-row">
+                    <div className="form-group">
+                      <label>Countdown Label</label>
+                      <input
+                        type="text"
+                        value={ppConfig.dispatchCutoffLabel}
+                        onChange={(e) => setPpConfig({ ...ppConfig, dispatchCutoffLabel: e.target.value })}
+                      />
+                    </div>
+                    <div className="form-group">
+                      <label>Daily Dispatch Cutoff Hour (0–23)</label>
+                      <input
+                        type="number"
+                        min={0}
+                        max={23}
+                        value={ppConfig.dispatchCutoffHour}
+                        onChange={(e) =>
+                          setPpConfig({ ...ppConfig, dispatchCutoffHour: Number(e.target.value) || 0 })
+                        }
+                      />
+                    </div>
+                  </div>
+                  <div className="form-row">
+                    <div className="form-group">
+                      <label>Dispatch Label</label>
+                      <input
+                        type="text"
+                        value={ppConfig.dispatchTimeLabel}
+                        onChange={(e) => setPpConfig({ ...ppConfig, dispatchTimeLabel: e.target.value })}
+                      />
+                    </div>
+                    <div className="form-group">
+                      <label>Dispatch Value</label>
+                      <input
+                        type="text"
+                        value={ppConfig.dispatchTimeValue}
+                        onChange={(e) => setPpConfig({ ...ppConfig, dispatchTimeValue: e.target.value })}
+                      />
+                    </div>
+                  </div>
+                  <div className="form-row">
+                    <div className="form-group">
+                      <label>Est. Delivery Label</label>
+                      <input
+                        type="text"
+                        value={ppConfig.estDeliveryLabel}
+                        onChange={(e) => setPpConfig({ ...ppConfig, estDeliveryLabel: e.target.value })}
+                      />
+                    </div>
+                    <div className="form-group">
+                      <label>Est. Delivery Value</label>
+                      <input
+                        type="text"
+                        value={ppConfig.estDeliveryValue}
+                        onChange={(e) => setPpConfig({ ...ppConfig, estDeliveryValue: e.target.value })}
+                      />
+                    </div>
+                  </div>
+                  <div className="form-row">
+                    <div className="form-group">
+                      <label>Shipping Link Text</label>
+                      <input
+                        type="text"
+                        value={ppConfig.shippingLinkText}
+                        onChange={(e) => setPpConfig({ ...ppConfig, shippingLinkText: e.target.value })}
+                      />
+                    </div>
+                    <div className="form-group">
+                      <label>Returns Link Text</label>
+                      <input
+                        type="text"
+                        value={ppConfig.returnsLinkText}
+                        onChange={(e) => setPpConfig({ ...ppConfig, returnsLinkText: e.target.value })}
+                      />
+                    </div>
+                  </div>
+                  <div className="form-group">
+                    <label>Shipping Info Popup Text</label>
+                    <textarea
+                      rows={2}
+                      value={ppConfig.shippingInfoContent}
+                      onChange={(e) => setPpConfig({ ...ppConfig, shippingInfoContent: e.target.value })}
+                      style={{ width: '100%', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', color: '#fff', padding: '10px 14px' }}
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label>Returns Policy Popup Text</label>
+                    <textarea
+                      rows={2}
+                      value={ppConfig.returnsPolicyContent}
+                      onChange={(e) => setPpConfig({ ...ppConfig, returnsPolicyContent: e.target.value })}
+                      style={{ width: '100%', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', color: '#fff', padding: '10px 14px' }}
+                    />
+                  </div>
+                </section>
+
+                <section className="settings-card">
+                  <div className="card-header-flex">
+                    <h2>Available Offers (Coupon Tickets)</h2>
+                    <button
+                      type="button"
+                      className="add-btn-accent"
+                      onClick={() =>
+                        setPpConfig({
+                          ...ppConfig,
+                          offers: [
+                            ...ppConfig.offers,
+                            {
+                              id: `offer-${Date.now()}`,
+                              title: 'Special Fragrance Offer',
+                              subtitle: 'Apply at checkout',
+                              code: 'ETERNYX10',
+                              active: true,
+                            },
+                          ],
+                        })
+                      }
+                    >
+                      + Add Offer Ticket
+                    </button>
+                  </div>
+                  <div className="form-group">
+                    <label>Offers Section Title</label>
+                    <input
+                      type="text"
+                      value={ppConfig.offersHeading}
+                      onChange={(e) => setPpConfig({ ...ppConfig, offersHeading: e.target.value })}
+                    />
+                  </div>
+                  {ppConfig.offers.map((off, idx) => (
+                    <div key={off.id} className="column-editor-card" style={{ marginBottom: '12px' }}>
+                      <div style={{ display: 'flex', gap: '8px', marginBottom: '8px', flexWrap: 'wrap' }}>
+                        <input
+                          type="text"
+                          value={off.title}
+                          onChange={(e) => {
+                            const next = ppConfig.offers.map((o, i) =>
+                              i === idx ? { ...o, title: e.target.value } : o
+                            );
+                            setPpConfig({ ...ppConfig, offers: next });
+                          }}
+                          placeholder="Offer Title (e.g. Get ₹100 OFF Instantly!)"
+                          style={{ flex: 2, minWidth: '180px' }}
+                        />
+                        <input
+                          type="text"
+                          value={off.code}
+                          onChange={(e) => {
+                            const next = ppConfig.offers.map((o, i) =>
+                              i === idx ? { ...o, code: e.target.value.toUpperCase() } : o
+                            );
+                            setPpConfig({ ...ppConfig, offers: next });
+                          }}
+                          placeholder="CODE"
+                          style={{ width: '130px' }}
+                        />
+                        <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.8rem', color: '#fff' }}>
+                          <input
+                            type="checkbox"
+                            checked={off.active !== false}
+                            onChange={(e) => {
+                              const next = ppConfig.offers.map((o, i) =>
+                                i === idx ? { ...o, active: e.target.checked } : o
+                              );
+                              setPpConfig({ ...ppConfig, offers: next });
+                            }}
+                          />
+                          Active
+                        </label>
+                        <button
+                          type="button"
+                          className="btn-delete-link"
+                          onClick={() =>
+                            setPpConfig({
+                              ...ppConfig,
+                              offers: ppConfig.offers.filter((_, i) => i !== idx),
+                            })
+                          }
+                        >
+                          ✕
+                        </button>
+                      </div>
+                      <input
+                        type="text"
+                        value={off.subtitle}
+                        onChange={(e) => {
+                          const next = ppConfig.offers.map((o, i) =>
+                            i === idx ? { ...o, subtitle: e.target.value } : o
+                          );
+                          setPpConfig({ ...ppConfig, offers: next });
+                        }}
+                        placeholder="Offer subtitle / eligibility"
+                        style={{ width: '100%' }}
+                      />
+                    </div>
+                  ))}
+                </section>
+
+                <section className="settings-card">
+                  <div className="card-header-flex">
+                    <h2>Default Accordion FAQs &amp; Specs</h2>
+                    <button
+                      type="button"
+                      className="add-btn-accent"
+                      onClick={() =>
+                        setPpConfig({
+                          ...ppConfig,
+                          defaultFaqs: [...ppConfig.defaultFaqs, { question: '', answer: '' }],
+                        })
+                      }
+                    >
+                      + Add Default FAQ
+                    </button>
+                  </div>
+                  <p className="section-desc">Shown on products that don&apos;t define custom per-product FAQs or Specs.</p>
+                  {ppConfig.defaultFaqs.map((faq, idx) => (
+                    <div key={idx} className="column-editor-card" style={{ marginBottom: '10px' }}>
+                      <div style={{ display: 'flex', gap: '8px', marginBottom: '6px' }}>
+                        <input
+                          type="text"
+                          value={faq.question}
+                          onChange={(e) => {
+                            const next = ppConfig.defaultFaqs.map((f, i) =>
+                              i === idx ? { ...f, question: e.target.value } : f
+                            );
+                            setPpConfig({ ...ppConfig, defaultFaqs: next });
+                          }}
+                          placeholder="FAQ Question"
+                          style={{ flex: 1 }}
+                        />
+                        <button
+                          type="button"
+                          className="btn-delete-link"
+                          onClick={() =>
+                            setPpConfig({
+                              ...ppConfig,
+                              defaultFaqs: ppConfig.defaultFaqs.filter((_, i) => i !== idx),
+                            })
+                          }
+                        >
+                          ✕
+                        </button>
+                      </div>
+                      <textarea
+                        rows={2}
+                        value={faq.answer}
+                        onChange={(e) => {
+                          const next = ppConfig.defaultFaqs.map((f, i) =>
+                            i === idx ? { ...f, answer: e.target.value } : f
+                          );
+                          setPpConfig({ ...ppConfig, defaultFaqs: next });
+                        }}
+                        placeholder="FAQ Answer"
+                        style={{ width: '100%', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', color: '#fff', padding: '8px 12px' }}
+                      />
+                    </div>
+                  ))}
+                  <div style={{ marginTop: '16px' }}>
+                    <div className="card-header-flex" style={{ marginBottom: '8px' }}>
+                      <label style={{ fontWeight: 600 }}>Default Specifications Table</label>
+                      <button
+                        type="button"
+                        className="btn-add-link"
+                        onClick={() =>
+                          setPpConfig({
+                            ...ppConfig,
+                            defaultSpecs: [...ppConfig.defaultSpecs, { label: '', value: '' }],
+                          })
+                        }
+                      >
+                        + Add Spec Row
+                      </button>
+                    </div>
+                    {ppConfig.defaultSpecs.map((spec, idx) => (
+                      <div key={idx} style={{ display: 'flex', gap: '8px', marginBottom: '8px', alignItems: 'center' }}>
+                        <input
+                          type="text"
+                          value={spec.label}
+                          onChange={(e) => {
+                            const next = ppConfig.defaultSpecs.map((s, i) =>
+                              i === idx ? { ...s, label: e.target.value } : s
+                            );
+                            setPpConfig({ ...ppConfig, defaultSpecs: next });
+                          }}
+                          placeholder="Label"
+                          style={{ width: '38%' }}
+                        />
+                        <input
+                          type="text"
+                          value={spec.value}
+                          onChange={(e) => {
+                            const next = ppConfig.defaultSpecs.map((s, i) =>
+                              i === idx ? { ...s, value: e.target.value } : s
+                            );
+                            setPpConfig({ ...ppConfig, defaultSpecs: next });
+                          }}
+                          placeholder="Value"
+                          style={{ flex: 1 }}
+                        />
+                        <button
+                          type="button"
+                          className="btn-delete-link"
+                          onClick={() =>
+                            setPpConfig({
+                              ...ppConfig,
+                              defaultSpecs: ppConfig.defaultSpecs.filter((_, i) => i !== idx),
+                            })
+                          }
+                        >
+                          ✕
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              </>
+            )}
+
             {/* ── SHIPPING ── */}
             {tab === 'Shipping' && (
               <>
@@ -910,17 +1526,117 @@ export default function SettingsPage() {
             {tab === 'Footer' && (
               <>
                 <section className="settings-card">
-                  <h2>Footer Fine Print</h2>
-                  <p className="section-desc">Manage site-wide footer notes and copyright disclaimers.</p>
+                  <h2>Contact Number &amp; Support Hours</h2>
+                  <p className="section-desc">Edit the contact phone number (synced with General Settings) and support hours shown in the footer.</p>
+
+                  <div className="form-row">
+                    <div className="form-group">
+                      <label htmlFor="footer-phone-input">Contact Phone Number</label>
+                      <input
+                        id="footer-phone-input"
+                        type="tel"
+                        value={phone}
+                        onChange={e => setPhone(e.target.value)}
+                        placeholder="+91 92796 81063"
+                      />
+                    </div>
+                    <div className="form-group">
+                      <label htmlFor="footer-contact-heading">Contact Column Heading</label>
+                      <input
+                        id="footer-contact-heading"
+                        type="text"
+                        value={footerContactHeading}
+                        onChange={e => setFooterContactHeading(e.target.value)}
+                        placeholder="Contact us"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="form-group" style={{ margin: 0 }}>
+                    <label htmlFor="footer-hours-input">Support Hours</label>
+                    <input
+                      id="footer-hours-input"
+                      type="text"
+                      value={footerHours}
+                      onChange={e => setFooterHours(e.target.value)}
+                      placeholder="Timing: 10:00am to 7:00pm, Monday to Friday"
+                    />
+                  </div>
+                </section>
+
+                <section className="settings-card">
+                  <h2>Newsletter &amp; Brand Wordmark</h2>
+                  <p className="section-desc">Customize the newsletter subscribe box and footer brand wordmark/tagline.</p>
+
+                  <div className="toggle-row" style={{ marginBottom: '16px' }}>
+                    <div className="toggle-info">
+                      <strong>Show Subscribe Form</strong>
+                      <span>Enable email newsletter signup box in footer</span>
+                    </div>
+                    <label className="switch">
+                      <input
+                        type="checkbox"
+                        checked={footerSubscribeEnabled}
+                        onChange={e => setFooterSubscribeEnabled(e.target.checked)}
+                      />
+                      <span className="slider" />
+                    </label>
+                  </div>
+
+                  <div className="form-row">
+                    <div className="form-group">
+                      <label htmlFor="footer-sub-title">Subscribe Heading</label>
+                      <input
+                        id="footer-sub-title"
+                        type="text"
+                        value={footerSubscribeTitle}
+                        onChange={e => setFooterSubscribeTitle(e.target.value)}
+                      />
+                    </div>
+                    <div className="form-group">
+                      <label htmlFor="footer-wordmark">Footer Brand Wordmark</label>
+                      <input
+                        id="footer-wordmark"
+                        type="text"
+                        value={footerBrandWordmark}
+                        onChange={e => setFooterBrandWordmark(e.target.value)}
+                      />
+                    </div>
+                  </div>
 
                   <div className="form-group">
-                    <label htmlFor="footer-disclaimer-input">Sourcing Disclaimer & Notes</label>
+                    <label htmlFor="footer-sub-desc">Subscribe Description</label>
+                    <input
+                      id="footer-sub-desc"
+                      type="text"
+                      value={footerSubscribeDesc}
+                      onChange={e => setFooterSubscribeDesc(e.target.value)}
+                    />
+                  </div>
+
+                  <div className="form-group" style={{ margin: 0 }}>
+                    <label htmlFor="footer-tagline">Footer Brand Tagline</label>
+                    <input
+                      id="footer-tagline"
+                      type="text"
+                      value={footerBrandTagline}
+                      onChange={e => setFooterBrandTagline(e.target.value)}
+                    />
+                  </div>
+                </section>
+
+                <section className="settings-card">
+                  <h2>Footer Fine Print</h2>
+                  <p className="section-desc">Manage optional site-wide footer notes and copyright line (leave blank to hide).</p>
+
+                  <div className="form-group">
+                    <label htmlFor="footer-disclaimer-input">Sourcing Disclaimer &amp; Notes</label>
                     <textarea 
                       id="footer-disclaimer-input"
                       value={footerDisclaimer} 
                       onChange={e => setFooterDisclaimer(e.target.value)} 
-                      rows={5}
-                      placeholder="ETERNYX fragrances are handcrafted in Grasse..."
+                      rows={3}
+                      placeholder="Optional disclaimer text..."
                       className="textarea-input"
                     />
                   </div>
@@ -932,46 +1648,66 @@ export default function SettingsPage() {
                       type="text" 
                       value={footerCopyright} 
                       onChange={e => setFooterCopyright(e.target.value)} 
-                      placeholder="© 2026 ETERNYX Luxury. All rights reserved." 
+                      placeholder="© 2026 ETERNYX. All rights reserved." 
                     />
                   </div>
                 </section>
 
                 <section className="settings-card">
-                  <h2>Social Media Links</h2>
-                  <p className="section-desc">Manage site-wide social media profile links. Leaving a field blank will hide the icon in the footer.</p>
-                  
-                  <div className="form-group">
-                    <label htmlFor="ig-url-input">Instagram URL</label>
-                    <input 
-                      id="ig-url-input"
-                      type="text" 
-                      value={instagramUrl} 
-                      onChange={e => setInstagramUrl(e.target.value)} 
-                      placeholder="https://instagram.com/yourbrand" 
-                    />
+                  <div className="card-header-flex">
+                    <h2>Social Media Links &amp; Custom Icons</h2>
+                    <button type="button" className="add-btn-accent" onClick={handleAddSocialItem}>
+                      + Add Social Icon
+                    </button>
                   </div>
+                  <p className="section-desc">
+                    Manage every social icon in the footer. Choose a platform icon or upload your own custom PNG/SVG icon. Leave URL blank to hide an icon.
+                  </p>
 
-                  <div className="form-group">
-                    <label htmlFor="fb-url-input">Facebook URL</label>
-                    <input 
-                      id="fb-url-input"
-                      type="text" 
-                      value={facebookUrl} 
-                      onChange={e => setFacebookUrl(e.target.value)} 
-                      placeholder="https://facebook.com/yourbrand" 
-                    />
-                  </div>
-
-                  <div className="form-group" style={{ margin: 0 }}>
-                    <label htmlFor="tw-url-input">Twitter / X URL</label>
-                    <input 
-                      id="tw-url-input"
-                      type="text" 
-                      value={twitterUrl} 
-                      onChange={e => setTwitterUrl(e.target.value)} 
-                      placeholder="https://twitter.com/yourbrand" 
-                    />
+                  <div className="columns-editor-list">
+                    {footerSocialItems.map((item, sIdx) => (
+                      <div key={item.id || sIdx} className="link-editor-row" style={{ flexWrap: 'wrap', padding: '10px', background: 'rgba(255,255,255,0.03)', borderRadius: '8px' }}>
+                        <select
+                          value={item.platform}
+                          onChange={e => handleUpdateSocialItem(sIdx, 'platform', e.target.value)}
+                          style={{ width: '130px', padding: '8px', background: '#0e0e0e', color: '#fff', border: '1px solid rgba(255,255,255,0.14)', borderRadius: '6px' }}
+                        >
+                          <option value="Instagram">Instagram</option>
+                          <option value="Facebook">Facebook</option>
+                          <option value="LinkedIn">LinkedIn</option>
+                          <option value="YouTube">YouTube</option>
+                          <option value="Twitter">X / Twitter</option>
+                          <option value="WhatsApp">WhatsApp</option>
+                          <option value="Website">Custom / Web</option>
+                        </select>
+                        <input
+                          type="text"
+                          value={item.url}
+                          onChange={e => handleUpdateSocialItem(sIdx, 'url', e.target.value)}
+                          placeholder="https://instagram.com/yourbrand"
+                          style={{ flex: 2, minWidth: '180px' }}
+                        />
+                        <input
+                          type="text"
+                          value={item.iconUrl || ''}
+                          onChange={e => handleUpdateSocialItem(sIdx, 'iconUrl', e.target.value)}
+                          placeholder="Custom Icon URL (optional)"
+                          style={{ flex: 1, minWidth: '140px' }}
+                        />
+                        <label style={{ fontSize: '0.72rem', color: '#d4af37', cursor: 'pointer', whiteSpace: 'nowrap' }}>
+                          {uploadingSocialIdx === sIdx ? 'Uploading...' : 'Upload Icon'}
+                          <input
+                            type="file"
+                            accept="image/*"
+                            style={{ display: 'none' }}
+                            onChange={e => handleSocialIconUpload(sIdx, e)}
+                          />
+                        </label>
+                        <button type="button" className="btn-delete-link" onClick={() => handleRemoveSocialItem(sIdx)}>
+                          ✕
+                        </button>
+                      </div>
+                    ))}
                   </div>
                 </section>
 

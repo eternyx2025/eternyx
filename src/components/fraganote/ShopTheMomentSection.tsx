@@ -10,12 +10,25 @@ interface ShopTheMomentProps {
   onQuickView?: (product: any) => void;
 }
 
+type MomentTab = 'bestsellers' | 'new' | 'favorites' | 'men' | 'women' | 'unisex';
+
+function matchesGenderFilter(p: any, target: 'men' | 'women' | 'unisex'): boolean {
+  const combined = `${p.gender || ''} ${p.category || ''}`.toUpperCase();
+  if (target === 'men') {
+    return /\b(HIM|MEN|MAN|MALE)\b/.test(combined);
+  }
+  if (target === 'women') {
+    return /\b(HER|WOMEN|WOMAN|FEMALE)\b/.test(combined);
+  }
+  return /\bUNISEX\b/.test(combined) || (!p.gender && !/\b(HIM|MEN|MAN|MALE|HER|WOMEN|WOMAN|FEMALE)\b/.test(combined));
+}
+
 export default function ShopTheMomentSection({
   products = [],
   title = 'SHOP THE MOMENT',
   onQuickView,
 }: ShopTheMomentProps) {
-  const [activeTab, setActiveTab] = useState<'bestsellers' | 'new' | 'favorites'>('bestsellers');
+  const [activeTab, setActiveTab] = useState<MomentTab>('bestsellers');
 
   const filteredProducts = products.filter((p) => {
     if (activeTab === 'bestsellers') {
@@ -39,11 +52,14 @@ export default function ShopTheMomentSection({
         p.badge?.toUpperCase().includes('FAV')
       );
     }
+    if (activeTab === 'men' || activeTab === 'women' || activeTab === 'unisex') {
+      return matchesGenderFilter(p, activeTab);
+    }
     return true;
   });
 
-  // Fallback to all products if specific tab has fewer than 2 items
-  const displayProducts = filteredProducts.length >= 2 ? filteredProducts : products.slice(0, 8);
+  // Fallback to all products only if a tab matches no items
+  const displayProducts = filteredProducts.length > 0 ? filteredProducts : products.slice(0, 8);
 
   return (
     <section className="fraganote-shop-moment">
@@ -71,7 +87,28 @@ export default function ShopTheMomentSection({
             className={`moment-tab ${activeTab === 'favorites' ? 'active' : ''}`}
             onClick={() => setActiveTab('favorites')}
           >
-            SEASON'S FAVORITES
+            SEASON&apos;S FAVORITES
+          </button>
+          <button
+            type="button"
+            className={`moment-tab ${activeTab === 'men' ? 'active' : ''}`}
+            onClick={() => setActiveTab('men')}
+          >
+            MEN
+          </button>
+          <button
+            type="button"
+            className={`moment-tab ${activeTab === 'women' ? 'active' : ''}`}
+            onClick={() => setActiveTab('women')}
+          >
+            WOMEN
+          </button>
+          <button
+            type="button"
+            className={`moment-tab ${activeTab === 'unisex' ? 'active' : ''}`}
+            onClick={() => setActiveTab('unisex')}
+          >
+            UNISEX
           </button>
         </div>
 
@@ -94,7 +131,7 @@ export default function ShopTheMomentSection({
 
       <style jsx>{`
         .fraganote-shop-moment {
-          background: #FAF6F4;
+          background: #F2F9FF;
           padding: 60px 0 40px 0;
         }
         .container {
@@ -123,7 +160,7 @@ export default function ShopTheMomentSection({
         .moment-tab {
           background: #FFFFFF;
           color: #1A1617;
-          border: 1px solid #E2D3CD;
+          border: 1px solid #DCECF9;
           border-radius: 9999px;
           padding: 9px 22px;
           font-family: var(--font-sans, system-ui);
@@ -140,7 +177,7 @@ export default function ShopTheMomentSection({
         }
         .moment-tab.active {
           background: #1A1617;
-          color: #FAF6F4;
+          color: #F4FAFF;
           border-color: #1A1617;
         }
         .products-grid {

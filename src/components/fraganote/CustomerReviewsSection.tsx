@@ -41,16 +41,22 @@ export default function CustomerReviewsSection({
   const reviewList = reviews.length > 0
     ? reviews.map((r) => {
         const prod = products.find(
-          (p) => p.name.toLowerCase() === (r.product_name || '').toLowerCase()
+          (p) =>
+            (r.product_id && p.id === r.product_id) ||
+            p.name.toLowerCase() === (r.product_name || '').toLowerCase()
         );
         return {
           id: r.id,
           customer: r.customer,
           product_name: r.product_name,
           rating: r.rating || 5,
-          headline: 'Verified Review',
+          headline: r.headline || 'Verified Review',
           comment: r.comment,
-          imageUrl: prod ? formatImageUrl(prod.image_url) : 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=600&q=80',
+          imageUrl: r.image_url
+            ? formatImageUrl(r.image_url)
+            : prod
+              ? formatImageUrl(prod.image_url)
+              : 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=600&q=80',
         };
       })
     : defaultReviews;
@@ -104,7 +110,7 @@ export default function CustomerReviewsSection({
 
       <style jsx>{`
         .fraganote-reviews-section {
-          background: #FAF6F4;
+          background: #F2F9FF;
           padding: 60px 0;
         }
         .container {
@@ -139,7 +145,7 @@ export default function CustomerReviewsSection({
           }
         }
         .review-card {
-          border: 1px solid #EDE1DC;
+          border: 1px solid #DCECF9;
           border-radius: 20px;
           padding: 24px;
           display: flex;
@@ -158,7 +164,7 @@ export default function CustomerReviewsSection({
           height: 130px;
           border-radius: 14px;
           overflow: hidden;
-          background: #FAF6F4;
+          background: #F2F9FF;
           flex-shrink: 0;
         }
         .review-prod-img {

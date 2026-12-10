@@ -2,6 +2,12 @@
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
+export interface CartBundleItem {
+  name: string;
+  size: string;
+  quantity?: number;
+}
+
 export interface CartItem {
   id: string; // Unique string combining name and size (e.g. "Silken Oud-100 ml")
   productId: string;
@@ -11,11 +17,23 @@ export interface CartItem {
   image: string;
   size: string;
   quantity: number;
+  bundleItems?: CartBundleItem[];
 }
 
 interface CartContextType {
   cartItems: CartItem[];
-  addToCart: (product: { name: string; category: string; price: string | number; image: string }, size: string, quantity?: number, coords?: { x: number; y: number }) => void;
+  addToCart: (
+    product: {
+      name: string;
+      category: string;
+      price: string | number;
+      image: string;
+      bundleItems?: CartBundleItem[];
+    },
+    size: string,
+    quantity?: number,
+    coords?: { x: number; y: number }
+  ) => void;
   removeFromCart: (productId: string, size: string) => void;
   updateQuantity: (productId: string, size: string, quantity: number) => void;
   clearCart: () => void;
@@ -76,7 +94,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   };
 
   const addToCart = (
-    product: { name: string; category: string; price: string | number; image: string },
+    product: {
+      name: string;
+      category: string;
+      price: string | number;
+      image: string;
+      bundleItems?: CartBundleItem[];
+    },
     size: string,
     quantity: number = 1,
     coords?: { x: number; y: number }
@@ -106,7 +130,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
           price: cleanPrice,
           image: product.image,
           size,
-          quantity
+          quantity,
+          ...(product.bundleItems ? { bundleItems: product.bundleItems } : {})
         }
       ];
     });

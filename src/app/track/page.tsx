@@ -193,14 +193,14 @@ function TrackContent() {
           align-items: center;
           justify-content: center;
           padding: 130px 20px 80px 20px;
-          background: #FAF6F4;
+          background: #F2F9FF;
           color: #1A1617;
           font-family: var(--font-sans);
         }
 
         .track-card {
           background: #FFFFFF;
-          border: 1px solid #EDE1DC;
+          border: 1px solid #DCECF9;
           border-radius: 16px;
           padding: 48px;
           width: 100%;
@@ -247,8 +247,8 @@ function TrackContent() {
           display: flex;
           align-items: center;
           gap: 10px;
-          background: #FAF6F4;
-          border: 1px solid #EDE1DC;
+          background: #F2F9FF;
+          border: 1px solid #DCECF9;
           border-radius: 8px;
           padding: 12px 16px;
           transition: border-color 0.2s;
@@ -271,7 +271,7 @@ function TrackContent() {
         }
         .track-btn {
           background: #1A1617;
-          color: #FAF6F4;
+          color: #F4FAFF;
           border: 1px solid #1A1617;
           padding: 0 24px;
           font-size: 0.82rem;
@@ -307,13 +307,13 @@ function TrackContent() {
         /* Results */
         .track-result-section {
           animation: fadeIn 0.3s ease;
-          border-top: 1px solid #EDE1DC;
+          border-top: 1px solid #DCECF9;
           padding-top: 28px;
         }
 
         .status-banner {
-          background: #FAF6F4;
-          border: 1px solid #EDE1DC;
+          background: #F2F9FF;
+          border: 1px solid #DCECF9;
           border-radius: 10px;
           padding: 20px 24px;
           display: flex;
@@ -372,7 +372,7 @@ function TrackContent() {
           display: flex;
           gap: 20px;
           background: #FFFFFF;
-          border: 1px solid #EDE1DC;
+          border: 1px solid #DCECF9;
           border-radius: 8px;
           padding: 12px 20px;
           margin-bottom: 28px;
@@ -428,7 +428,7 @@ function TrackContent() {
           width: 18px;
           height: 18px;
           border-radius: 50%;
-          border: 2px solid #EDE1DC;
+          border: 2px solid #DCECF9;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -443,7 +443,7 @@ function TrackContent() {
           width: 6px;
           height: 6px;
           border-radius: 50%;
-          background: #EDE1DC;
+          background: #DCECF9;
         }
         .timeline-step.current .inner-dot {
           background: #D99458;
@@ -451,7 +451,7 @@ function TrackContent() {
         .step-line {
           width: 2px;
           flex: 1;
-          background: #EDE1DC;
+          background: #DCECF9;
           margin: 4px 0;
           min-height: 44px;
         }
@@ -480,8 +480,8 @@ function TrackContent() {
           text-align: center;
           color: #7A6E6A;
           font-size: 0.85rem;
-          background: #FAF6F4;
-          border: 1px solid #EDE1DC;
+          background: #F2F9FF;
+          border: 1px solid #DCECF9;
           border-radius: 8px;
         }
 

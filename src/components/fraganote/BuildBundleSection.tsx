@@ -1,62 +1,109 @@
 'use client';
 
-import Link from 'next/link';
-import { HomepageBundleCard } from '@/lib/types';
+import { useState } from 'react';
+import { HomepageBundleCard, HydratedCombo } from '@/lib/types';
 import { formatImageUrl } from '@/lib/formatImageUrl';
+import CombosModal from './CombosModal';
 
 interface BuildBundleSectionProps {
   bundles?: HomepageBundleCard[];
+  combos?: HydratedCombo[];
   title?: string;
 }
 
 export default function BuildBundleSection({
   bundles = [],
+  combos = [],
   title = 'BUILD YOUR BUNDLE',
 }: BuildBundleSectionProps) {
-  if (!bundles || bundles.length === 0) return null;
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const primaryCard = bundles[0] || {
+    id: '1',
+    title: 'CURATED PERFUME COMBOS & DUOS',
+    subtitle: 'EXPLORE ADMIN-CRAFTED BUNDLES & SAVE',
+    buttonText: 'EXPLORE COMBOS →',
+    buttonUrl: '/combos',
+    imageUrl: '/images/wide-lineup.png',
+  };
+
+  const rawImg = primaryCard.imageUrl || '';
+  const isLegacyStock =
+    rawImg.includes('images.unsplash.com/photo-1592945403244') ||
+    rawImg.includes('images.unsplash.com/photo-1547887537');
+  const imgSrc = !isLegacyStock && rawImg ? formatImageUrl(rawImg) : '/images/wide-lineup.png';
+
+  const activeCountLabel =
+    combos.length > 0
+      ? `${combos.length} ${combos.length === 1 ? 'CURATED COMBO' : 'CURATED COMBOS'} LIVE`
+      : 'ETERNYX EXCLUSIVE SETS';
 
   return (
     <section className="fraganote-bundle-section">
       <div className="container">
         <h2 className="section-title">{title}</h2>
 
-        <div className="bundles-grid">
-          {bundles.map((bundle) => {
-            const imgSrc = formatImageUrl(bundle.imageUrl) || 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=1000&q=80';
-            return (
-              <div key={bundle.id} className="bundle-card">
-                <img
-                  src={imgSrc}
-                  alt={bundle.title}
-                  className="bundle-bg-image"
-                  referrerPolicy="no-referrer"
-                />
-                <div className="bundle-overlay" />
+        <div
+          role="button"
+          tabIndex={0}
+          className="single-bundle-hero"
+          onClick={() => setIsModalOpen(true)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setIsModalOpen(true);
+            }
+          }}
+        >
+          <img
+            src={imgSrc}
+            alt={primaryCard.title}
+            className="bundle-bg-image"
+            referrerPolicy="no-referrer"
+          />
+          <div className="bundle-overlay" />
 
-                <div className="bundle-content">
-                  <h3 className="bundle-heading">{bundle.title}</h3>
-                  {bundle.subtitle && (
-                    <span className="bundle-discount-badge">{bundle.subtitle}</span>
-                  )}
-                  <Link href={bundle.buttonUrl || '/shop'} className="bundle-cta-btn">
-                    {bundle.buttonText || 'BUILD BUNDLE ↗'}
-                  </Link>
-                </div>
-              </div>
-            );
-          })}
+          <div className="bundle-content">
+            <span className="bundle-live-pill">
+              <span className="live-dot" />
+              {activeCountLabel}
+            </span>
+
+            <h3 className="bundle-heading">{primaryCard.title}</h3>
+
+            {primaryCard.subtitle && (
+              <p className="bundle-discount-badge">{primaryCard.subtitle}</p>
+            )}
+
+            <button
+              type="button"
+              className="bundle-cta-btn"
+              onClick={(e) => {
+                e.stopPropagation();
+                setIsModalOpen(true);
+              }}
+            >
+              {primaryCard.buttonText || 'EXPLORE COMBOS →'}
+            </button>
+          </div>
         </div>
       </div>
 
+      <CombosModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        initialCombos={combos}
+      />
+
       <style jsx>{`
         .fraganote-bundle-section {
-          background: #FAF6F4;
-          padding: 50px 0;
+          background: #F2F9FF;
+          padding: 54px 0;
         }
         .container {
-          max-width: 1400px;
+          max-width: 1240px;
           margin: 0 auto;
-          padding: 0 16px;
+          padding: 0 20px;
         }
         .section-title {
           font-family: var(--font-sans, system-ui);
@@ -66,34 +113,23 @@ export default function BuildBundleSection({
           text-align: center;
           letter-spacing: -0.02em;
           text-transform: uppercase;
-          margin: 0 0 32px 0;
+          margin: 0 0 30px 0;
         }
-        .bundles-grid {
-          display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          gap: 24px;
-        }
-        @media (max-width: 768px) {
-          .bundles-grid {
-            grid-template-columns: 1fr;
-            gap: 18px;
-          }
-          .section-title {
-            font-size: 1.4rem;
-          }
-        }
-        .bundle-card {
+        .single-bundle-hero {
           position: relative;
-          height: 380px;
-          border-radius: 22px;
+          height: 360px;
+          width: 100%;
+          border-radius: 26px;
           overflow: hidden;
-          background: #1A1617;
-          box-shadow: 0 12px 30px rgba(26, 22, 23, 0.08);
-          transition: transform 0.3s ease, box-shadow 0.3s ease;
+          background: #141112;
+          border: 1px solid rgba(217, 148, 88, 0.28);
+          box-shadow: 0 20px 46px rgba(26, 22, 23, 0.14);
+          cursor: pointer;
+          transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
         }
-        .bundle-card:hover {
+        .single-bundle-hero:hover {
           transform: translateY(-4px);
-          box-shadow: 0 18px 40px rgba(26, 22, 23, 0.16);
+          box-shadow: 0 28px 56px rgba(26, 22, 23, 0.22);
         }
         .bundle-bg-image {
           position: absolute;
@@ -101,62 +137,116 @@ export default function BuildBundleSection({
           width: 100%;
           height: 100%;
           object-fit: cover;
-          transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .bundle-card:hover .bundle-bg-image {
-          transform: scale(1.05);
+        .single-bundle-hero:hover .bundle-bg-image {
+          transform: scale(1.04);
         }
         .bundle-overlay {
           position: absolute;
           inset: 0;
-          background: linear-gradient(to top, rgba(26, 22, 23, 0.8) 0%, rgba(26, 22, 23, 0.25) 60%, transparent 100%);
+          background: linear-gradient(
+            90deg,
+            rgba(20, 17, 18, 0.9) 0%,
+            rgba(20, 17, 18, 0.68) 48%,
+            rgba(20, 17, 18, 0.2) 100%
+          );
           z-index: 1;
         }
         .bundle-content {
-          position: absolute;
-          inset: 0;
+          position: relative;
+          height: 100%;
           z-index: 2;
-          padding: 32px 28px;
+          padding: 40px 44px;
           display: flex;
           flex-direction: column;
           align-items: flex-start;
-          justify-content: flex-end;
+          justify-content: center;
+          max-width: 600px;
+        }
+        .bundle-live-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: rgba(255, 255, 255, 0.12);
+          backdrop-filter: blur(8px);
+          border: 1px solid rgba(255, 255, 255, 0.22);
+          color: #FFE0C2;
+          font-size: 0.7rem;
+          font-weight: 800;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          padding: 6px 14px;
+          border-radius: 9999px;
+          margin-bottom: 16px;
+        }
+        .live-dot {
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: #D99458;
+          box-shadow: 0 0 8px #D99458;
         }
         .bundle-heading {
           font-family: var(--font-sans, system-ui);
-          font-size: 1.45rem;
+          font-size: 2rem;
           font-weight: 900;
-          color: #FAF6F4;
-          line-height: 1.25;
-          letter-spacing: -0.01em;
+          color: #F4FAFF;
+          line-height: 1.15;
+          letter-spacing: -0.02em;
           text-transform: uppercase;
-          margin: 0 0 12px 0;
-          max-width: 320px;
+          margin: 0 0 10px 0;
         }
         .bundle-discount-badge {
           color: #D99458;
-          font-size: 0.88rem;
+          font-size: 0.95rem;
           font-weight: 800;
           letter-spacing: 0.08em;
           text-transform: uppercase;
-          margin-bottom: 20px;
+          margin: 0 0 24px 0;
         }
         .bundle-cta-btn {
           background: #D99458;
-          color: #1A1617;
-          padding: 11px 24px;
+          color: #141112;
+          border: none;
+          padding: 13px 28px;
           border-radius: 9999px;
           font-family: var(--font-sans, system-ui);
-          font-size: 0.85rem;
-          font-weight: 800;
-          letter-spacing: 0.06em;
+          font-size: 0.84rem;
+          font-weight: 900;
+          letter-spacing: 0.08em;
           text-transform: uppercase;
-          text-decoration: none;
+          cursor: pointer;
+          box-shadow: 0 8px 22px rgba(217, 148, 88, 0.35);
           transition: background 0.2s ease, transform 0.15s ease;
         }
         .bundle-cta-btn:hover {
-          background: #C47E42;
+          background: #F2F9FF;
           transform: scale(1.03);
+        }
+        @media (max-width: 768px) {
+          .section-title {
+            font-size: 1.45rem;
+          }
+          .single-bundle-hero {
+            height: 310px;
+            border-radius: 20px;
+          }
+          .bundle-overlay {
+            background: linear-gradient(
+              to top,
+              rgba(20, 17, 18, 0.92) 0%,
+              rgba(20, 17, 18, 0.55) 60%,
+              rgba(20, 17, 18, 0.2) 100%
+            );
+          }
+          .bundle-content {
+            padding: 26px 22px;
+            justify-content: flex-end;
+          }
+          .bundle-heading {
+            font-size: 1.45rem;
+          }
         }
       `}</style>
     </section>

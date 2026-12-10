@@ -87,7 +87,7 @@ export default function ShopByNoteProfileSection({
 
       <style jsx>{`
         .fraganote-note-section {
-          background: #FAF6F4;
+          background: #F2F9FF;
           padding: 60px 0;
         }
         .container {
@@ -142,8 +142,8 @@ export default function ShopByNoteProfileSection({
           height: 72px;
           border-radius: 16px;
           overflow: hidden;
-          background: #FAF6F4;
-          border: 2px solid #EDE1DC;
+          background: #F2F9FF;
+          border: 2px solid #DCECF9;
           transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
         .note-avatar-item.active .avatar-img-frame {

@@ -2,7 +2,9 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import productsData from '@/data/products.json';
 import { productService } from '@/services/productService';
+import { settingsService } from '@/services/settingsService';
 import { Product } from '@/lib/types';
+import { DEFAULT_PRODUCT_PAGE_CONFIG, ProductPageConfig } from '@/lib/productPageDefaults';
 import ProductDetailClient from '@/components/ProductDetailClient';
 
 export const dynamic = 'force-dynamic';
@@ -101,11 +103,18 @@ export default async function ProductPage({ params }: PageProps) {
   const { slug } = await params;
 
   let dbProduct: Product | undefined;
+  let productPageConfig: ProductPageConfig = DEFAULT_PRODUCT_PAGE_CONFIG;
   try {
-    const dbProducts = await productService.getAll();
+    const [dbProducts, loadedConfig] = await Promise.all([
+      productService.getAll(),
+      settingsService.get<ProductPageConfig>('product_page_config', DEFAULT_PRODUCT_PAGE_CONFIG),
+    ]);
     dbProduct = dbProducts.find(
       (p) => getSlug(p.name) === slug.toLowerCase().trim() || p.id === slug
     );
+    if (loadedConfig) {
+      productPageConfig = { ...DEFAULT_PRODUCT_PAGE_CONFIG, ...loadedConfig };
+    }
   } catch (e) {
     console.warn('ProductPage db fetch fallback:', e);
   }
@@ -123,6 +132,8 @@ export default async function ProductPage({ params }: PageProps) {
     name: dbProduct ? dbProduct.name : richProductData?.name,
     category: dbProduct?.category || richProductData?.category || 'Eau de Parfum',
     price: dbProduct ? Number(dbProduct.price) : (Number(richProductData?.price) || 599),
+    compare_at_price: dbProduct?.compare_at_price,
+    rating: dbProduct?.rating,
     description: dbProduct?.description || richProductData?.description || '',
     volume: dbProduct?.volume || '100ml',
     image_url: dbProduct?.image_url || richProductData?.image_url || '',
@@ -144,12 +155,20 @@ export default async function ProductPage({ params }: PageProps) {
     additional_images: (dbProduct?.additional_images && dbProduct.additional_images.length > 0)
       ? dbProduct.additional_images
       : (richProductData?.additional_images || []),
-    hook: richProductData?.hook,
+    hook: dbProduct?.hook || richProductData?.hook,
+    check_pills: dbProduct?.check_pills,
+    why_bullets: dbProduct?.why_bullets,
     specs: richProductData?.specs,
-    key_features: richProductData?.key_features,
-    fragrance_journey: richProductData?.fragrance_journey,
+    key_features: dbProduct?.key_features !== undefined
+      ? dbProduct.key_features
+      : richProductData?.key_features,
+    fragrance_journey: (dbProduct?.fragrance_journey && (dbProduct.fragrance_journey.opening || dbProduct.fragrance_journey.heart || dbProduct.fragrance_journey.dry_down))
+      ? dbProduct.fragrance_journey
+      : richProductData?.fragrance_journey,
     perfect_for: richProductData?.perfect_for,
-    faqs: richProductData?.faqs,
+    faqs: dbProduct?.faqs !== undefined
+      ? dbProduct.faqs
+      : richProductData?.faqs,
     cross_sells: richProductData?.cross_sells,
     upsell: richProductData?.upsell,
     amazon_bullets: richProductData?.amazon_bullets,
@@ -259,7 +278,7 @@ export default async function ProductPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <ProductDetailClient product={product} richData={richProductData} />
+      <ProductDetailClient product={product} richData={richProductData} config={productPageConfig} />
     </>
   );
 }

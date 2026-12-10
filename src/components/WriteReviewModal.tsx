@@ -79,13 +79,13 @@ export default function WriteReviewModal({
   };
 
   return (
-    <div 
-      className="review-modal-backdrop" 
+    <div
+      className="review-modal-backdrop"
       onClick={onClose}
       style={{
         position: 'fixed',
         inset: 0,
-        backgroundColor: 'rgba(0, 0, 0, 0.85)',
+        backgroundColor: 'rgba(26, 22, 23, 0.55)',
         backdropFilter: 'blur(10px)',
         WebkitBackdropFilter: 'blur(10px)',
         zIndex: 999999,
@@ -95,18 +95,18 @@ export default function WriteReviewModal({
         padding: '20px',
       }}
     >
-      <div 
-        className="review-modal-card" 
+      <div
+        className="review-modal-card"
         onClick={(e) => e.stopPropagation()}
         style={{
           width: '100%',
           maxWidth: '520px',
-          background: 'linear-gradient(145deg, #161514 0%, #0d0c0b 100%)',
-          border: '1px solid rgba(200, 165, 100, 0.35)',
+          background: '#F2F9FF',
+          border: '1px solid #DCECF9',
           borderRadius: '16px',
           padding: '36px 32px',
-          color: '#ffffff',
-          boxShadow: '0 25px 60px rgba(0,0,0,0.8), 0 0 40px rgba(200,165,100,0.15)',
+          color: '#1A1617',
+          boxShadow: '0 24px 60px rgba(26, 22, 23, 0.18)',
           position: 'relative',
           animation: 'modalSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
         }}
@@ -120,17 +120,18 @@ export default function WriteReviewModal({
             position: 'absolute',
             top: '20px',
             right: '20px',
-            background: 'rgba(255, 255, 255, 0.05)',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
+            background: '#FFFFFF',
+            border: '1px solid #DCECF9',
             borderRadius: '50%',
             width: '36px',
             height: '36px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: '#fff',
+            color: '#1A1617',
             cursor: 'pointer',
             transition: 'all 0.2s',
+            boxShadow: '0 2px 8px rgba(26, 22, 23, 0.06)',
           }}
         >
           ✕
@@ -138,42 +139,42 @@ export default function WriteReviewModal({
 
         {isSuccess ? (
           <div style={{ textAlign: 'center', padding: '30px 10px' }}>
-            <div 
-              style={{ 
-                width: '64px', 
-                height: '64px', 
-                borderRadius: '50%', 
-                background: 'rgba(200, 165, 100, 0.15)', 
-                border: '1.5px solid #d4af37',
-                display: 'flex', 
-                alignItems: 'center', 
-                justifyContent: 'center', 
+            <div
+              style={{
+                width: '64px',
+                height: '64px',
+                borderRadius: '50%',
+                background: 'rgba(217, 148, 88, 0.14)',
+                border: '1.5px solid #D99458',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
                 margin: '0 auto 20px',
                 fontSize: '28px',
-                color: '#d4af37'
+                color: '#D99458',
               }}
             >
               ✓
             </div>
-            <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.6rem', color: '#fff', marginBottom: '10px' }}>
+            <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.6rem', color: '#1A1617', marginBottom: '10px' }}>
               Thank You!
             </h3>
-            <p style={{ color: 'rgba(255, 255, 255, 0.65)', fontSize: '0.9rem', lineHeight: 1.6 }}>
-              Your review for <strong style={{ color: '#d4af37' }}>{productName}</strong> has been submitted and is pending verification.
+            <p style={{ color: '#4A403E', fontSize: '0.9rem', lineHeight: 1.6 }}>
+              Your review for <strong style={{ color: '#D99458' }}>{productName}</strong> has been submitted and is pending verification.
             </p>
           </div>
         ) : (
           <form onSubmit={handleSubmit}>
-            <p style={{ fontSize: '0.7rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(200, 165, 100, 0.9)', marginBottom: '6px' }}>
+            <p style={{ fontSize: '0.7rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#D99458', fontWeight: 700, marginBottom: '6px' }}>
               Client Impression
             </p>
-            <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.7rem', fontWeight: 300, color: '#fff', marginBottom: '20px' }}>
+            <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.7rem', fontWeight: 500, color: '#1A1617', marginBottom: '20px' }}>
               Review {productName}
             </h2>
 
             {/* Star Rating Selector */}
             <div style={{ marginBottom: '24px' }}>
-              <label style={{ display: 'block', fontSize: '0.8rem', color: 'rgba(255, 255, 255, 0.6)', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+              <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#7A6E6A', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                 Your Rating
               </label>
               <div style={{ display: 'flex', gap: '8px', cursor: 'pointer' }}>
@@ -188,7 +189,7 @@ export default function WriteReviewModal({
                       background: 'none',
                       border: 'none',
                       fontSize: '28px',
-                      color: star <= (hoverRating ?? rating) ? '#d4af37' : 'rgba(255,255,255,0.2)',
+                      color: star <= (hoverRating ?? rating) ? '#D99458' : '#CBD5E1',
                       cursor: 'pointer',
                       padding: '2px',
                       transition: 'transform 0.15s, color 0.15s',
@@ -203,7 +204,7 @@ export default function WriteReviewModal({
 
             {/* Name Input */}
             <div style={{ marginBottom: '20px' }}>
-              <label style={{ display: 'block', fontSize: '0.8rem', color: 'rgba(255, 255, 255, 0.6)', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+              <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#7A6E6A', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                 Your Name
               </label>
               <input
@@ -215,10 +216,10 @@ export default function WriteReviewModal({
                 style={{
                   width: '100%',
                   padding: '12px 16px',
-                  background: 'rgba(255, 255, 255, 0.04)',
-                  border: '1px solid rgba(255, 255, 255, 0.12)',
+                  background: '#FFFFFF',
+                  border: '1px solid #DCECF9',
                   borderRadius: '8px',
-                  color: '#fff',
+                  color: '#1A1617',
                   fontSize: '0.95rem',
                   outline: 'none',
                 }}
@@ -227,8 +228,8 @@ export default function WriteReviewModal({
 
             {/* Review Comment */}
             <div style={{ marginBottom: '24px' }}>
-              <label style={{ display: 'block', fontSize: '0.8rem', color: 'rgba(255, 255, 255, 0.6)', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-                Your Experience & Scent Notes
+              <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#7A6E6A', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                Your Experience &amp; Scent Notes
               </label>
               <textarea
                 placeholder="Describe the projection, longevity, opening notes, and compliments you received..."
@@ -239,10 +240,10 @@ export default function WriteReviewModal({
                 style={{
                   width: '100%',
                   padding: '12px 16px',
-                  background: 'rgba(255, 255, 255, 0.04)',
-                  border: '1px solid rgba(255, 255, 255, 0.12)',
+                  background: '#FFFFFF',
+                  border: '1px solid #DCECF9',
                   borderRadius: '8px',
-                  color: '#fff',
+                  color: '#1A1617',
                   fontSize: '0.95rem',
                   outline: 'none',
                   resize: 'vertical',
@@ -252,7 +253,7 @@ export default function WriteReviewModal({
             </div>
 
             {error && (
-              <p style={{ color: '#ff6b6b', fontSize: '0.85rem', marginBottom: '16px' }}>
+              <p style={{ color: '#DC2626', fontSize: '0.85rem', marginBottom: '16px', fontWeight: 500 }}>
                 {error}
               </p>
             )}
@@ -262,18 +263,18 @@ export default function WriteReviewModal({
               disabled={isSubmitting}
               style={{
                 width: '100%',
-                padding: '14px',
-                background: 'linear-gradient(135deg, #e8cf91 0%, #c8a564 50%, #9e7f3b 100%)',
-                color: '#000',
-                border: 'none',
+                padding: '15px',
+                background: '#1A1617',
+                color: '#F4FAFF',
+                border: '1px solid #1A1617',
                 borderRadius: '8px',
-                fontSize: '0.85rem',
-                fontWeight: 600,
-                letterSpacing: '0.15em',
+                fontSize: '0.8rem',
+                fontWeight: 700,
+                letterSpacing: '0.18em',
                 textTransform: 'uppercase',
                 cursor: isSubmitting ? 'not-allowed' : 'pointer',
                 opacity: isSubmitting ? 0.7 : 1,
-                boxShadow: '0 4px 20px rgba(200, 165, 100, 0.3)',
+                boxShadow: '0 6px 20px rgba(26, 22, 23, 0.14)',
                 transition: 'all 0.2s',
               }}
             >

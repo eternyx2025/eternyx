@@ -5,17 +5,19 @@ import { reelService } from '@/services/reelService';
 import { reviewService } from '@/services/reviewService';
 import { homepageService } from '@/services/homepageService';
 import { settingsService } from '@/services/settingsService';
+import { comboService } from '@/services/comboService';
 
 export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
-  const [banners, products, reels, reviews, homepageData, allSettings] = await Promise.all([
+  const [banners, products, reels, reviews, homepageData, allSettings, combos] = await Promise.all([
     bannerService.getAll().catch(() => []),
     productService.getAll().catch(() => []),
     reelService.getAll().catch(() => []),
     reviewService.getAll().catch(() => []),
     homepageService.getAll().catch(() => null),
     settingsService.getAll().catch(() => ({})),
+    comboService.getActiveHydrated().catch(() => []),
   ]);
 
   const activeBanners = banners
@@ -70,6 +72,7 @@ export default async function HomePage() {
       initialProducts={visibleProducts.length > 0 ? visibleProducts : undefined}
       initialReels={activeReels}
       initialReviews={publishedReviews}
+      initialCombos={combos}
       homepageData={homepageData || undefined}
       settings={allSettings}
     />

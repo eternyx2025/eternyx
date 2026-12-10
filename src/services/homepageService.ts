@@ -89,41 +89,18 @@ export const homepageService = {
     settingsService.set('homepage_titles', val),
 
   getAll: async () => {
-    const [
-      announcements,
-      categoryPills,
-      popup,
-      press,
-      bundles,
-      noteProfiles,
-      retailPartners,
-      promises,
-      instagram,
-      titles,
-    ] = await Promise.all([
-      homepageService.getAnnouncements(),
-      homepageService.getCategoryPills(),
-      homepageService.getPopup(),
-      homepageService.getPress(),
-      homepageService.getBundles(),
-      homepageService.getNoteProfiles(),
-      homepageService.getRetailPartners(),
-      homepageService.getPromises(),
-      homepageService.getInstagram(),
-      homepageService.getTitles(),
-    ]);
-
+    const all = await settingsService.getAll();
     return {
-      announcements,
-      categoryPills,
-      popup,
-      press,
-      bundles,
-      noteProfiles,
-      retailPartners,
-      promises,
-      instagram,
-      titles,
+      announcements: (all.homepage_announcements as HomepageAnnouncement[]) ?? DEFAULT_ANNOUNCEMENTS,
+      categoryPills: (all.homepage_category_pills as HomepageCategoryPill[]) ?? DEFAULT_CATEGORY_PILLS,
+      popup: (all.homepage_popup as HomepagePopup) ?? DEFAULT_POPUP,
+      press: (all.homepage_press as HomepagePressItem[]) ?? DEFAULT_PRESS,
+      bundles: (all.homepage_bundles as HomepageBundleCard[]) ?? DEFAULT_BUNDLES,
+      noteProfiles: (all.homepage_note_profiles as HomepageNoteProfile[]) ?? DEFAULT_NOTE_PROFILES,
+      retailPartners: (all.homepage_retail_partners as HomepageRetailPartner[]) ?? DEFAULT_RETAIL_PARTNERS,
+      promises: (all.homepage_promises as HomepagePromise[]) ?? DEFAULT_PROMISES,
+      instagram: (all.homepage_instagram as HomepageInstagramPost[]) ?? DEFAULT_INSTAGRAM,
+      titles: (all.homepage_titles as HomepageTitles) ?? DEFAULT_TITLES,
     };
   },
 };

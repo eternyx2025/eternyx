@@ -559,7 +559,7 @@ export default function AuthModal() {
         }
         .auth-modal-box {
           background: #FFFFFF;
-          border: 1px solid #EDE1DC;
+          border: 1px solid #DCECF9;
           box-shadow: 0 20px 50px rgba(26, 22, 23, 0.15);
           border-radius: 8px;
           width: 100%;
@@ -618,7 +618,7 @@ export default function AuthModal() {
         }
         .auth-tabs {
           display: flex;
-          border-bottom: 1px solid #EDE1DC;
+          border-bottom: 1px solid #DCECF9;
           margin-bottom: 24px;
         }
         .auth-tab {
@@ -700,7 +700,7 @@ export default function AuthModal() {
         }
         .form-group input {
           background: #FFFFFF;
-          border: 1.5px solid #EDE1DC;
+          border: 1.5px solid #DCECF9;
           border-radius: 4px;
           padding: 11px 14px;
           color: #1A1617;
@@ -745,7 +745,7 @@ export default function AuthModal() {
         }
         .btn-gold-submit {
           background: #1A1617;
-          color: #FAF6F4;
+          color: #F4FAFF;
           border: none;
           padding: 13px 20px;
           border-radius: 4px;
@@ -776,15 +776,15 @@ export default function AuthModal() {
           content: '';
           flex: 1;
           height: 1px;
-          background: #EDE1DC;
+          background: #DCECF9;
         }
         .auth-divider span {
           padding: 0 12px;
           letter-spacing: 0.1em;
         }
         .btn-ghost-secondary {
-          background: #FAF6F4;
-          border: 1.5px solid #EDE1DC;
+          background: #F2F9FF;
+          border: 1.5px solid #DCECF9;
           color: #1A1617;
           padding: 11px 16px;
           border-radius: 4px;

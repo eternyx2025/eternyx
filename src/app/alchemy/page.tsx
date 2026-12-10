@@ -136,10 +136,10 @@ export default function AlchemyPage() {
           <div className="svg-container">
             <svg viewBox="0 0 800 350" className="chart-svg">
               {/* Grids */}
-              <line x1="50" y1="50" x2="750" y2="50" stroke="#EDE1DC" />
-              <line x1="50" y1="125" x2="750" y2="125" stroke="#EDE1DC" />
-              <line x1="50" y1="200" x2="750" y2="200" stroke="#EDE1DC" />
-              <line x1="50" y1="275" x2="750" y2="275" stroke="#EDE1DC" />
+              <line x1="50" y1="50" x2="750" y2="50" stroke="#DCECF9" />
+              <line x1="50" y1="125" x2="750" y2="125" stroke="#DCECF9" />
+              <line x1="50" y1="200" x2="750" y2="200" stroke="#DCECF9" />
+              <line x1="50" y1="275" x2="750" y2="275" stroke="#DCECF9" />
               
               {/* Axes */}
               <line x1="50" y1="300" x2="750" y2="300" stroke="#7A6E6A" strokeWidth="1.5" />
@@ -226,7 +226,7 @@ export default function AlchemyPage() {
       <style jsx>{`
         .alchemy-container {
           min-height: 100vh;
-          background-color: #FAF6F4;
+          background-color: #F2F9FF;
           padding: 140px 50px 80px 50px;
           display: flex;
           flex-direction: column;
@@ -290,7 +290,7 @@ export default function AlchemyPage() {
           flex-direction: column;
           align-items: center;
           background: #FFFFFF;
-          border: 1px solid #EDE1DC;
+          border: 1px solid #DCECF9;
           border-radius: 6px;
           padding: 40px;
           box-shadow: 0 4px 16px rgba(26, 22, 23, 0.03);
@@ -321,8 +321,8 @@ export default function AlchemyPage() {
 
         .pyramid-layer {
           width: 100%;
-          background: #FAF6F4;
-          border: 1.5px solid #EDE1DC;
+          background: #F2F9FF;
+          border: 1.5px solid #DCECF9;
           color: #7A6E6A;
           padding: 24px 20px;
           cursor: pointer;
@@ -404,7 +404,7 @@ export default function AlchemyPage() {
 
         .glass-card {
           background: #FFFFFF;
-          border: 1px solid #EDE1DC;
+          border: 1px solid #DCECF9;
           border-radius: 6px;
           box-shadow: 0 4px 16px rgba(26, 22, 23, 0.03);
         }
@@ -444,7 +444,7 @@ export default function AlchemyPage() {
         }
 
         .ingredients-list {
-          border-top: 1px solid #EDE1DC;
+          border-top: 1px solid #DCECF9;
           padding-top: 24px;
         }
 
@@ -459,10 +459,10 @@ export default function AlchemyPage() {
 
         .ingredient-item {
           margin-bottom: 16px;
-          background: #FAF6F4;
+          background: #F2F9FF;
           padding: 14px 18px;
           border-radius: 6px;
-          border: 1px solid #EDE1DC;
+          border: 1px solid #DCECF9;
         }
 
         .ing-header {
@@ -520,8 +520,8 @@ export default function AlchemyPage() {
 
         .svg-container {
           width: 100%;
-          background: #FAF6F4;
-          border: 1px solid #EDE1DC;
+          background: #F2F9FF;
+          border: 1px solid #DCECF9;
           border-radius: 6px;
           padding: 20px;
           margin-bottom: 24px;

@@ -211,7 +211,7 @@ export default function FloatingCart() {
           align-items: center;
           justify-content: center;
           cursor: pointer;
-          z-index: 100000;
+          z-index: 900;
           box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(212, 175, 55, 0.12);
           transition: border-color 0.3s ease, background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
           animation: ambientBreathe 4s ease-in-out infinite;

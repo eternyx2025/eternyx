@@ -56,19 +56,11 @@ export const DEFAULT_PRESS: HomepagePressItem[] = [
 export const DEFAULT_BUNDLES: HomepageBundleCard[] = [
   {
     id: '1',
-    title: 'PICK, PAIR AND LAYER YOUR WAY',
-    subtitle: 'SAVE UPTO 60% OFF',
-    buttonText: 'BUILD BUNDLE ↗',
-    buttonUrl: '/shop',
-    imageUrl: 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=1000&q=80',
-  },
-  {
-    id: '2',
-    title: 'PICK ANY 4 X 10ML OF YOUR CHOICE',
-    subtitle: 'SAVE UPTO 60% OFF',
-    buttonText: 'BUILD BUNDLE ↗',
-    buttonUrl: '/shop',
-    imageUrl: 'https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&w=1000&q=80',
+    title: 'CURATED PERFUME COMBOS & DUOS',
+    subtitle: 'EXPLORE ADMIN-CRAFTED BUNDLES & SAVE',
+    buttonText: 'VIEW COMBOS →',
+    buttonUrl: '/combos',
+    imageUrl: '/images/wide-lineup.png',
   },
 ];
 

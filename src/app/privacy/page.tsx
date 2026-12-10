@@ -110,7 +110,7 @@ export default function PrivacyPage() {
       <style>{`
         .policy-page-container {
           min-height: 100vh;
-          background: #FAF6F4;
+          background: #F2F9FF;
           color: #1A1617;
           padding: 140px 24px 80px 24px;
           display: flex;
@@ -159,7 +159,7 @@ export default function PrivacyPage() {
 
         .policy-card {
           background: #FFFFFF;
-          border: 1px solid #EDE1DC;
+          border: 1px solid #DCECF9;
           border-radius: 12px;
           padding: 48px 40px;
           box-shadow: 0 4px 20px rgba(26, 22, 23, 0.03);
@@ -221,7 +221,7 @@ export default function PrivacyPage() {
         }
 
         .address-box {
-          background: #FAF6F4;
+          background: #F2F9FF;
           border-left: 3px solid #D99458;
           padding: 16px 20px;
           border-radius: 0 6px 6px 0;
@@ -253,7 +253,7 @@ export default function PrivacyPage() {
 
         .policy-divider {
           height: 1px;
-          background: #EDE1DC;
+          background: #DCECF9;
           margin: 32px 0;
         }
 
@@ -262,7 +262,7 @@ export default function PrivacyPage() {
           gap: 16px;
           margin-top: 40px;
           padding-top: 24px;
-          border-top: 1px solid #EDE1DC;
+          border-top: 1px solid #DCECF9;
           flex-wrap: wrap;
         }
 
@@ -280,7 +280,7 @@ export default function PrivacyPage() {
 
         .policy-action-btn.primary {
           background: #1A1617;
-          color: #FAF6F4;
+          color: #F4FAFF;
           border: 1px solid #1A1617;
         }
 
@@ -290,9 +290,9 @@ export default function PrivacyPage() {
         }
 
         .policy-action-btn.secondary {
-          background: #FAF6F4;
+          background: #F2F9FF;
           color: #1A1617;
-          border: 1px solid #EDE1DC;
+          border: 1px solid #DCECF9;
         }
 
         .policy-action-btn.secondary:hover {

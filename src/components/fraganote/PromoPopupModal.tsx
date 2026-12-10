@@ -94,7 +94,7 @@ export default function PromoPopupModal({ popup }: PromoPopupModalProps) {
         }
         .popup-dialog {
           background: #FFFFFF;
-          border: 1px solid #EDE1DC;
+          border: 1px solid #DCECF9;
           border-radius: 18px;
           overflow: hidden;
           width: 100%;
@@ -108,7 +108,7 @@ export default function PromoPopupModal({ popup }: PromoPopupModalProps) {
           top: 14px;
           right: 14px;
           background: rgba(26, 22, 23, 0.65);
-          color: #FAF6F4;
+          color: #F4FAFF;
           border: none;
           width: 32px;
           height: 32px;
@@ -128,7 +128,7 @@ export default function PromoPopupModal({ popup }: PromoPopupModalProps) {
           width: 100%;
           height: 250px;
           overflow: hidden;
-          background: #FAF6F4;
+          background: #F2F9FF;
         }
         .popup-banner-image {
           width: 100%;
@@ -158,7 +158,7 @@ export default function PromoPopupModal({ popup }: PromoPopupModalProps) {
           display: inline-block;
           width: 100%;
           background: #1A1617;
-          color: #FAF6F4;
+          color: #F4FAFF;
           padding: 12px 24px;
           border-radius: 9999px;
           font-weight: 700;

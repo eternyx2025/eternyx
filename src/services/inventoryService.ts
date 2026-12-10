@@ -155,10 +155,36 @@ export const inventoryService = {
 
   // Deduct inventory when customer order is confirmed/paid
   deductStock: async (
-    items: { name: string; size: string; quantity: number }[]
+    items: {
+      name: string;
+      size: string;
+      quantity: number;
+      bundleItems?: { name: string; size: string; quantity?: number }[];
+    }[]
   ): Promise<void> => {
     try {
+      // Expand any combo/bundle items into individual perfume deductions
+      const expandedTargets: { name: string; size: string; quantity: number }[] = [];
       for (const item of items) {
+        const orderQty = Number(item.quantity) || 1;
+        if (Array.isArray(item.bundleItems) && item.bundleItems.length > 0) {
+          for (const sub of item.bundleItems) {
+            expandedTargets.push({
+              name: sub.name,
+              size: sub.size,
+              quantity: orderQty * (Number(sub.quantity) || 1),
+            });
+          }
+        } else {
+          expandedTargets.push({
+            name: item.name,
+            size: item.size,
+            quantity: orderQty,
+          });
+        }
+      }
+
+      for (const item of expandedTargets) {
         const qtyToDeduct = Number(item.quantity) || 1;
         // Lookup product by name
         const products = await query<any[]>(

@@ -41,6 +41,21 @@ function getPublicDir(): string {
   return path.join(process.cwd(), 'public');
 }
 
+function getMimeType(fileNameOrPath: string): string {
+  const ext = path.extname(fileNameOrPath).toLowerCase();
+  if (ext === '.mp4') return 'video/mp4';
+  if (ext === '.webm') return 'video/webm';
+  if (ext === '.ogg') return 'video/ogg';
+  if (ext === '.mov') return 'video/quicktime';
+  if (ext === '.webp') return 'image/webp';
+  if (ext === '.jpg' || ext === '.jpeg') return 'image/jpeg';
+  if (ext === '.png') return 'image/png';
+  if (ext === '.gif') return 'image/gif';
+  if (ext === '.jxl') return 'image/jxl';
+  if (ext === '.svg') return 'image/svg+xml';
+  return 'application/octet-stream';
+}
+
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ filename: string }> }
@@ -55,6 +70,11 @@ export async function GET(
     const sanitizedFilename = path.basename(filename);
     const rangeHeader = request.headers.get('range');
     const publicDir = getPublicDir();
+    const host = request.headers.get('host') || '';
+    const isLocalHost =
+      host.startsWith('localhost') ||
+      host.startsWith('127.0.0.1') ||
+      process.env.NODE_ENV === 'development';
 
     // 1. Direct match in uploads or public directories
     const candidatePaths = [
@@ -65,16 +85,63 @@ export async function GET(
     ];
 
     let filePath = candidatePaths.find(p => fs.existsSync(p));
+    let isFallback = false;
 
-    // 2. Mapped fallback to original high-res assets
+    // 2. When running locally and file is absent from local disk, stream live asset from deployed production server
+    if (!filePath && isLocalHost && !request.headers.get('x-eternyx-proxy')) {
+      try {
+        const remoteBase = process.env.NEXT_PUBLIC_LIVE_MEDIA_URL || 'https://eternyxfragrance.com';
+        const remoteUrl = `${remoteBase.replace(/\/$/, '')}/uploads/${encodeURIComponent(sanitizedFilename)}`;
+        const upstreamHeaders: Record<string, string> = {
+          'x-eternyx-proxy': '1',
+        };
+        if (rangeHeader) {
+          upstreamHeaders['Range'] = rangeHeader;
+        }
+
+        const upstream = await fetch(remoteUrl, {
+          headers: upstreamHeaders,
+          cache: 'no-store',
+        });
+
+        if (upstream.ok && upstream.body) {
+          const headers = new Headers();
+          const upstreamType = upstream.headers.get('content-type');
+          headers.set(
+            'Content-Type',
+            upstreamType && upstreamType !== 'application/octet-stream'
+              ? upstreamType
+              : getMimeType(sanitizedFilename)
+          );
+          const contentLength = upstream.headers.get('content-length');
+          if (contentLength) headers.set('Content-Length', contentLength);
+          const contentRange = upstream.headers.get('content-range');
+          if (contentRange) headers.set('Content-Range', contentRange);
+          const acceptRanges = upstream.headers.get('accept-ranges');
+          headers.set('Accept-Ranges', acceptRanges || 'bytes');
+          headers.set('Access-Control-Allow-Origin', '*');
+          headers.set('Cache-Control', 'public, max-age=300');
+
+          return new NextResponse(upstream.body, {
+            status: upstream.status,
+            headers,
+          });
+        }
+      } catch (proxyErr) {
+        console.warn(`Live upload proxy skipped for ${sanitizedFilename}:`, proxyErr);
+      }
+    }
+
+    // 3. Mapped fallback to original high-res assets
     if (!filePath && MEDIA_MAP[sanitizedFilename]) {
       const mapped = path.join(publicDir, MEDIA_MAP[sanitizedFilename]);
       if (fs.existsSync(mapped)) {
         filePath = mapped;
+        isFallback = true;
       }
     }
 
-    // 3. Fallback placeholder if file still missing
+    // 4. Fallback placeholder if file still missing
     if (!filePath) {
       const isVideoReq = sanitizedFilename.endsWith('.mp4') || sanitizedFilename.endsWith('.webm');
       const genericFallback = isVideoReq
@@ -82,6 +149,7 @@ export async function GET(
         : path.join(publicDir, 'images', 'product-candy.png');
       if (fs.existsSync(genericFallback)) {
         filePath = genericFallback;
+        isFallback = true;
       }
     }
 
@@ -91,16 +159,12 @@ export async function GET(
 
     const stat = fs.statSync(filePath);
     const fileSize = stat.size;
-    const ext = path.extname(filePath).toLowerCase();
-
-    let contentType = 'application/octet-stream';
-    if (ext === '.mp4') contentType = 'video/mp4';
-    else if (ext === '.webm') contentType = 'video/webm';
-    else if (ext === '.ogg') contentType = 'video/ogg';
-    else if (ext === '.webp') contentType = 'image/webp';
-    else if (ext === '.jpg' || ext === '.jpeg') contentType = 'image/jpeg';
-    else if (ext === '.png') contentType = 'image/png';
-    else if (ext === '.gif') contentType = 'image/gif';
+    const contentType = getMimeType(filePath);
+    const cacheControl = isFallback
+      ? 'no-store'
+      : isLocalHost
+        ? 'public, max-age=300'
+        : 'public, max-age=31536000, immutable';
 
     // Support streaming/seeking for videos with HTTP 206 Partial Content
     if (rangeHeader && fileSize > 0) {
@@ -134,7 +198,7 @@ export async function GET(
           'Content-Length': String(chunkSize),
           'Content-Type': contentType,
           'Access-Control-Allow-Origin': '*',
-          'Cache-Control': 'public, max-age=31536000, immutable',
+          'Cache-Control': cacheControl,
         }
       });
     }
@@ -156,7 +220,7 @@ export async function GET(
         'Content-Length': String(fileSize),
         'Accept-Ranges': 'bytes',
         'Access-Control-Allow-Origin': '*',
-        'Cache-Control': 'public, max-age=31536000, immutable',
+        'Cache-Control': cacheControl,
       }
     });
   } catch (error: any) {

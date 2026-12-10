@@ -47,9 +47,9 @@ export default function CategoryPillsBar({
 
       <style jsx>{`
         .fraganote-category-bar {
-          background: #FAF6F4;
+          background: #F2F9FF;
           padding: 8px 0 10px 0;
-          border-bottom: 1px solid #EDE1DC;
+          border-bottom: 1px solid #DCECF9;
           position: relative;
           width: 100%;
           margin: 0;
@@ -92,7 +92,7 @@ export default function CategoryPillsBar({
         }
         .category-pill.active {
           background: #1A1617;
-          color: #FAF6F4;
+          color: #F4FAFF;
           border-color: #1A1617;
         }
       `}</style>

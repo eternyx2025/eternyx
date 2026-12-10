@@ -61,6 +61,11 @@ export default function AdminHomepageBuilderPage() {
   const [uploadingField, setUploadingField] = useState<string | null>(null);
 
   useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const sp = new URLSearchParams(window.location.search);
+      const t = sp.get('tab') as Tab | null;
+      if (t) setActiveTab(t);
+    }
     fetchHomepageData();
   }, []);
 
@@ -199,7 +204,7 @@ export default function AdminHomepageBuilderPage() {
           className={`tab-btn ${activeTab === 'bundles' ? 'active' : ''}`}
           onClick={() => setActiveTab('bundles')}
         >
-          5. Bundle Cards
+          5. Bundle Card
         </button>
         <button
           className={`tab-btn ${activeTab === 'noteProfiles' ? 'active' : ''}`}
@@ -560,18 +565,24 @@ export default function AdminHomepageBuilderPage() {
               </div>
             )}
 
-            {/* 5. Bundle Promo Cards */}
+            {/* 5. Single Bundle Showcase Card */}
             {activeTab === 'bundles' && (
               <div className="section-editor">
                 <div className="editor-intro">
-                  <h3>"BUILD YOUR BUNDLE" 2-Card Promo Grid</h3>
-                  <p>Prominent lifestyle cards offering bundle builder deals.</p>
+                  <h3>"BUILD YOUR BUNDLE" Single Showcase Card</h3>
+                  <p>
+                    Clicking this card opens all active combos created in{' '}
+                    <a href="/admin/combos" style={{ color: '#d4af37', textDecoration: 'underline' }}>
+                      Admin → Combos &amp; Bundles
+                    </a>
+                    .
+                  </p>
                 </div>
 
                 <div className="cards-edit-grid">
-                  {bundles.map((bundle, idx) => (
+                  {bundles.slice(0, 1).map((bundle, idx) => (
                     <div key={bundle.id || idx} className="bundle-edit-box">
-                      <h4>Bundle Card {idx + 1}</h4>
+                      <h4>Showcase Hero Card</h4>
                       <div className="form-field">
                         <label>Headline</label>
                         <input
@@ -585,7 +596,7 @@ export default function AdminHomepageBuilderPage() {
                         />
                       </div>
                       <div className="form-field">
-                        <label>Subtitle / Discount Tag</label>
+                        <label>Subtitle / Offer Tag</label>
                         <input
                           type="text"
                           value={bundle.subtitle}
@@ -609,23 +620,19 @@ export default function AdminHomepageBuilderPage() {
                         />
                       </div>
                       <div className="form-field">
-                        <label>Button Link</label>
-                        <input
-                          type="text"
-                          value={bundle.buttonUrl}
-                          onChange={(e) => {
-                            const updated = [...bundles];
-                            updated[idx].buttonUrl = e.target.value;
-                            setBundles(updated);
-                          }}
-                        />
-                      </div>
-                      <div className="form-field">
                         <label>Background Image</label>
                         <div className="upload-box">
-                          {bundle.imageUrl && (
-                            <img src={bundle.imageUrl} alt="Card preview" className="preview-thumb" />
-                          )}
+                          <img
+                            src={
+                              bundle.imageUrl &&
+                              !bundle.imageUrl.includes('images.unsplash.com/photo-1592945403244') &&
+                              !bundle.imageUrl.includes('images.unsplash.com/photo-1547887537')
+                                ? bundle.imageUrl
+                                : '/images/wide-lineup.png'
+                            }
+                            alt="Card preview"
+                            className="preview-thumb"
+                          />
                           <input
                             type="file"
                             accept="image/*"
@@ -636,6 +643,16 @@ export default function AdminHomepageBuilderPage() {
                                 setBundles(updated);
                               })
                             }
+                          />
+                          <input
+                            type="text"
+                            placeholder="Or paste /uploads/... or /images/... URL"
+                            value={bundle.imageUrl || ''}
+                            onChange={(e) => {
+                              const updated = [...bundles];
+                              updated[idx].imageUrl = e.target.value;
+                              setBundles(updated);
+                            }}
                           />
                         </div>
                       </div>
@@ -648,9 +665,9 @@ export default function AdminHomepageBuilderPage() {
                     type="button"
                     className="save-btn"
                     disabled={saving}
-                    onClick={() => handleSaveSection('bundles', bundles)}
+                    onClick={() => handleSaveSection('bundles', bundles.slice(0, 1))}
                   >
-                    {saving ? 'Saving...' : 'Save Bundle Cards'}
+                    {saving ? 'Saving...' : 'Save Showcase Card'}
                   </button>
                 </div>
               </div>
