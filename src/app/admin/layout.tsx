@@ -63,6 +63,15 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   return (
     <div className="admin-layout">
+      {/* Mobile Sidebar Backdrop */}
+      {isMobileNavOpen && (
+        <div
+          className="admin-mobile-backdrop"
+          onClick={() => setIsMobileNavOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
       {/* Sidebar */}
       <aside className={`admin-sidebar ${isMobileNavOpen ? 'open' : ''}`}>
         <div className="sidebar-header">
@@ -327,18 +336,47 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           display: flex;
           justify-content: space-between;
           align-items: center;
-          margin-bottom: 32px;
+          flex-wrap: wrap;
+          gap: 12px;
+          margin-bottom: 24px;
         }
 
         .admin-page-title {
-          font-family: var(--font-serif);
-          font-weight: 300;
-          font-size: 1.8rem;
+          font-family: var(--font-sans);
+          font-weight: 700;
+          letter-spacing: -0.02em;
+          font-size: 1.75rem;
           color: #fff;
+          margin: 0;
+        }
+
+        .admin-content .table-container {
+          width: 100%;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+        }
+
+        .admin-content input,
+        .admin-content select,
+        .admin-content textarea {
+          max-width: 100%;
+          box-sizing: border-box;
+        }
+
+        .admin-mobile-backdrop {
+          display: none;
         }
 
         /* Responsive */
         @media (max-width: 768px) {
+          .admin-mobile-backdrop {
+            display: block;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(4px);
+            z-index: 45;
+          }
           .admin-sidebar {
             position: fixed;
             left: -260px;
@@ -353,13 +391,21 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             display: block;
           }
           .admin-header {
-            padding: 0 20px;
+            padding: 0 16px;
           }
           .mobile-menu-btn {
             display: block;
           }
           .admin-content {
-            padding: 20px;
+            padding: 16px;
+          }
+          .admin-page-title {
+            font-size: 1.38rem;
+          }
+          .drawer-content {
+            width: 100% !important;
+            max-width: 100vw !important;
+            padding: 20px 16px !important;
           }
         }
       `}</style>

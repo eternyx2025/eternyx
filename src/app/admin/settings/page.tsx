@@ -1507,7 +1507,7 @@ export default function SettingsPage() {
                     />
                   </div>
 
-                  <div className="form-row-2">
+                  <div className="form-row">
                     <div className="form-group">
                       <label htmlFor="seo-canonical">Canonical Domain URL</label>
                       <input
@@ -2359,8 +2359,17 @@ export default function SettingsPage() {
         }
 
         @media (max-width: 768px) {
-          .settings-grid { grid-template-columns: 1fr; }
-          .settings-nav { flex-direction: row; flex-wrap: wrap; gap: 4px; }
+          .settings-grid { grid-template-columns: 1fr; gap: 16px; }
+          .settings-nav {
+            flex-direction: row;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            gap: 6px;
+            padding-bottom: 6px;
+            scrollbar-width: none;
+          }
+          .settings-nav::-webkit-scrollbar { display: none; }
+          .settings-nav-btn { white-space: nowrap; flex-shrink: 0; }
           .form-row { grid-template-columns: 1fr; }
         }
       `}</style>

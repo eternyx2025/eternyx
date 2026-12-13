@@ -1197,7 +1197,7 @@ export default function AdminHomepageBuilderPage() {
 
       <style jsx>{`
         .admin-homepage-builder {
-          padding: 32px;
+          padding: 0;
           max-width: 1400px;
           margin: 0 auto;
           color: #ffffff;
@@ -1484,6 +1484,62 @@ export default function AdminHomepageBuilderPage() {
           width: 100%;
           height: 100%;
           object-fit: cover;
+        }
+        @media (max-width: 768px) {
+          .builder-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+          }
+          .builder-title {
+            font-size: 1.38rem;
+          }
+          .tab-card {
+            padding: 16px;
+          }
+          .item-row {
+            flex-direction: column;
+            align-items: stretch;
+            padding: 14px;
+            gap: 12px;
+          }
+          .item-row .field-group {
+            width: 100%;
+            min-width: 0;
+          }
+          .item-row .field-group input[type='text'] {
+            width: 100%;
+          }
+          .item-row .toggle-group {
+            flex-direction: row;
+            justify-content: space-between;
+            padding: 4px 0;
+          }
+          .item-row .delete-item-btn {
+            width: 100%;
+          }
+          .editor-actions {
+            flex-wrap: wrap;
+            gap: 10px;
+          }
+          .editor-actions .add-item-btn,
+          .editor-actions .save-btn {
+            flex: 1;
+            min-width: 140px;
+            text-align: center;
+          }
+          .form-grid,
+          .cards-edit-grid {
+            grid-template-columns: 1fr;
+            gap: 14px;
+          }
+          .full-width,
+          .checkbox-field {
+            grid-column: span 1;
+          }
+          .upload-box {
+            flex-wrap: wrap;
+          }
         }
       `}</style>
     </div>
