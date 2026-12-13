@@ -17,12 +17,14 @@ interface ShoppableReelsProps {
   reels?: ReelItem[];
   products?: any[];
   title?: string;
+  muted?: boolean;
 }
 
 export default function ShoppableReelsSection({
   reels = [],
   products = [],
   title = "SEE WHAT THE HYPE'S ABOUT",
+  muted = false,
 }: ShoppableReelsProps) {
   const { addToCart, setIsCartOpen } = useCart();
   const trackRef = useRef<HTMLDivElement>(null);
@@ -118,6 +120,7 @@ export default function ShoppableReelsSection({
                         src={reel.video}
                         autoPlay
                         loop
+                        muted={muted}
                         playsInline
                         className="reel-video"
                       />
@@ -134,7 +137,7 @@ export default function ShoppableReelsSection({
 
                     {/* Play/Sound icon overlay */}
                     <div className="reel-sound-badge">
-                      <span>{isPlaying ? 'SOUND ON' : 'TAP TO PLAY'}</span>
+                      <span>{isPlaying ? (muted ? 'PLAYING (MUTED)' : 'SOUND ON') : 'TAP TO PLAY'}</span>
                     </div>
                   </div>
 
@@ -179,7 +182,7 @@ export default function ShoppableReelsSection({
       <style jsx>{`
         .fraganote-reels-section {
           background: #F2F9FF;
-          padding: 60px 0;
+          padding: 32px 0;
         }
         .container {
           max-width: 1400px;

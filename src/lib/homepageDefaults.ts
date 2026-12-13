@@ -155,8 +155,18 @@ export const DEFAULT_INSTAGRAM: HomepageInstagramPost[] = [
   },
 ];
 
+export const DEFAULT_SHOP_MOMENT_TABS = [
+  { id: 'bestsellers' as const, label: 'BEST SELLERS', active: true },
+  { id: 'new' as const, label: 'NEW LAUNCHES', active: true },
+  { id: 'favorites' as const, label: "SEASON'S FAVORITES", active: true },
+  { id: 'men' as const, label: 'MEN', active: true },
+  { id: 'women' as const, label: 'WOMEN', active: true },
+  { id: 'unisex' as const, label: 'UNISEX', active: true },
+];
+
 export const DEFAULT_TITLES: HomepageTitles = {
   shopMomentTitle: 'SHOP THE MOMENT',
+  shopMomentTabs: DEFAULT_SHOP_MOMENT_TABS,
   genderTitle: 'SHOP BY GENDER',
   hypeTitle: "SEE WHAT THE HYPE'S ABOUT",
   noteProfileTitle: 'SHOP BY NOTE PROFILE',

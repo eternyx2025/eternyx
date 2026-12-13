@@ -1,15 +1,52 @@
 /* Shared Image-2 Inspired Perfume Product Showcase (Light Sky Theme) */
 
 .pps-page-shell {
-  background: #F2F9FF;
+  background: var(--pps-bg, #F2F9FF);
   min-height: 100vh;
-  padding: 112px 24px 80px;
-  color: #1A1617;
+  padding: 20px 24px 80px;
+  color: var(--pps-text, #1A1617);
+  transition: background 0.35s ease, color 0.35s ease;
 }
 
 .pps-page-inner {
   max-width: 1260px;
   margin: 0 auto;
+}
+
+.pps-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.pps-back-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #FFFFFF;
+  border: 1px solid #DCECF9;
+  color: #1A1617;
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pps-back-pill:hover {
+  border-color: #D99458;
+  color: #D99458;
+}
+
+.is-dark-theme .pps-back-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #F4FAFF;
 }
 
 .pps-breadcrumb {
@@ -21,7 +58,7 @@
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: #7A6E6A;
-  margin-bottom: 24px;
+  margin-bottom: 0;
 }
 
 .pps-breadcrumb a {
@@ -35,7 +72,16 @@
 }
 
 .pps-breadcrumb-curr {
-  color: #1A1617;
+  color: var(--pps-text, #1A1617);
+}
+
+.is-dark-theme .pps-breadcrumb,
+.is-dark-theme .pps-breadcrumb a {
+  color: rgba(244, 250, 255, 0.72);
+}
+
+.is-dark-theme .pps-breadcrumb a:hover {
+  color: #D99458;
 }
 
 .pps-split-grid {
@@ -55,6 +101,8 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .pps-split-grid:not(.is-modal) .pps-gallery-col {
@@ -65,7 +113,8 @@
 .pps-main-image-card {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 4.35;
+  aspect-ratio: 1 / 1;
+  max-height: 520px;
   background: #FFFFFF;
   border: 1px solid #DCECF9;
   border-radius: 18px;
@@ -77,7 +126,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center bottom;
+  object-position: center center;
   display: block;
   transition: transform 0.55s ease;
 }
@@ -114,8 +163,8 @@
 }
 
 .pps-thumb-btn {
-  width: 66px;
-  height: 74px;
+  width: 68px;
+  height: 68px;
   border-radius: 10px;
   border: 1.5px solid #DCECF9;
   background: #FFFFFF;
@@ -146,7 +195,8 @@
   background: #FFFFFF;
   border: 1px solid #DCECF9;
   border-radius: 14px;
-  padding: 16px 18px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
 }
 
 .pps-pyramid-label {
@@ -155,30 +205,42 @@
   letter-spacing: 0.2em;
   color: #D99458;
   font-weight: 700;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 
 .pps-notes-stack {
   display: flex;
   flex-direction: column;
-  gap: 8px;
 }
 
 .pps-note-row {
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: start;
   gap: 8px;
-  flex-wrap: wrap;
+  padding: 9px 0;
+  border-bottom: 1px solid #EAF3FB;
+}
+
+.pps-note-row:last-child {
+  border-bottom: none;
+  padding-bottom: 2px;
 }
 
 .pps-note-tier {
-  font-size: 0.6rem;
+  font-size: 0.64rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   color: #7A6E6A;
-  width: 46px;
-  flex-shrink: 0;
+  padding-top: 6px;
+}
+
+.pps-note-pills-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
 }
 
 .pps-note-pill {
@@ -187,14 +249,17 @@
   color: #1A1617;
   background: #F2F9FF;
   border: 1px solid #DCECF9;
-  padding: 3px 10px;
-  border-radius: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
 }
 
 /* Right Column: Image 2 Conversion Layout */
 .pps-info-col {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .pps-title-bar {
@@ -205,7 +270,7 @@
 }
 
 .pps-split-grid.is-modal .pps-title-bar {
-  padding-right: 48px;
+  padding-right: 0;
 }
 
 .pps-category-eyebrow {
@@ -221,7 +286,7 @@
   font-family: var(--font-sans, 'Inter', sans-serif);
   font-size: clamp(1.75rem, 2.8vw, 2.25rem);
   font-weight: 800;
-  color: #1A1617;
+  color: var(--pps-text, #1A1617);
   letter-spacing: -0.02em;
   line-height: 1.15;
   text-transform: none;
@@ -252,7 +317,7 @@
 .pps-price-now {
   font-size: 1.65rem;
   font-weight: 800;
-  color: #1A1617;
+  color: var(--pps-text, #1A1617);
   line-height: 1;
 }
 
@@ -260,6 +325,15 @@
   font-size: 1rem;
   color: #8F8480;
   text-decoration: line-through;
+}
+
+.is-dark-theme .pps-price-mrp {
+  color: rgba(244, 250, 255, 0.55);
+}
+
+.is-dark-theme .pps-price-save {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6EE7B7;
 }
 
 .pps-price-save {
@@ -319,7 +393,8 @@
 .pps-summary-hook {
   font-size: 0.9rem;
   line-height: 1.65;
-  color: #4A403E;
+  color: var(--pps-text, #4A403E);
+  opacity: 0.9;
   margin: 0 0 20px;
 }
 
@@ -332,7 +407,7 @@
   font-family: var(--font-sans, 'Inter', sans-serif);
   font-size: clamp(1.3rem, 2.2vw, 1.65rem);
   font-weight: 800;
-  color: #1A1617;
+  color: var(--pps-text, #1A1617);
   text-transform: none;
   letter-spacing: -0.02em;
   line-height: 1.25;
@@ -351,11 +426,12 @@
 .pps-why-list li {
   font-size: 0.84rem;
   line-height: 1.5;
-  color: #3D3533;
+  color: var(--pps-text, #3D3533);
+  opacity: 0.9;
 }
 
 .pps-why-list li strong {
-  color: #1A1617;
+  color: var(--pps-text, #1A1617);
 }
 
 /* Sizes */
@@ -370,6 +446,10 @@
   letter-spacing: 0.14em;
   color: #7A6E6A;
   margin-bottom: 8px;
+}
+
+.is-dark-theme .pps-field-label {
+  color: rgba(244, 250, 255, 0.72);
 }
 
 .pps-sizes-row {
@@ -416,7 +496,7 @@
 .pps-qty-label {
   font-size: 0.84rem;
   font-weight: 600;
-  color: #1A1617;
+  color: var(--pps-text, #1A1617);
 }
 
 .pps-qty-box {
@@ -563,7 +643,8 @@
   border: none;
   font-size: 0.76rem;
   font-weight: 600;
-  color: #4A403E;
+  color: var(--pps-text, #4A403E);
+  opacity: 0.85;
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
@@ -606,7 +687,12 @@
 /* Accordion Rows (Image 2 style) */
 .pps-accordions {
   border-top: 1px solid #DCECF9;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
+}
+
+.is-dark-theme .pps-accordions,
+.is-dark-theme .pps-acc-item {
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
 .pps-acc-item {
@@ -623,7 +709,7 @@
   align-items: center;
   font-size: 0.9rem;
   font-weight: 700;
-  color: #1A1617;
+  color: var(--pps-text, #1A1617);
   cursor: pointer;
   text-align: left;
   transition: color 0.15s;
@@ -636,7 +722,7 @@
 .pps-acc-sign {
   font-size: 1.15rem;
   font-weight: 400;
-  color: #4A403E;
+  color: var(--pps-text, #4A403E);
   margin-left: 12px;
 }
 
@@ -644,7 +730,8 @@
   padding: 0 4px 18px;
   font-size: 0.84rem;
   line-height: 1.65;
-  color: #4A403E;
+  color: var(--pps-text, #4A403E);
+  opacity: 0.92;
 }
 
 .pps-journey-mini {
@@ -731,7 +818,7 @@
   gap: 8px;
   font-size: 0.86rem;
   font-weight: 700;
-  color: #1A1617;
+  color: var(--pps-text, #1A1617);
   margin-bottom: 12px;
 }
 
@@ -802,7 +889,7 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #F2F9FF;
+  background: var(--pps-bg, #F2F9FF);
 }
 
 .pps-offer-stub::before {
@@ -841,6 +928,20 @@
 .pps-reviews-box {
   border-top: 1px solid #DCECF9;
   padding-top: 22px;
+}
+
+.is-dark-theme .pps-reviews-box {
+  border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+.is-dark-theme .pps-btn-buy {
+  background: #FFFFFF;
+  color: #1A1617;
+  border-color: #FFFFFF;
+}
+
+.is-dark-theme .pps-btn-buy:hover {
+  background: #F2F9FF;
 }
 
 .pps-reviews-head {
@@ -954,15 +1055,17 @@
   text-align: center;
 }
 
-.pps-full-link {
+.pps-full-link,
+.pps-full-link:link,
+.pps-full-link:visited {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 18px;
+  padding: 11px 22px;
   border-radius: 999px;
   background: #FFFFFF;
   border: 1px solid #DCECF9;
-  color: #1A1617;
+  color: #1A1617 !important;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -974,25 +1077,270 @@
 .pps-full-link:hover {
   background: #1A1617;
   border-color: #1A1617;
+  color: #F4FAFF !important;
+}
+
+/* Dark Bottle Theme Frosted Glass Cards & Contrast */
+.is-dark-theme .pps-main-image-card,
+.is-dark-theme .pps-thumb-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.is-dark-theme .pps-pyramid-card,
+.is-dark-theme .pps-dispatch-strip,
+.is-dark-theme .pps-policy-drawer,
+.is-dark-theme .pps-journey-step,
+.is-dark-theme .pps-specs-grid,
+.is-dark-theme .pps-reviews-empty,
+.is-dark-theme .pps-review-card {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
   color: #F4FAFF;
+}
+
+.is-dark-theme .pps-dispatch-cell,
+.is-dark-theme .pps-specs-grid td,
+.is-dark-theme .pps-note-row {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.is-dark-theme .pps-note-tier,
+.is-dark-theme .pps-dispatch-top,
+.is-dark-theme .pps-spec-key,
+.is-dark-theme .pps-review-date,
+.is-dark-theme .pps-reviews-empty p {
+  color: rgba(244, 250, 255, 0.72);
+}
+
+.is-dark-theme .pps-note-pill,
+.is-dark-theme .pps-volume-pill,
+.is-dark-theme .pps-rating-chip,
+.is-dark-theme .pps-check-pill,
+.is-dark-theme .pps-size-btn,
+.is-dark-theme .pps-qty-box {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #F4FAFF;
+}
+
+.is-dark-theme .pps-size-btn.active {
+  background: #D99458;
+  border-color: #D99458;
+  color: #1A1617;
+}
+
+.is-dark-theme .pps-qty-box button,
+.is-dark-theme .pps-qty-box span,
+.is-dark-theme .pps-dispatch-val,
+.is-dark-theme .pps-policy-drawer-head,
+.is-dark-theme .pps-journey-step h4,
+.is-dark-theme .pps-spec-val,
+.is-dark-theme .pps-review-author {
+  color: #F4FAFF;
+}
+
+.is-dark-theme .pps-qty-box button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.is-dark-theme .pps-dispatch-val.countdown {
+  color: #F5B971;
+}
+
+.is-dark-theme .pps-journey-step p,
+.is-dark-theme .pps-review-comment {
+  color: rgba(244, 250, 255, 0.85);
+}
+
+.is-dark-theme .pps-offer-ticket {
+  border-color: rgba(217, 148, 88, 0.5);
+}
+
+.is-dark-theme .pps-offer-stub {
+  background: #2A2220;
+}
+
+.is-dark-theme .pps-write-review-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(217, 148, 88, 0.6);
+  color: #F4FAFF;
+}
+
+.is-dark-theme .pps-write-review-btn:hover {
+  background: #D99458;
+  color: #1A1617;
+}
+
+.is-dark-theme .pps-full-link,
+.is-dark-theme .pps-full-link:link,
+.is-dark-theme .pps-full-link:visited {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #F4FAFF !important;
+}
+
+.is-dark-theme .pps-full-link:hover {
+  background: #D99458;
+  border-color: #D99458;
+  color: #1A1617 !important;
 }
 
 @media (max-width: 960px) {
   .pps-split-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    box-sizing: border-box;
+    width: 100%;
   }
   .pps-split-grid:not(.is-modal) .pps-gallery-col {
     position: static;
   }
   .pps-split-grid.is-modal {
-    padding: 64px 18px 60px;
+    padding: 16px 16px 60px;
+  }
+}
+
+.pps-mobile-sticky-footer {
+  display: none;
+}
+
+@keyframes ppsStickySlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .pps-main-image-card {
+    aspect-ratio: 1 / 1;
+  }
+  .pps-cta-row {
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .pps-cta-row .pps-qty-group {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .pps-cta-row .pps-btn-primary,
+  .pps-cta-row .pps-btn-buy {
+    flex: 1;
+    min-width: 0;
+  }
+  .pps-page-shell {
+    padding-bottom: 148px;
+  }
+  .pps-split-grid.is-modal {
+    padding-bottom: 32px;
+  }
+  .pps-mobile-sticky-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: fixed;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    left: 10px;
+    right: 10px;
+    z-index: 40;
+    padding: 10px 12px;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--pps-bg, #F2F9FF) 92%, transparent);
+    border: 1px solid #DCECF9;
+    box-shadow: 0 8px 28px rgba(26, 22, 23, 0.18);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    animation: ppsStickySlideUp 0.22s ease-out;
+  }
+  .pm-modal-sheet .pps-mobile-sticky-footer {
+    position: sticky;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    left: auto;
+    right: auto;
+    margin: 0 10px;
+    z-index: 40;
+  }
+  .is-dark-theme .pps-mobile-sticky-footer {
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  }
+  .pps-mobile-footer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .pps-mobile-footer-price {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--pps-text, #1A1617);
+  }
+  .pps-mobile-footer-size {
+    font-size: 0.72rem;
+    font-weight: 600;
+    opacity: 0.72;
+  }
+  .pps-mobile-qty-box {
+    height: 36px;
+  }
+  .pps-mobile-qty-box button {
+    width: 32px;
+  }
+  .pps-mobile-footer-actions {
+    display: flex;
+    gap: 8px;
+  }
+  .pps-mobile-footer-actions .pps-btn-primary,
+  .pps-mobile-footer-actions .pps-btn-buy {
+    flex: 1;
+    min-width: 0;
+    height: 42px;
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .pps-check-pills {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .pps-check-pill {
+    justify-content: center;
+    text-align: center;
+    padding: 7px 8px;
+    font-size: 0.72rem;
+    line-height: 1.25;
+  }
+  .pps-note-pills-wrap {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .pps-note-pill {
+    text-align: center;
+    padding: 5px 8px;
+    font-size: 0.71rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pps-thumb-btn {
+    width: 60px;
+    height: 60px;
   }
 }
 
 @media (max-width: 540px) {
   .pps-page-shell {
-    padding: 96px 14px 60px;
+    padding: 14px 14px 148px;
   }
   .pps-cta-row {
     gap: 10px;

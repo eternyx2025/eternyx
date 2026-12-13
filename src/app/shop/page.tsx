@@ -29,6 +29,8 @@ interface ShopProduct {
   fragrance_journey?: { opening: string; heart: string; dry_down: string };
   key_features?: Record<string, string>;
   faqs?: { question: string; answer: string }[];
+  page_bg_color?: string | null;
+  page_text_color?: string | null;
   rating?: number;
   review_count?: number;
   sizes?: { size: string; stock: number }[];
@@ -88,6 +90,8 @@ function ShopContent() {
               fragrance_journey: p.fragrance_journey,
               key_features: p.key_features,
               faqs: p.faqs,
+              page_bg_color: p.page_bg_color,
+              page_text_color: p.page_text_color,
               sizes: p.sizes || [{ size: '100ml', stock: 50 }],
               additional_images: p.additional_images || [],
               rating: p.rating || 4.8,
@@ -157,6 +161,8 @@ function ShopContent() {
         fragrance_journey: selectedProduct.fragrance_journey,
         key_features: selectedProduct.key_features,
         faqs: selectedProduct.faqs,
+        page_bg_color: selectedProduct.page_bg_color,
+        page_text_color: selectedProduct.page_text_color,
         top_notes: selectedProduct.top_notes,
         heart_notes: selectedProduct.heart_notes,
         base_notes: selectedProduct.base_notes,

@@ -280,6 +280,9 @@ export default function FloatingCart() {
             width: 54px;
             height: 54px;
           }
+          body:has(.pps-mobile-sticky-footer) .floating-cart {
+            display: none;
+          }
         }
       `}</style>
 

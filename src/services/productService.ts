@@ -17,6 +17,11 @@ async function ensureProductColumns() {
       ['fragrance_journey', 'LONGTEXT DEFAULT NULL'],
       ['key_features', 'LONGTEXT DEFAULT NULL'],
       ['faqs', 'LONGTEXT DEFAULT NULL'],
+      ['page_bg_color', 'VARCHAR(32) DEFAULT NULL'],
+      ['page_text_color', 'VARCHAR(32) DEFAULT NULL'],
+      ['seo_title', 'VARCHAR(255) DEFAULT NULL'],
+      ['seo_description', 'TEXT DEFAULT NULL'],
+      ['shopify_keywords', 'LONGTEXT DEFAULT NULL'],
     ];
     for (const [col, def] of additions) {
       if (!colNames.has(col)) {
@@ -60,6 +65,11 @@ function parseProduct(p: any): Product {
     fragrance_journey: safeJsonParse(p.fragrance_journey, undefined),
     key_features: safeJsonParse(p.key_features, undefined),
     faqs: safeJsonParse(p.faqs, undefined),
+    page_bg_color: p.page_bg_color || null,
+    page_text_color: p.page_text_color || null,
+    seo_title: p.seo_title || undefined,
+    seo_description: p.seo_description || undefined,
+    shopify_keywords: safeJsonParse(p.shopify_keywords, undefined),
     top_notes: safeJsonParse(p.top_notes, []),
     heart_notes: safeJsonParse(p.heart_notes, []),
     base_notes: safeJsonParse(p.base_notes, []),
@@ -79,6 +89,7 @@ const JSON_COLUMNS = new Set([
   'fragrance_journey',
   'key_features',
   'faqs',
+  'shopify_keywords',
 ]);
 
 const BOOLEAN_COLUMNS = new Set([
@@ -125,8 +136,9 @@ export const productService = {
           id, name, description, price, compare_at_price, rating, category, gender, note_profile, volume,
           image_url, position, visible, badge, is_bestseller, is_new_launch, is_trending, is_gifting,
           top_notes, heart_notes, base_notes, sizes, additional_images,
-          hook, check_pills, why_bullets, fragrance_journey, key_features, faqs
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          hook, check_pills, why_bullets, fragrance_journey, key_features, faqs,
+          page_bg_color, page_text_color
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
           id,
           data.name,
@@ -157,6 +169,8 @@ export const productService = {
           data.fragrance_journey ? JSON.stringify(data.fragrance_journey) : null,
           data.key_features ? JSON.stringify(data.key_features) : null,
           data.faqs ? JSON.stringify(data.faqs) : null,
+          data.page_bg_color || null,
+          data.page_text_color || null,
         ]
       );
       return await productService.getById(id);
@@ -184,7 +198,7 @@ export const productService = {
           } else {
             values.push(JSON.stringify(rawValue));
           }
-        } else if (rawValue === '' && ['badge', 'description', 'volume', 'hook', 'note_profile'].includes(key)) {
+        } else if (rawValue === '' && ['badge', 'description', 'volume', 'hook', 'note_profile', 'page_bg_color', 'page_text_color'].includes(key)) {
           values.push(null);
         } else {
           values.push(rawValue ?? null);

@@ -1,12 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { ShopMomentTabConfig } from '@/lib/types';
+import { DEFAULT_SHOP_MOMENT_TABS } from '@/lib/homepageDefaults';
 import FraganoteProductCard from './FraganoteProductCard';
 
 interface ShopTheMomentProps {
   products?: any[];
   title?: string;
+  tabs?: ShopMomentTabConfig[];
   onQuickView?: (product: any) => void;
 }
 
@@ -26,9 +29,21 @@ function matchesGenderFilter(p: any, target: 'men' | 'women' | 'unisex'): boolea
 export default function ShopTheMomentSection({
   products = [],
   title = 'SHOP THE MOMENT',
+  tabs,
   onQuickView,
 }: ShopTheMomentProps) {
-  const [activeTab, setActiveTab] = useState<MomentTab>('bestsellers');
+  const activeTabs = (tabs && tabs.length > 0 ? tabs : DEFAULT_SHOP_MOMENT_TABS).filter(
+    (t) => t.active !== false
+  );
+  const [activeTab, setActiveTab] = useState<MomentTab>(
+    activeTabs[0]?.id || 'bestsellers'
+  );
+
+  useEffect(() => {
+    if (activeTabs.length > 0 && !activeTabs.some((t) => t.id === activeTab)) {
+      setActiveTab(activeTabs[0].id);
+    }
+  }, [tabs]);
 
   const filteredProducts = products.filter((p) => {
     if (activeTab === 'bestsellers') {
@@ -67,50 +82,20 @@ export default function ShopTheMomentSection({
         <h2 className="section-title">{title}</h2>
 
         {/* Tab Filters */}
-        <div className="moment-tabs">
-          <button
-            type="button"
-            className={`moment-tab ${activeTab === 'bestsellers' ? 'active' : ''}`}
-            onClick={() => setActiveTab('bestsellers')}
-          >
-            BEST SELLERS
-          </button>
-          <button
-            type="button"
-            className={`moment-tab ${activeTab === 'new' ? 'active' : ''}`}
-            onClick={() => setActiveTab('new')}
-          >
-            NEW LAUNCHES
-          </button>
-          <button
-            type="button"
-            className={`moment-tab ${activeTab === 'favorites' ? 'active' : ''}`}
-            onClick={() => setActiveTab('favorites')}
-          >
-            SEASON&apos;S FAVORITES
-          </button>
-          <button
-            type="button"
-            className={`moment-tab ${activeTab === 'men' ? 'active' : ''}`}
-            onClick={() => setActiveTab('men')}
-          >
-            MEN
-          </button>
-          <button
-            type="button"
-            className={`moment-tab ${activeTab === 'women' ? 'active' : ''}`}
-            onClick={() => setActiveTab('women')}
-          >
-            WOMEN
-          </button>
-          <button
-            type="button"
-            className={`moment-tab ${activeTab === 'unisex' ? 'active' : ''}`}
-            onClick={() => setActiveTab('unisex')}
-          >
-            UNISEX
-          </button>
-        </div>
+        {activeTabs.length > 0 && (
+          <div className="moment-tabs">
+            {activeTabs.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                className={`moment-tab ${activeTab === t.id ? 'active' : ''}`}
+                onClick={() => setActiveTab(t.id)}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* Product Cards Grid */}
         <div className="products-grid">
@@ -132,7 +117,7 @@ export default function ShopTheMomentSection({
       <style jsx>{`
         .fraganote-shop-moment {
           background: #F2F9FF;
-          padding: 60px 0 40px 0;
+          padding: 40px 0 24px 0;
         }
         .container {
           max-width: 1400px;

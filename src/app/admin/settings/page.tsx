@@ -4,8 +4,9 @@ import { useState, useEffect } from 'react';
 import { compressImage } from '@/lib/compressImage';
 import { PhilosophyConfig, DEFAULT_PHILOSOPHY, DEFAULT_CATEGORIES } from '@/lib/types';
 import { DEFAULT_PRODUCT_PAGE_CONFIG, ProductPageConfig } from '@/lib/productPageDefaults';
+import { DEFAULT_SEO_CONFIG, SeoConfig } from '@/lib/seoDefaults';
 
-type Tab = 'General' | 'Branding' | 'Categories' | 'About Us' | 'Product Page' | 'Shipping' | 'Taxes' | 'Notifications' | 'Footer' | 'Security';
+type Tab = 'General' | 'Branding' | 'Categories' | 'About Us' | 'Product Page' | 'SEO' | 'Shipping' | 'Taxes' | 'Notifications' | 'Footer' | 'Security';
 
 interface FooterLink {
   label: string;
@@ -254,6 +255,8 @@ export default function SettingsPage() {
   const [phone, setPhone] = useState('');
   const [currency, setCurrency] = useState('INR');
   const [maintenance, setMaintenance] = useState(false);
+  const [codEnabled, setCodEnabled] = useState(true);
+  const [reelAudioMuted, setReelAudioMuted] = useState(false);
 
   // ── Branding ──
   const [primaryColor, setPrimaryColor] = useState('#d4af37');
@@ -286,6 +289,7 @@ export default function SettingsPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [seoConfig, setSeoConfig] = useState<SeoConfig>(DEFAULT_SEO_CONFIG);
 
   useEffect(() => {
     fetch('/api/admin/settings')
@@ -297,6 +301,8 @@ export default function SettingsPage() {
           setPhone(data.phone || '+91 92796 81063');
           setCurrency(data.currency || 'INR');
           setMaintenance(Boolean(data.maintenance));
+          setCodEnabled(data.codEnabled !== false);
+          setReelAudioMuted(Boolean(data.reelAudioMuted));
           setPrimaryColor(data.primaryColor || '#d4af37');
           setTagline(data.tagline || 'The Art of Invisible Luxury');
           setFooterText(data.footerText || '© 2026 Eternyx. All rights reserved.');
@@ -314,6 +320,9 @@ export default function SettingsPage() {
           setNotifyNewBooking(data.notifyNewBooking !== false);
           setNotifyNewInquiry(data.notifyNewInquiry !== false);
           setNotifyEmail(data.notifyEmail || data.email || '');
+          if (data.seoConfig) {
+            setSeoConfig({ ...DEFAULT_SEO_CONFIG, ...data.seoConfig });
+          }
 
           setInstagramUrl(data.instagramUrl || '');
           setFacebookUrl(data.facebookUrl || '');
@@ -434,6 +443,7 @@ export default function SettingsPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           storeName, email, phone, currency, maintenance,
+          codEnabled, reelAudioMuted,
           primaryColor, tagline, footerText: footerCopyright,
           categories: categoriesList,
           philosophyConfig: {
@@ -468,6 +478,7 @@ export default function SettingsPage() {
           taxEnabled, taxRate, taxLabel, taxIncluded,
           notifyNewOrder, notifyLowStock, notifyNewReview, notifyNewBooking, notifyNewInquiry, notifyEmail,
           product_page_config: ppConfig,
+          seoConfig,
         }),
       });
       if (res.ok) {
@@ -549,7 +560,7 @@ export default function SettingsPage() {
     }
   };
 
-  const TABS: Tab[] = ['General', 'Branding', 'Categories', 'About Us', 'Product Page', 'Shipping', 'Taxes', 'Notifications', 'Footer', 'Security'];
+  const TABS: Tab[] = ['General', 'Branding', 'Categories', 'About Us', 'Product Page', 'SEO', 'Shipping', 'Taxes', 'Notifications', 'Footer', 'Security'];
 
   return (
     <div className="settings-container">
@@ -618,6 +629,42 @@ export default function SettingsPage() {
                       <option value="JPY">JPY (¥) – Japanese Yen</option>
                       <option value="AED">AED (د.إ) – UAE Dirham</option>
                     </select>
+                  </div>
+                </section>
+
+                <section className="settings-card">
+                  <h2>Checkout &amp; Storefront Controls</h2>
+                  <p className="section-desc">Enable or disable Cash on Delivery and storefront reel audio.</p>
+                  <div className="toggle-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 0', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+                    <div>
+                      <strong style={{ display: 'block', color: '#fff', fontSize: '0.9rem' }}>Cash on Delivery (COD)</strong>
+                      <span style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.55)' }}>
+                        Allow customers to place COD orders on the checkout page.
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      className={`toggle-btn ${codEnabled ? 'on' : 'off'}`}
+                      onClick={() => setCodEnabled(!codEnabled)}
+                    >
+                      {codEnabled ? 'ON' : 'OFF'}
+                    </button>
+                  </div>
+
+                  <div className="toggle-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 0' }}>
+                    <div>
+                      <strong style={{ display: 'block', color: '#fff', fontSize: '0.9rem' }}>Mute Reel Video Audio</strong>
+                      <span style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.55)' }}>
+                        Keep &quot;See What The Hype&apos;s About&quot; video reels silent when played.
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      className={`toggle-btn ${reelAudioMuted ? 'on' : 'off'}`}
+                      onClick={() => setReelAudioMuted(!reelAudioMuted)}
+                    >
+                      {reelAudioMuted ? 'MUTED' : 'AUDIO ON'}
+                    </button>
                   </div>
                 </section>
 
@@ -1409,6 +1456,114 @@ export default function SettingsPage() {
                         </button>
                       </div>
                     ))}
+                  </div>
+                </section>
+              </>
+            )}
+
+            {/* ── SEO ── */}
+            {tab === 'SEO' && (
+              <>
+                <section className="settings-card">
+                  <h2>Global SEO &amp; Search Appearance</h2>
+                  <p className="section-desc">
+                    Control how your homepage and storefront appear in Google search results and social media previews.
+                  </p>
+
+                  <div className="form-group">
+                    <label htmlFor="seo-site-title">
+                      Site Title ({seoConfig.siteTitle.length}/60 recommended)
+                    </label>
+                    <input
+                      id="seo-site-title"
+                      type="text"
+                      value={seoConfig.siteTitle}
+                      onChange={(e) => setSeoConfig({ ...seoConfig, siteTitle: e.target.value })}
+                      placeholder="ETERNYX | Silence is Luxury"
+                    />
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="seo-meta-desc">
+                      Meta Description ({seoConfig.metaDescription.length}/160 recommended)
+                    </label>
+                    <textarea
+                      id="seo-meta-desc"
+                      rows={3}
+                      value={seoConfig.metaDescription}
+                      onChange={(e) => setSeoConfig({ ...seoConfig, metaDescription: e.target.value })}
+                      placeholder="Describe your fragrance house for Google search results..."
+                    />
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="seo-keywords">SEO Keywords (comma-separated)</label>
+                    <input
+                      id="seo-keywords"
+                      type="text"
+                      value={seoConfig.keywords}
+                      onChange={(e) => setSeoConfig({ ...seoConfig, keywords: e.target.value })}
+                      placeholder="ETERNYX, luxury perfume, extrait de parfum"
+                    />
+                  </div>
+
+                  <div className="form-row-2">
+                    <div className="form-group">
+                      <label htmlFor="seo-canonical">Canonical Domain URL</label>
+                      <input
+                        id="seo-canonical"
+                        type="url"
+                        value={seoConfig.canonicalDomain}
+                        onChange={(e) => setSeoConfig({ ...seoConfig, canonicalDomain: e.target.value })}
+                        placeholder="https://eternyxfragrance.com"
+                      />
+                    </div>
+                    <div className="form-group">
+                      <label htmlFor="seo-og-img">Social Share Image (OG Image URL)</label>
+                      <input
+                        id="seo-og-img"
+                        type="text"
+                        value={seoConfig.ogImageUrl}
+                        onChange={(e) => setSeoConfig({ ...seoConfig, ogImageUrl: e.target.value })}
+                        placeholder="/images/hero.png"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="seo-google-verif">Google Search Console Verification Code (optional)</label>
+                    <input
+                      id="seo-google-verif"
+                      type="text"
+                      value={seoConfig.googleSiteVerification}
+                      onChange={(e) => setSeoConfig({ ...seoConfig, googleSiteVerification: e.target.value })}
+                      placeholder="Paste content token from Google Search Console"
+                    />
+                  </div>
+
+                  {/* Live Google Search Preview */}
+                  <div
+                    style={{
+                      marginTop: 16,
+                      padding: 16,
+                      borderRadius: 10,
+                      background: '#ffffff',
+                      border: '1px solid #e2e8f0',
+                      color: '#1e293b',
+                    }}
+                  >
+                    <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 8 }}>
+                      Google Search Preview
+                    </div>
+                    <div style={{ fontSize: '0.78rem', color: '#202124', marginBottom: 2 }}>
+                      {seoConfig.canonicalDomain || 'https://eternyxfragrance.com'}
+                    </div>
+                    <div style={{ fontSize: '1.08rem', color: '#1a0dab', fontWeight: 500, marginBottom: 4 }}>
+                      {seoConfig.siteTitle || DEFAULT_SEO_CONFIG.siteTitle}
+                    </div>
+                    <div style={{ fontSize: '0.84rem', color: '#4d5156', lineHeight: 1.45 }}>
+                      {seoConfig.metaDescription || DEFAULT_SEO_CONFIG.metaDescription}
+                    </div>
                   </div>
                 </section>
               </>

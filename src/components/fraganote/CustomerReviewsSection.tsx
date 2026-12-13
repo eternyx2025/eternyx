@@ -111,7 +111,7 @@ export default function CustomerReviewsSection({
       <style jsx>{`
         .fraganote-reviews-section {
           background: #F2F9FF;
-          padding: 60px 0;
+          padding: 24px 0 56px 0;
         }
         .container {
           max-width: 1400px;

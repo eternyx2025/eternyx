@@ -1128,6 +1128,57 @@ export default function AdminHomepageBuilderPage() {
                   </div>
                 </div>
 
+                <div style={{ marginTop: 22, paddingTop: 18, borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+                  <h4 style={{ margin: '0 0 6px', fontSize: '0.92rem', color: '#f5f0e8' }}>
+                    Shop The Moment Filter Tabs
+                  </h4>
+                  <p style={{ margin: '0 0 14px', fontSize: '0.8rem', color: 'rgba(255,255,255,0.58)' }}>
+                    Rename or show/hide the filter pills under &ldquo;SHOP THE MOMENT&rdquo;.
+                  </p>
+                  <div className="form-grid">
+                    {(titles.shopMomentTabs && titles.shopMomentTabs.length > 0
+                      ? titles.shopMomentTabs
+                      : [
+                          { id: 'bestsellers' as const, label: 'BEST SELLERS', active: true },
+                          { id: 'new' as const, label: 'NEW LAUNCHES', active: true },
+                          { id: 'favorites' as const, label: "SEASON'S FAVORITES", active: true },
+                          { id: 'men' as const, label: 'MEN', active: true },
+                          { id: 'women' as const, label: 'WOMEN', active: true },
+                          { id: 'unisex' as const, label: 'UNISEX', active: true },
+                        ]
+                    ).map((tabItem, idx, arr) => (
+                      <div key={tabItem.id} className="form-field" style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                          <label style={{ margin: 0 }}>{tabItem.id.toUpperCase()} Tab Label</label>
+                          <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.76rem', cursor: 'pointer', margin: 0 }}>
+                            <input
+                              type="checkbox"
+                              checked={tabItem.active !== false}
+                              onChange={(e) => {
+                                const next = arr.map((item, i) =>
+                                  i === idx ? { ...item, active: e.target.checked } : item
+                                );
+                                setTitles({ ...titles, shopMomentTabs: next });
+                              }}
+                            />
+                            Visible
+                          </label>
+                        </div>
+                        <input
+                          type="text"
+                          value={tabItem.label}
+                          onChange={(e) => {
+                            const next = arr.map((item, i) =>
+                              i === idx ? { ...item, label: e.target.value } : item
+                            );
+                            setTitles({ ...titles, shopMomentTabs: next });
+                          }}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
                 <div className="editor-actions">
                   <button
                     type="button"

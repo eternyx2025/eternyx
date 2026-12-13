@@ -63,9 +63,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  const title = richData?.seo_title || `${product.name} Eau de Parfum | ETERNYX Luxury Fragrance`;
-  const description = richData?.seo_description || product.description;
-  const keywords = richData?.shopify_keywords || richData?.product_tags || [];
+  const title =
+    dbProduct?.seo_title ||
+    richData?.seo_title ||
+    `${product.name} Eau de Parfum | ETERNYX Luxury Fragrance`;
+  const description =
+    dbProduct?.seo_description ||
+    richData?.seo_description ||
+    product.description;
+  const keywords =
+    (Array.isArray(dbProduct?.shopify_keywords) && dbProduct.shopify_keywords.length > 0
+      ? dbProduct.shopify_keywords
+      : richData?.shopify_keywords || richData?.product_tags) || [];
   const imageUrl = product.image_url || '/images/hero.png';
 
   return {
@@ -169,6 +178,8 @@ export default async function ProductPage({ params }: PageProps) {
     faqs: dbProduct?.faqs !== undefined
       ? dbProduct.faqs
       : richProductData?.faqs,
+    page_bg_color: dbProduct?.page_bg_color || null,
+    page_text_color: dbProduct?.page_text_color || null,
     cross_sells: richProductData?.cross_sells,
     upsell: richProductData?.upsell,
     amazon_bullets: richProductData?.amazon_bullets,

@@ -6,6 +6,7 @@ import { DragDropContext, Droppable, Draggable, DropResult } from '@hello-pangea
 import { Product, DEFAULT_CATEGORIES } from '@/lib/types';
 import Image from 'next/image';
 import { compressImage } from '@/lib/compressImage';
+import { ADMIN_BOTTLE_PRESETS, resolveProductTheme } from '@/lib/bottleTheme';
 import richProducts from '@/data/products.json';
 
 export default function ProductsPage() {
@@ -48,6 +49,11 @@ export default function ProductsPage() {
   const [formJourneyDryDown, setFormJourneyDryDown] = useState('');
   const [formSpecsList, setFormSpecsList] = useState<{ key: string; value: string }[]>([]);
   const [formFaqs, setFormFaqs] = useState<{ question: string; answer: string }[]>([]);
+  const [formPageBgColor, setFormPageBgColor] = useState('');
+  const [formPageTextColor, setFormPageTextColor] = useState('');
+  const [formSeoTitle, setFormSeoTitle] = useState('');
+  const [formSeoDescription, setFormSeoDescription] = useState('');
+  const [formSeoKeywords, setFormSeoKeywords] = useState('');
 
   const [uploading, setUploading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -210,6 +216,14 @@ export default function ProductsPage() {
           : []
       );
       setFormFaqs(Array.isArray(effectiveFaqs) ? effectiveFaqs : []);
+      setFormPageBgColor(product.page_bg_color || '');
+      setFormPageTextColor(product.page_text_color || '');
+      setFormSeoTitle(product.seo_title || richFallback?.seo_title || '');
+      setFormSeoDescription(product.seo_description || richFallback?.seo_description || '');
+      const effectiveSeoKw = Array.isArray(product.shopify_keywords) && product.shopify_keywords.length > 0
+        ? product.shopify_keywords
+        : richFallback?.shopify_keywords || [];
+      setFormSeoKeywords(Array.isArray(effectiveSeoKw) ? effectiveSeoKw.join(', ') : '');
     } else {
       setEditingProduct(null);
       setFormName('');
@@ -241,6 +255,11 @@ export default function ProductsPage() {
       setFormJourneyDryDown('');
       setFormSpecsList([]);
       setFormFaqs([]);
+      setFormPageBgColor('');
+      setFormPageTextColor('');
+      setFormSeoTitle('');
+      setFormSeoDescription('');
+      setFormSeoKeywords('');
     }
     setIsDrawerOpen(true);
   };
@@ -375,6 +394,11 @@ export default function ProductsPage() {
         : formFaqs.filter((f) => f.question.trim() && f.answer.trim()).length > 0
         ? formFaqs.filter((f) => f.question.trim() && f.answer.trim())
         : null,
+      page_bg_color: formPageBgColor.trim() || null,
+      page_text_color: formPageTextColor.trim() || null,
+      seo_title: formSeoTitle.trim() || null,
+      seo_description: formSeoDescription.trim() || null,
+      shopify_keywords: formSeoKeywords.trim() ? parseCsv(formSeoKeywords) : null,
     };
 
     try {
@@ -584,6 +608,113 @@ export default function ProductsPage() {
                 placeholder="4.8"
               />
             </div>
+
+            {/* Product Page Bottle Color & Text Color */}
+            {(() => {
+              const previewTheme = resolveProductTheme(
+                formName,
+                formPageBgColor || null,
+                formPageTextColor || null
+              );
+              return (
+                <div style={{ border: '1px solid rgba(212,175,55,0.28)', borderRadius: '8px', padding: '14px', marginBottom: '16px', background: 'rgba(255,255,255,0.02)' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', gap: '8px', flexWrap: 'wrap' }}>
+                    <label style={{ margin: 0, fontWeight: 700, color: '#d4af37', fontSize: '0.82rem' }}>
+                      Product Page Bottle Theme Colors
+                    </label>
+                    {(formPageBgColor || formPageTextColor) && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setFormPageBgColor('');
+                          setFormPageTextColor('');
+                        }}
+                        style={{ background: 'none', border: '1px solid rgba(255,255,255,0.2)', color: 'rgba(255,255,255,0.75)', borderRadius: '4px', padding: '3px 8px', fontSize: '0.7rem', cursor: 'pointer' }}
+                      >
+                        Reset to Auto Bottle Match
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="form-row" style={{ marginBottom: '10px' }}>
+                    <div className="form-group" style={{ marginBottom: 0 }}>
+                      <label style={{ fontSize: '0.75rem' }}>Background Color (Auto if empty)</label>
+                      <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                        <input
+                          type="color"
+                          value={previewTheme.bg}
+                          onChange={(e) => setFormPageBgColor(e.target.value)}
+                          style={{ width: '40px', height: '36px', padding: '2px', cursor: 'pointer' }}
+                        />
+                        <input
+                          type="text"
+                          value={formPageBgColor}
+                          onChange={(e) => setFormPageBgColor(e.target.value)}
+                          placeholder={`Auto (${previewTheme.bg})`}
+                          style={{ flex: 1 }}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="form-group" style={{ marginBottom: 0 }}>
+                      <label style={{ fontSize: '0.75rem' }}>Text Color (Auto contrast if empty)</label>
+                      <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                        <input
+                          type="color"
+                          value={previewTheme.text}
+                          onChange={(e) => setFormPageTextColor(e.target.value)}
+                          style={{ width: '40px', height: '36px', padding: '2px', cursor: 'pointer' }}
+                        />
+                        <input
+                          type="text"
+                          value={formPageTextColor}
+                          onChange={(e) => setFormPageTextColor(e.target.value)}
+                          placeholder={`Auto (${previewTheme.text})`}
+                          style={{ flex: 1 }}
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '10px' }}>
+                    {ADMIN_BOTTLE_PRESETS.map((preset) => (
+                      <button
+                        key={preset.label}
+                        type="button"
+                        onClick={() => {
+                          setFormPageBgColor(preset.bg);
+                          setFormPageTextColor(preset.text);
+                        }}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '5px',
+                          background: 'rgba(255,255,255,0.05)',
+                          border: '1px solid rgba(255,255,255,0.14)',
+                          color: '#fff',
+                          borderRadius: '999px',
+                          padding: '4px 10px',
+                          fontSize: '0.7rem',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: preset.bg, border: '1px solid rgba(255,255,255,0.4)' }} />
+                        {preset.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div style={{ background: previewTheme.bg, color: previewTheme.text, padding: '10px 14px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.12)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <span style={{ fontWeight: 800, fontSize: '0.88rem' }}>
+                      {formName || 'PERFUME NAME'} — ₹{formPrice || 777}
+                    </span>
+                    <span style={{ fontSize: '0.72rem', opacity: 0.85 }}>
+                      {formPageBgColor ? 'Custom Theme' : 'Auto Bottle Match'}
+                    </span>
+                  </div>
+                </div>
+              );
+            })()}
 
             <div className="form-row">
               <div className="form-group">
@@ -1001,6 +1132,51 @@ export default function ProductsPage() {
                 <label htmlFor="additional-images-upload" className="additional-upload-box">
                   + Add Images
                 </label>
+              </div>
+            </div>
+
+            {/* SEO Settings */}
+            <div style={{ marginTop: 18, padding: 14, borderRadius: 6, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)' }}>
+              <div style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#d4af37', marginBottom: 10 }}>
+                SEO (Search Engine Optimization)
+              </div>
+              <div className="form-group">
+                <label>SEO Title ({formSeoTitle.length}/60 recommended)</label>
+                <input
+                  type="text"
+                  value={formSeoTitle}
+                  onChange={(e) => setFormSeoTitle(e.target.value)}
+                  placeholder={formName ? `${formName} Eau de Parfum | ETERNYX` : 'Product SEO Title'}
+                />
+              </div>
+              <div className="form-group">
+                <label>Meta Description ({formSeoDescription.length}/160 recommended)</label>
+                <textarea
+                  rows={2}
+                  value={formSeoDescription}
+                  onChange={(e) => setFormSeoDescription(e.target.value)}
+                  placeholder="Concise search description for Google..."
+                />
+              </div>
+              <div className="form-group" style={{ marginBottom: 10 }}>
+                <label>SEO Keywords (comma-separated)</label>
+                <input
+                  type="text"
+                  value={formSeoKeywords}
+                  onChange={(e) => setFormSeoKeywords(e.target.value)}
+                  placeholder="luxury perfume, extrait de parfum, long lasting"
+                />
+              </div>
+              <div style={{ padding: 10, borderRadius: 6, background: '#ffffff', color: '#1e293b', fontSize: '0.78rem' }}>
+                <div style={{ fontSize: '0.68rem', color: '#64748b', marginBottom: 2 }}>
+                  https://eternyxfragrance.com/shop/{(formName || 'product').toLowerCase().trim().replace(/\s+/g, '-')}
+                </div>
+                <div style={{ fontSize: '0.94rem', color: '#1a0dab', fontWeight: 500, marginBottom: 2 }}>
+                  {formSeoTitle || (formName ? `${formName} Eau de Parfum | ETERNYX Luxury Fragrance` : 'ETERNYX Luxury Fragrance')}
+                </div>
+                <div style={{ color: '#4d5156', lineHeight: 1.4 }}>
+                  {formSeoDescription || formDescription || 'Discover this luxury Extrait de Parfum by ETERNYX.'}
+                </div>
               </div>
             </div>
 

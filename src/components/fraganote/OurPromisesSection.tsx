@@ -74,7 +74,7 @@ export default function OurPromisesSection({
       <style jsx>{`
         .fraganote-promises-section {
           background: #F2F9FF;
-          padding: 60px 0 50px 0;
+          padding: 48px 0 24px 0;
           border-top: 1px solid #DCECF9;
           overflow: hidden;
         }

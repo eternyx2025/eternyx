@@ -98,7 +98,7 @@ export default function BuildBundleSection({
       <style jsx>{`
         .fraganote-bundle-section {
           background: #F2F9FF;
-          padding: 54px 0;
+          padding: 28px 0;
         }
         .container {
           max-width: 1240px;
@@ -113,7 +113,7 @@ export default function BuildBundleSection({
           text-align: center;
           letter-spacing: -0.02em;
           text-transform: uppercase;
-          margin: 0 0 30px 0;
+          margin: 0 0 18px 0;
         }
         .single-bundle-hero {
           position: relative;

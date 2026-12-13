@@ -3,6 +3,7 @@ import { customerService } from '@/services/customerService';
 import { discountService } from '@/services/discountService';
 import { inventoryService } from '@/services/inventoryService';
 import { emailService } from '@/services/emailService';
+import { settingsService } from '@/services/settingsService';
 import { computeServerOrderTotal } from '@/lib/checkoutPricing';
 import { v4 as uuidv4 } from 'uuid';
 
@@ -10,6 +11,14 @@ export const dynamic = 'force-dynamic';
 
 export async function POST(request: Request) {
   try {
+    const codEnabled = await settingsService.get<boolean>('codEnabled', true);
+    if (codEnabled === false) {
+      return Response.json(
+        { error: 'Cash on Delivery is currently disabled. Please pay online.' },
+        { status: 403 }
+      );
+    }
+
     const body = await request.json();
     const { email, name, phone, address, items, discountCode, total } = body;
 

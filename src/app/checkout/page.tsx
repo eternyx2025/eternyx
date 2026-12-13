@@ -62,6 +62,21 @@ function CheckoutContent() {
   const [saveError, setSaveError] = useState('');
   const [saveSuccess, setSaveSuccess] = useState(false);
 
+  const [codEnabled, setCodEnabled] = useState(true);
+
+  // Fetch public store settings (COD toggle)
+  useEffect(() => {
+    fetch('/api/settings')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && data.codEnabled === false) {
+          setCodEnabled(false);
+          setPaymentMethod('razorpay');
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   // Fetch logged in customer session on mount
   useEffect(() => {
     async function checkSession() {
@@ -846,7 +861,7 @@ function CheckoutContent() {
                     Select Payment Method
                   </label>
                   
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: codEnabled ? '1fr 1fr' : '1fr', gap: '12px' }}>
                     {/* Option 1: Razorpay / Online */}
                     <div 
                       onClick={() => setPaymentMethod('razorpay')}
@@ -879,35 +894,37 @@ function CheckoutContent() {
                     </div>
 
                     {/* Option 2: Cash on Delivery */}
-                    <div 
-                      onClick={() => setPaymentMethod('cod')}
-                      style={{
-                        border: paymentMethod === 'cod' ? '1.5px solid #D99458' : '1px solid #DCECF9',
-                        background: paymentMethod === 'cod' ? 'rgba(217, 148, 88, 0.08)' : '#FFFFFF',
-                        padding: '14px 16px',
-                        borderRadius: '8px',
-                        cursor: 'pointer',
-                        transition: 'all 0.2s ease',
-                        boxShadow: '0 2px 8px rgba(26, 22, 23, 0.02)',
-                      }}
-                    >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-                        <input 
-                          type="radio" 
-                          name="paymentMethod" 
-                          checked={paymentMethod === 'cod'} 
-                          onChange={() => setPaymentMethod('cod')}
-                          style={{ accentColor: '#D99458', cursor: 'pointer' }}
-                        />
-                        <span style={{ fontSize: '0.88rem', fontWeight: 600, color: '#1A1617' }}>Cash on Delivery</span>
+                    {codEnabled && (
+                      <div 
+                        onClick={() => setPaymentMethod('cod')}
+                        style={{
+                          border: paymentMethod === 'cod' ? '1.5px solid #D99458' : '1px solid #DCECF9',
+                          background: paymentMethod === 'cod' ? 'rgba(217, 148, 88, 0.08)' : '#FFFFFF',
+                          padding: '14px 16px',
+                          borderRadius: '8px',
+                          cursor: 'pointer',
+                          transition: 'all 0.2s ease',
+                          boxShadow: '0 2px 8px rgba(26, 22, 23, 0.02)',
+                        }}
+                      >
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+                          <input 
+                            type="radio" 
+                            name="paymentMethod" 
+                            checked={paymentMethod === 'cod'} 
+                            onChange={() => setPaymentMethod('cod')}
+                            style={{ accentColor: '#D99458', cursor: 'pointer' }}
+                          />
+                          <span style={{ fontSize: '0.88rem', fontWeight: 600, color: '#1A1617' }}>Cash on Delivery</span>
+                        </div>
+                        <p style={{ margin: '4px 0 0 22px', fontSize: '0.72rem', color: '#7A6E6A', lineHeight: 1.4 }}>
+                          Pay cash or UPI upon delivery
+                        </p>
+                        <span style={{ display: 'inline-block', margin: '6px 0 0 22px', fontSize: '0.62rem', background: 'rgba(217, 148, 88, 0.15)', color: '#B66D31', padding: '2px 8px', borderRadius: '4px', letterSpacing: '0.05em', fontWeight: 700 }}>
+                          PAY AT DOORSTEP
+                        </span>
                       </div>
-                      <p style={{ margin: '4px 0 0 22px', fontSize: '0.72rem', color: '#7A6E6A', lineHeight: 1.4 }}>
-                        Pay cash or UPI upon delivery
-                      </p>
-                      <span style={{ display: 'inline-block', margin: '6px 0 0 22px', fontSize: '0.62rem', background: 'rgba(217, 148, 88, 0.15)', color: '#B66D31', padding: '2px 8px', borderRadius: '4px', letterSpacing: '0.05em', fontWeight: 700 }}>
-                        PAY AT DOORSTEP
-                      </span>
-                    </div>
+                    )}
                   </div>
                 </div>
 

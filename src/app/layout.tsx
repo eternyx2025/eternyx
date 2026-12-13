@@ -10,22 +10,58 @@ import FloatingCart from "@/components/FloatingCart";
 import StyledJsxRegistry from "./registry";
 import Script from "next/script";
 import StorefrontFooterWrapper from "@/components/StorefrontFooterWrapper";
+import { settingsService } from "@/services/settingsService";
+import { DEFAULT_SEO_CONFIG, SeoConfig } from "@/lib/seoDefaults";
 
-export const metadata: Metadata = {
-  metadataBase: new URL('https://eternyxfragrance.com'),
-  title: "ETERNYX | Silence is Luxury",
-  description: "A professional luxury perfume brand website.",
-  icons: {
-    icon: [
-      { url: '/favicon.ico', sizes: 'any' },
-      { url: '/icon.svg', type: 'image/svg+xml' },
-      { url: '/icon.png', type: 'image/png' },
-    ],
-    apple: [
-      { url: '/apple-icon.png' },
-    ],
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const saved = await settingsService.get<Partial<SeoConfig>>('seoConfig', {});
+  const seo: SeoConfig = { ...DEFAULT_SEO_CONFIG, ...(saved || {}) };
+
+  let metadataBase: URL;
+  try {
+    metadataBase = new URL(seo.canonicalDomain || 'https://eternyxfragrance.com');
+  } catch {
+    metadataBase = new URL('https://eternyxfragrance.com');
+  }
+
+  const keywordsList = (seo.keywords || '')
+    .split(',')
+    .map((k) => k.trim())
+    .filter(Boolean);
+
+  return {
+    metadataBase,
+    title: seo.siteTitle || DEFAULT_SEO_CONFIG.siteTitle,
+    description: seo.metaDescription || DEFAULT_SEO_CONFIG.metaDescription,
+    keywords: keywordsList.length > 0 ? keywordsList : undefined,
+    openGraph: {
+      title: seo.siteTitle || DEFAULT_SEO_CONFIG.siteTitle,
+      description: seo.metaDescription || DEFAULT_SEO_CONFIG.metaDescription,
+      type: 'website',
+      url: metadataBase.toString(),
+      images: seo.ogImageUrl ? [{ url: seo.ogImageUrl }] : undefined,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: seo.siteTitle || DEFAULT_SEO_CONFIG.siteTitle,
+      description: seo.metaDescription || DEFAULT_SEO_CONFIG.metaDescription,
+      images: seo.ogImageUrl ? [seo.ogImageUrl] : undefined,
+    },
+    verification: seo.googleSiteVerification
+      ? { google: seo.googleSiteVerification }
+      : undefined,
+    icons: {
+      icon: [
+        { url: '/favicon.ico', sizes: 'any' },
+        { url: '/icon.svg', type: 'image/svg+xml' },
+        { url: '/icon.png', type: 'image/png' },
+      ],
+      apple: [
+        { url: '/apple-icon.png' },
+      ],
+    },
+  };
+}
 
 export default function RootLayout({
   children,

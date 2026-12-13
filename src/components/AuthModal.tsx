@@ -603,10 +603,10 @@ export default function AuthModal() {
           margin-bottom: 4px;
         }
         .auth-logo {
-          font-size: 1.8rem;
-          font-family: Georgia, serif;
-          font-weight: 400;
-          letter-spacing: 0.15em;
+          font-size: 1.6rem;
+          font-family: var(--font-sans, 'Inter', sans-serif);
+          font-weight: 900;
+          letter-spacing: 0.16em;
           color: #1A1617;
           margin: 0 0 4px 0;
         }

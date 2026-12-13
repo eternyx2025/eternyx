@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useCart } from '@/context/CartContext';
 import { Product } from '@/lib/types';
@@ -56,6 +56,7 @@ export default function ProductPurchaseShowcase({
     propConfig || DEFAULT_PRODUCT_PAGE_CONFIG
   );
   const [activeImageIdx, setActiveImageIdx] = useState(0);
+  const [isGalleryPaused, setIsGalleryPaused] = useState(false);
   const [selectedSize, setSelectedSize] = useState(
     product.volume || product.sizes?.[0]?.size || '100ml'
   );
@@ -68,6 +69,34 @@ export default function ProductPurchaseShowcase({
     { author: string; rating: number; text: string; date: string }[]
   >([]);
   const [isWriteReviewOpen, setIsWriteReviewOpen] = useState(false);
+  const [showMobileSticky, setShowMobileSticky] = useState(false);
+  const priceRef = useRef<HTMLDivElement>(null);
+
+  // Show mobile sticky footer immediately after scrolling below the price row
+  useEffect(() => {
+    const checkScroll = () => {
+      const el = priceRef.current;
+      if (!el) return;
+      const scrollParent = el.closest('.pm-modal-sheet') as HTMLElement | null;
+      const topBoundary = scrollParent
+        ? scrollParent.getBoundingClientRect().top + 64
+        : 64;
+      const rect = el.getBoundingClientRect();
+      setShowMobileSticky(rect.bottom < topBoundary);
+    };
+
+    const el = priceRef.current;
+    const scrollParent = el?.closest('.pm-modal-sheet') as HTMLElement | null;
+    const target: HTMLElement | Window = scrollParent || window;
+
+    checkScroll();
+    target.addEventListener('scroll', checkScroll, { passive: true });
+    window.addEventListener('resize', checkScroll, { passive: true });
+    return () => {
+      target.removeEventListener('scroll', checkScroll);
+      window.removeEventListener('resize', checkScroll);
+    };
+  }, [product.name, mode]);
 
   // Hydrate latest ProductPageConfig when opened dynamically in Modal
   useEffect(() => {
@@ -140,6 +169,15 @@ export default function ProductPurchaseShowcase({
     const list = [primary, ...extra].filter(Boolean);
     return Array.from(new Set(list)).map((u) => formatImageUrl(u));
   }, [product.image_url, product.image, product.additional_images]);
+
+  // Auto-cycle product gallery images every 3.5s
+  useEffect(() => {
+    if (images.length <= 1 || isGalleryPaused) return;
+    const id = setInterval(() => {
+      setActiveImageIdx((prev) => (prev + 1) % images.length);
+    }, 3500);
+    return () => clearInterval(id);
+  }, [images.length, isGalleryPaused]);
 
   const numericPrice = useMemo(() => {
     if (typeof product.price === 'number') return product.price;
@@ -253,7 +291,12 @@ export default function ProductPurchaseShowcase({
     <>
       <div className={`pps-split-grid ${mode === 'modal' ? 'is-modal' : ''}`}>
         {/* Left: Product Visual Gallery + Scent Pyramid */}
-        <div className="pps-gallery-col">
+        <div
+          className="pps-gallery-col"
+          onMouseEnter={() => setIsGalleryPaused(true)}
+          onMouseLeave={() => setIsGalleryPaused(false)}
+          onTouchStart={() => setIsGalleryPaused(true)}
+        >
           <div className="pps-main-image-card">
             {product.badge && <span className="pps-image-badge">{product.badge}</span>}
             {images[activeImageIdx] || images[0] ? (
@@ -281,44 +324,6 @@ export default function ProductPurchaseShowcase({
               ))}
             </div>
           )}
-
-          {(topNotes.length > 0 || heartNotes.length > 0 || baseNotes.length > 0) && (
-            <div className="pps-pyramid-card">
-              <div className="pps-pyramid-label">{config.scentPyramidLabel || 'Scent Pyramid'}</div>
-              <div className="pps-notes-stack">
-                {topNotes.length > 0 && (
-                  <div className="pps-note-row">
-                    <span className="pps-note-tier">Top</span>
-                    {topNotes.map((n: string) => (
-                      <span key={n} className="pps-note-pill">
-                        {n}
-                      </span>
-                    ))}
-                  </div>
-                )}
-                {heartNotes.length > 0 && (
-                  <div className="pps-note-row">
-                    <span className="pps-note-tier">Heart</span>
-                    {heartNotes.map((n: string) => (
-                      <span key={n} className="pps-note-pill">
-                        {n}
-                      </span>
-                    ))}
-                  </div>
-                )}
-                {baseNotes.length > 0 && (
-                  <div className="pps-note-row">
-                    <span className="pps-note-tier">Base</span>
-                    {baseNotes.map((n: string) => (
-                      <span key={n} className="pps-note-pill">
-                        {n}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
         </div>
 
         {/* Right: Image 2 Conversion Stack */}
@@ -335,7 +340,7 @@ export default function ProductPurchaseShowcase({
           </div>
 
           {/* Price Row */}
-          <div className="pps-price-bar">
+          <div className="pps-price-bar" ref={priceRef}>
             <span className="pps-price-now">₹{numericPrice.toLocaleString('en-IN')}</span>
             {comparePrice > numericPrice && (
               <>
@@ -358,35 +363,6 @@ export default function ProductPurchaseShowcase({
               </span>
             </div>
           </div>
-
-          {/* 4 Feature Check Pills */}
-          {checkPills.length > 0 && (
-            <div className="pps-check-pills">
-              {checkPills.map((pill, i) => (
-                <span key={i} className="pps-check-pill">
-                  <span className="pps-check-icon">✓</span>
-                  {pill}
-                </span>
-              ))}
-            </div>
-          )}
-
-          {/* Concise Hook / Summary */}
-          {summaryText && <p className="pps-summary-hook">{summaryText}</p>}
-
-          {/* "Why choose..." Value Block */}
-          {whyBullets.length > 0 && (
-            <div className="pps-why-block">
-              <h2 className="pps-why-heading">{config.whyTitle}</h2>
-              <ul className="pps-why-list">
-                {whyBullets.map((b, i) => (
-                  <li key={i}>
-                    <strong>{b.title}</strong> — {b.text}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
 
           {/* Size Pills */}
           {sizes.length > 1 && (
@@ -438,6 +414,80 @@ export default function ProductPurchaseShowcase({
               {config.buyNowLabel || 'Buy Now'}
             </button>
           </div>
+
+          {/* Scent Pyramid / Fragrance Notes (directly below purchase controls) */}
+          {(topNotes.length > 0 || heartNotes.length > 0 || baseNotes.length > 0) && (
+            <div className="pps-pyramid-card">
+              <div className="pps-pyramid-label">{config.scentPyramidLabel || 'Scent Pyramid'}</div>
+              <div className="pps-notes-stack">
+                {topNotes.length > 0 && (
+                  <div className="pps-note-row">
+                    <span className="pps-note-tier">Top</span>
+                    <div className="pps-note-pills-wrap">
+                      {topNotes.map((n: string) => (
+                        <span key={n} className="pps-note-pill">
+                          {n}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {heartNotes.length > 0 && (
+                  <div className="pps-note-row">
+                    <span className="pps-note-tier">Heart</span>
+                    <div className="pps-note-pills-wrap">
+                      {heartNotes.map((n: string) => (
+                        <span key={n} className="pps-note-pill">
+                          {n}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {baseNotes.length > 0 && (
+                  <div className="pps-note-row">
+                    <span className="pps-note-tier">Base</span>
+                    <div className="pps-note-pills-wrap">
+                      {baseNotes.map((n: string) => (
+                        <span key={n} className="pps-note-pill">
+                          {n}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* 4 Feature Check Pills */}
+          {checkPills.length > 0 && (
+            <div className="pps-check-pills">
+              {checkPills.map((pill, i) => (
+                <span key={i} className="pps-check-pill">
+                  <span className="pps-check-icon">✓</span>
+                  {pill}
+                </span>
+              ))}
+            </div>
+          )}
+
+          {/* Concise Hook / Summary */}
+          {summaryText && <p className="pps-summary-hook">{summaryText}</p>}
+
+          {/* "Why choose..." Value Block */}
+          {whyBullets.length > 0 && (
+            <div className="pps-why-block">
+              <h2 className="pps-why-heading">{config.whyTitle}</h2>
+              <ul className="pps-why-list">
+                {whyBullets.map((b, i) => (
+                  <li key={i}>
+                    <strong>{b.title}</strong> — {b.text}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {/* 3-Column Live Urgency & Dispatch Strip */}
           <div className="pps-dispatch-strip">
@@ -702,6 +752,46 @@ export default function ProductPurchaseShowcase({
           </div>
         </div>
       </div>
+
+      {/* Mobile-only Floating Sticky Footer (appears after scrolling past inline CTA) */}
+      {showMobileSticky && (
+        <div className="pps-mobile-sticky-footer">
+          <div className="pps-mobile-footer-top">
+            <div className="pps-mobile-footer-price">
+              <span>₹{(numericPrice * quantity).toLocaleString('en-IN')}</span>
+              <span className="pps-mobile-footer-size">({selectedSize})</span>
+            </div>
+            <div className="pps-qty-group">
+              <span className="pps-qty-label">{config.quantityLabel || 'Quantity :'}</span>
+              <div className="pps-qty-box pps-mobile-qty-box">
+                <button
+                  type="button"
+                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                  aria-label="Decrease quantity"
+                >
+                  −
+                </button>
+                <span>{quantity}</span>
+                <button
+                  type="button"
+                  onClick={() => setQuantity((q) => q + 1)}
+                  aria-label="Increase quantity"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          </div>
+          <div className="pps-mobile-footer-actions">
+            <button type="button" className="pps-btn-primary" onClick={handleAdd}>
+              {config.addToCartLabel || 'Add to cart'}
+            </button>
+            <button type="button" className="pps-btn-buy" onClick={handleBuyNow}>
+              {config.buyNowLabel || 'Buy Now'}
+            </button>
+          </div>
+        </div>
+      )}
 
       <WriteReviewModal
         productName={product.name}

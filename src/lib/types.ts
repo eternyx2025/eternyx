@@ -54,6 +54,8 @@ export interface Product {
   is_bestseller?: boolean;
   is_gifting?: boolean;
   gifting_category?: string;
+  page_bg_color?: string | null;
+  page_text_color?: string | null;
 }
 
 export interface HomepageAnnouncement {
@@ -126,8 +128,15 @@ export interface HomepageInstagramPost {
   url: string;
 }
 
+export interface ShopMomentTabConfig {
+  id: 'bestsellers' | 'new' | 'favorites' | 'men' | 'women' | 'unisex';
+  label: string;
+  active: boolean;
+}
+
 export interface HomepageTitles {
   shopMomentTitle: string;
+  shopMomentTabs?: ShopMomentTabConfig[];
   genderTitle: string;
   hypeTitle: string;
   noteProfileTitle: string;

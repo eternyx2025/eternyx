@@ -83,7 +83,8 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      const y = window.scrollY;
+      setIsScrolled((prev) => (prev ? y > 16 : y > 72));
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
@@ -325,9 +326,6 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* Gold divider */}
-        <div className="mobile-menu-divider" />
-
         {/* Mobile Account Profile Card */}
         <div className="mobile-account-bar">
           {isLoggedIn ? (
@@ -379,7 +377,7 @@ export default function Navbar() {
                 className="mobile-menu-link has-sub"
                 style={{ '--link-index': 0 } as React.CSSProperties}
               >
-                <span className="mobile-menu-link-num">01</span>
+                <span className="mobile-menu-link-num">✦</span>
                 <span>Shop Collection</span>
               </Link>
               <button
@@ -449,7 +447,7 @@ export default function Navbar() {
               className="mobile-menu-link"
               style={{ '--link-index': i + 1 } as React.CSSProperties}
             >
-              <span className="mobile-menu-link-num">0{i + 2}</span>
+              <span className="mobile-menu-link-num">✦</span>
               <span>{label}</span>
             </Link>
           ))}

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { useCart } from '@/context/CartContext';
 import { formatImageUrl } from '@/lib/formatImageUrl';
@@ -37,6 +38,7 @@ export default function FraganoteProductCard({
   onQuickView,
   variant = 'default',
 }: ProductCardProps) {
+  const router = useRouter();
   const isGiftingCard = variant === 'gifting';
   const { addToCart, setIsCartOpen } = useCart();
   const [isHovered, setIsHovered] = useState(false);
@@ -129,7 +131,12 @@ export default function FraganoteProductCard({
       className={`fraganote-card-shell ${isGiftingCard ? 'is-gifting' : ''}`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      onClick={() => onQuickView && onQuickView(product)}
+      onClick={() => {
+        const slug = encodeURIComponent(
+          product.name.toLowerCase().trim().replace(/\s+/g, '-')
+        );
+        router.push(`/shop/${slug}`);
+      }}
     >
       {isGiftingCard && (
         <>

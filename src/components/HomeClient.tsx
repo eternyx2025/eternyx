@@ -90,6 +90,7 @@ export default function HomeClient({
           <ShopTheMomentSection
             products={products}
             title={titles.shopMomentTitle}
+            tabs={titles.shopMomentTabs}
             onQuickView={(p) => setSelectedProduct(p)}
           />
         </div>
@@ -103,6 +104,7 @@ export default function HomeClient({
             reels={reels}
             products={products}
             title={titles.hypeTitle}
+            muted={Boolean(settings?.reelAudioMuted)}
           />
         </div>
 
@@ -171,6 +173,8 @@ export default function HomeClient({
             fragrance_journey: selectedProduct.fragrance_journey,
             key_features: selectedProduct.key_features,
             faqs: selectedProduct.faqs,
+            page_bg_color: selectedProduct.page_bg_color,
+            page_text_color: selectedProduct.page_text_color,
             top_notes: selectedProduct.top_notes,
             heart_notes: selectedProduct.heart_notes,
             base_notes: selectedProduct.base_notes,
