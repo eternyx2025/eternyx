@@ -10,6 +10,15 @@ async function ensureProductColumns() {
     const cols = await query<any[]>('SHOW COLUMNS FROM products');
     const colNames = new Set(cols.map((c: any) => String(c.Field).toLowerCase()));
     const additions: [string, string][] = [
+      ['compare_at_price', 'DECIMAL(10, 2) DEFAULT NULL'],
+      ['gender', "VARCHAR(32) DEFAULT 'UNISEX'"],
+      ['note_profile', 'VARCHAR(120) DEFAULT NULL'],
+      ['review_count', 'INT DEFAULT 0'],
+      ['is_trending', 'TINYINT(1) DEFAULT 0'],
+      ['is_new_launch', 'TINYINT(1) DEFAULT 0'],
+      ['is_bestseller', 'TINYINT(1) DEFAULT 0'],
+      ['is_gifting', 'TINYINT(1) DEFAULT 0'],
+      ['gifting_category', 'VARCHAR(120) DEFAULT NULL'],
       ['rating', 'DECIMAL(3, 2) DEFAULT 4.80'],
       ['hook', 'TEXT DEFAULT NULL'],
       ['check_pills', 'LONGTEXT DEFAULT NULL'],
@@ -100,6 +109,44 @@ const BOOLEAN_COLUMNS = new Set([
   'is_gifting',
 ]);
 
+const UPDATABLE_COLUMNS = new Set([
+  'name',
+  'description',
+  'price',
+  'compare_at_price',
+  'rating',
+  'review_count',
+  'category',
+  'gender',
+  'note_profile',
+  'volume',
+  'image_url',
+  'position',
+  'visible',
+  'badge',
+  'is_trending',
+  'is_new_launch',
+  'is_bestseller',
+  'is_gifting',
+  'gifting_category',
+  'top_notes',
+  'heart_notes',
+  'base_notes',
+  'sizes',
+  'additional_images',
+  'hook',
+  'check_pills',
+  'why_bullets',
+  'fragrance_journey',
+  'key_features',
+  'faqs',
+  'page_bg_color',
+  'page_text_color',
+  'seo_title',
+  'seo_description',
+  'shopify_keywords',
+]);
+
 export const productService = {
   getAll: async (): Promise<Product[]> => {
     try {
@@ -137,8 +184,9 @@ export const productService = {
           image_url, position, visible, badge, is_bestseller, is_new_launch, is_trending, is_gifting,
           top_notes, heart_notes, base_notes, sizes, additional_images,
           hook, check_pills, why_bullets, fragrance_journey, key_features, faqs,
-          page_bg_color, page_text_color
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          page_bg_color, page_text_color,
+          seo_title, seo_description, shopify_keywords
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
           id,
           data.name,
@@ -171,6 +219,9 @@ export const productService = {
           data.faqs ? JSON.stringify(data.faqs) : null,
           data.page_bg_color || null,
           data.page_text_color || null,
+          data.seo_title || null,
+          data.seo_description || null,
+          data.shopify_keywords ? JSON.stringify(data.shopify_keywords) : null,
         ]
       );
       return await productService.getById(id);
@@ -186,7 +237,7 @@ export const productService = {
     const values: any[] = [];
 
     for (const [key, rawValue] of Object.entries(data)) {
-      if (key !== 'id' && key !== 'created_at' && rawValue !== undefined) {
+      if (UPDATABLE_COLUMNS.has(key) && rawValue !== undefined) {
         fields.push(`${key} = ?`);
         if (BOOLEAN_COLUMNS.has(key)) {
           values.push(rawValue ? 1 : 0);
