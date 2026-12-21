@@ -875,7 +875,16 @@ export default function AdminHomepageBuilderPage() {
                         <label>Icon Image (Optional)</label>
                         <div className="upload-box" style={{ padding: '6px', flexWrap: 'wrap', gap: '8px' }}>
                           {promise.iconUrl && (
-                            <img src={promise.iconUrl} alt="Icon preview" className="preview-thumb" style={{ width: '32px', height: '32px', borderRadius: '50%' }} />
+                            <img
+                              src={promise.iconUrl}
+                              alt="Icon preview"
+                              className="preview-thumb"
+                              referrerPolicy="no-referrer"
+                              style={{ width: '32px', height: '32px', borderRadius: '50%' }}
+                              onError={(e) => {
+                                e.currentTarget.style.display = 'none';
+                              }}
+                            />
                           )}
                           <input
                             type="text"
