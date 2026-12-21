@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { HomepagePromise } from '@/lib/types';
 import { formatImageUrl } from '@/lib/formatImageUrl';
 
@@ -12,6 +13,7 @@ export default function OurPromisesSection({
   promises = [],
   title = 'OUR PROMISES',
 }: OurPromisesProps) {
+  const [brokenIcons, setBrokenIcons] = useState<Record<string, boolean>>({});
   if (!promises || promises.length === 0) return null;
 
   // Duplicate items enough times so that a single group spans beyond wide screens
@@ -27,7 +29,8 @@ export default function OurPromisesSection({
       <div className="promises-marquee-wrapper">
         <div className="promises-marquee-group">
           {loopList.map((promise, idx) => {
-            const iconSrc = promise.iconUrl ? formatImageUrl(promise.iconUrl) : '';
+            const iconKey = promise.id || String(idx);
+            const iconSrc = promise.iconUrl && !brokenIcons[iconKey] ? formatImageUrl(promise.iconUrl) : '';
             return (
               <div key={`g1-${promise.id || idx}-${idx}`} className="promise-badge-item">
                 <div className="promise-circle">
@@ -37,6 +40,9 @@ export default function OurPromisesSection({
                       alt={promise.title}
                       className="promise-icon-img"
                       referrerPolicy="no-referrer"
+                      onError={() =>
+                        setBrokenIcons((prev) => (prev[iconKey] ? prev : { ...prev, [iconKey]: true }))
+                      }
                     />
                   ) : (
                     <span className="promise-seal-text">{promise.title}</span>
@@ -49,7 +55,8 @@ export default function OurPromisesSection({
         </div>
         <div className="promises-marquee-group" aria-hidden="true">
           {loopList.map((promise, idx) => {
-            const iconSrc = promise.iconUrl ? formatImageUrl(promise.iconUrl) : '';
+            const iconKey = promise.id || String(idx);
+            const iconSrc = promise.iconUrl && !brokenIcons[iconKey] ? formatImageUrl(promise.iconUrl) : '';
             return (
               <div key={`g2-${promise.id || idx}-${idx}`} className="promise-badge-item">
                 <div className="promise-circle">
@@ -59,6 +66,9 @@ export default function OurPromisesSection({
                       alt={promise.title}
                       className="promise-icon-img"
                       referrerPolicy="no-referrer"
+                      onError={() =>
+                        setBrokenIcons((prev) => (prev[iconKey] ? prev : { ...prev, [iconKey]: true }))
+                      }
                     />
                   ) : (
                     <span className="promise-seal-text">{promise.title}</span>

@@ -871,12 +871,23 @@ export default function AdminHomepageBuilderPage() {
                           }}
                         />
                       </div>
-                      <div className="field-group" style={{ width: '180px' }}>
+                      <div className="field-group flex-1">
                         <label>Icon Image (Optional)</label>
-                        <div className="upload-box" style={{ padding: '6px' }}>
+                        <div className="upload-box" style={{ padding: '6px', flexWrap: 'wrap', gap: '8px' }}>
                           {promise.iconUrl && (
                             <img src={promise.iconUrl} alt="Icon preview" className="preview-thumb" style={{ width: '32px', height: '32px', borderRadius: '50%' }} />
                           )}
+                          <input
+                            type="text"
+                            value={promise.iconUrl || ''}
+                            placeholder="Paste icon URL or upload below"
+                            style={{ flex: 1, minWidth: '140px' }}
+                            onChange={(e) => {
+                              const updated = [...promises];
+                              updated[idx].iconUrl = e.target.value;
+                              setPromises(updated);
+                            }}
+                          />
                           <input
                             type="file"
                             accept="image/*"
@@ -888,6 +899,30 @@ export default function AdminHomepageBuilderPage() {
                               })
                             }
                           />
+                          {promise.iconUrl && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const updated = [...promises];
+                                updated[idx].iconUrl = '';
+                                setPromises(updated);
+                              }}
+                              style={{
+                                background: 'rgba(239,68,68,0.15)',
+                                color: '#f87171',
+                                border: '1px solid rgba(239,68,68,0.35)',
+                                borderRadius: '6px',
+                                padding: '4px 8px',
+                                fontSize: '0.72rem',
+                                cursor: 'pointer',
+                              }}
+                            >
+                              Clear Icon
+                            </button>
+                          )}
+                          {uploadingField === `promise-${idx}` && (
+                            <span style={{ fontSize: '0.72rem', color: '#d4af37' }}>Uploading…</span>
+                          )}
                         </div>
                       </div>
                       <button
