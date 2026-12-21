@@ -139,7 +139,7 @@ export default function AdminHomepageBuilderPage() {
         method: 'POST',
         headers: {
           'Content-Type': file.type || 'image/webp',
-          'x-filename': file.name,
+          'x-filename': file.name.replace(/[^\x20-\x7E]/g, '_'),
         },
         body: file,
       });

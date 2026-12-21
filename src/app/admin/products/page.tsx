@@ -276,7 +276,7 @@ export default function ProductsPage() {
         method: 'POST',
         headers: {
           'Content-Type': file.type || 'image/jpeg',
-          'x-filename': file.name,
+          'x-filename': file.name.replace(/[^\x20-\x7E]/g, '_'),
         },
         body: file,
       });
@@ -311,7 +311,7 @@ export default function ProductsPage() {
           method: 'POST',
           headers: {
             'Content-Type': file.type || 'image/jpeg',
-            'x-filename': file.name,
+            'x-filename': file.name.replace(/[^\x20-\x7E]/g, '_'),
           },
           body: file,
         });

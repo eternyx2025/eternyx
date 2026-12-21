@@ -91,7 +91,7 @@ export default function SettingsPage() {
         method: 'POST',
         headers: {
           'Content-Type': file.type || 'image/webp',
-          'x-filename': file.name,
+          'x-filename': file.name.replace(/[^\x20-\x7E]/g, '_'),
         },
         body: file,
       });
@@ -158,7 +158,7 @@ export default function SettingsPage() {
       const file = await compressImage(rawFile, { maxWidth: 256, maxHeight: 256, quality: 0.9, mimeType: 'image/webp' });
       const res = await fetch(`/api/admin/upload?filename=${encodeURIComponent(file.name)}`, {
         method: 'POST',
-        headers: { 'Content-Type': file.type || 'image/webp', 'x-filename': file.name },
+        headers: { 'Content-Type': file.type || 'image/webp', 'x-filename': file.name.replace(/[^\x20-\x7E]/g, '_') },
         body: file,
       });
       if (res.ok) {
