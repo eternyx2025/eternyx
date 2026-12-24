@@ -83,9 +83,9 @@ export default function OurPromisesSection({
 
       <style jsx>{`
         .fraganote-promises-section {
-          background: #F2F9FF;
+          background: #FFF5F6;
           padding: 48px 0 24px 0;
-          border-top: 1px solid #DCECF9;
+          border-top: 1px solid #F6D0D6;
           overflow: hidden;
         }
         .container {
@@ -97,7 +97,7 @@ export default function OurPromisesSection({
           font-family: var(--font-sans, system-ui);
           font-size: 1.85rem;
           font-weight: 900;
-          color: #1A1617;
+          color: #2B1418;
           text-align: center;
           letter-spacing: -0.02em;
           text-transform: uppercase;
@@ -154,7 +154,7 @@ export default function OurPromisesSection({
           width: 82px;
           height: 82px;
           border-radius: 50%;
-          border: 1.5px solid #D99458;
+          border: 1.5px solid #D4AF37;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -165,7 +165,7 @@ export default function OurPromisesSection({
         }
         .promise-badge-item:hover .promise-circle {
           transform: scale(1.08);
-          border-color: #1A1617;
+          border-color: #2B1418;
           box-shadow: 0 8px 20px rgba(217, 148, 88, 0.18);
         }
         .promise-seal-text {
@@ -173,7 +173,7 @@ export default function OurPromisesSection({
           font-size: 0.62rem;
           font-weight: 800;
           text-transform: uppercase;
-          color: #1A1617;
+          color: #2B1418;
           line-height: 1.15;
           letter-spacing: 0.02em;
           text-align: center;
@@ -192,7 +192,7 @@ export default function OurPromisesSection({
           transition: color 0.2s ease;
         }
         .promise-badge-item:hover .promise-label {
-          color: #1A1617;
+          color: #2B1418;
         }
         @media (max-width: 768px) {
           .promises-marquee-track {

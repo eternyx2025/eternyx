@@ -31,7 +31,7 @@ export default function CombosPageClient({ initialCombos = [] }: { initialCombos
       <style jsx>{`
         .combos-page-main {
           min-height: 75vh;
-          background: #F2F9FF;
+          background: #FFF5F6;
           padding: 48px 20px 80px 20px;
           color: #141112;
         }

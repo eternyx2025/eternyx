@@ -101,7 +101,7 @@ export function CombosCatalogGrid({ combos, loading = false, onAdded }: CombosLi
           .combos-empty-state h4 {
             font-size: 1.15rem;
             font-weight: 800;
-            color: #1A1617;
+            color: #2B1418;
             margin: 0 0 8px 0;
           }
           .combos-empty-state p {
@@ -111,7 +111,7 @@ export function CombosCatalogGrid({ combos, loading = false, onAdded }: CombosLi
           }
           .empty-shop-btn {
             display: inline-block;
-            background: #1A1617;
+            background: #2B1418;
             color: #F4FAFF !important;
             padding: 10px 22px;
             border-radius: 9999px;
@@ -269,7 +269,7 @@ export function CombosCatalogGrid({ combos, loading = false, onAdded }: CombosLi
         }
         .combo-offer-card {
           background: #FFFFFF;
-          border: 1px solid #DCECF9;
+          border: 1px solid #F6D0D6;
           border-radius: 20px;
           overflow: hidden;
           display: flex;
@@ -279,7 +279,7 @@ export function CombosCatalogGrid({ combos, loading = false, onAdded }: CombosLi
         .combo-visual {
           position: relative;
           height: 210px;
-          background: #F2F9FF;
+          background: #FFF5F6;
           overflow: hidden;
         }
         .combo-cover-img {
@@ -292,7 +292,7 @@ export function CombosCatalogGrid({ combos, loading = false, onAdded }: CombosLi
           width: 100%;
           height: 100%;
           gap: 2px;
-          background: #DCECF9;
+          background: #F6D0D6;
         }
         .collage-img {
           flex: 1;
@@ -321,8 +321,8 @@ export function CombosCatalogGrid({ combos, loading = false, onAdded }: CombosLi
           backdrop-filter: blur(8px);
         }
         .combo-save-tag {
-          background: #D99458;
-          color: #141112;
+          background: #C81E32;
+          color: #FFFFFF;
           font-size: 0.65rem;
           font-weight: 900;
           letter-spacing: 0.06em;
@@ -372,8 +372,8 @@ export function CombosCatalogGrid({ combos, loading = false, onAdded }: CombosLi
           display: flex;
           align-items: center;
           gap: 8px;
-          background: #F2F9FF;
-          border: 1px solid #DCECF9;
+          background: #FFF5F6;
+          border: 1px solid #F6D0D6;
           border-radius: 10px;
           padding: 5px 10px 5px 5px;
         }
@@ -415,8 +415,8 @@ export function CombosCatalogGrid({ combos, loading = false, onAdded }: CombosLi
           display: flex;
           align-items: center;
           gap: 8px;
-          background: #F2F9FF;
-          border: 1.5px solid #DCECF9;
+          background: #FFF5F6;
+          border: 1.5px solid #F6D0D6;
           border-radius: 10px;
           padding: 6px 8px;
           text-align: left;
@@ -463,7 +463,7 @@ export function CombosCatalogGrid({ combos, loading = false, onAdded }: CombosLi
         .combo-footer-row {
           margin-top: auto;
           padding-top: 12px;
-          border-top: 1px solid #DCECF9;
+          border-top: 1px solid #F6D0D6;
           display: flex;
           align-items: center;
           justify-content: space-between;
@@ -497,8 +497,8 @@ export function CombosCatalogGrid({ combos, loading = false, onAdded }: CombosLi
           white-space: nowrap;
         }
         .add-combo-btn:hover:not(:disabled) {
-          background: #D99458;
-          color: #141112;
+          background: #C81E32;
+          color: #FFFFFF;
         }
         .add-combo-btn:disabled {
           opacity: 0.5;
@@ -577,8 +577,8 @@ export default function CombosModal({ isOpen, onClose, initialCombos = [] }: Com
           padding: 20px;
         }
         .combos-modal-box {
-          background: #F2F9FF;
-          border: 1px solid #DCECF9;
+          background: #FFF5F6;
+          border: 1px solid #F6D0D6;
           border-radius: 26px;
           width: 100%;
           max-width: 1060px;
@@ -591,7 +591,7 @@ export default function CombosModal({ isOpen, onClose, initialCombos = [] }: Com
         .modal-top-bar {
           padding: 22px 28px;
           background: #FFFFFF;
-          border-bottom: 1px solid #DCECF9;
+          border-bottom: 1px solid #F6D0D6;
           display: flex;
           align-items: center;
           justify-content: space-between;
@@ -617,8 +617,8 @@ export default function CombosModal({ isOpen, onClose, initialCombos = [] }: Com
           width: 38px;
           height: 38px;
           border-radius: 50%;
-          border: 1px solid #DCECF9;
-          background: #F2F9FF;
+          border: 1px solid #F6D0D6;
+          background: #FFF5F6;
           color: #141112;
           font-size: 1.4rem;
           cursor: pointer;

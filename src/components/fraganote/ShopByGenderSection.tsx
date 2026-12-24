@@ -72,7 +72,7 @@ export default function ShopByGenderSection({
 
       <style jsx>{`
         .fraganote-gender-section {
-          background: #F2F9FF;
+          background: #FFF5F6;
           padding: 50px 0;
         }
         .container {
@@ -84,7 +84,7 @@ export default function ShopByGenderSection({
           font-family: var(--font-sans, system-ui);
           font-size: 1.85rem;
           font-weight: 900;
-          color: #1A1617;
+          color: #2B1418;
           text-align: center;
           letter-spacing: -0.02em;
           text-transform: uppercase;
@@ -99,7 +99,7 @@ export default function ShopByGenderSection({
         }
         .gender-tab {
           background: #FFFFFF;
-          color: #1A1617;
+          color: #2B1418;
           border: 1px solid #E2D3CD;
           border-radius: 9999px;
           padding: 8px 26px;
@@ -112,13 +112,13 @@ export default function ShopByGenderSection({
           transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .gender-tab:hover {
-          border-color: #D99458;
-          color: #D99458;
+          border-color: #C81E32;
+          color: #C81E32;
         }
         .gender-tab.active {
-          background: #1A1617;
+          background: #2B1418;
           color: #F4FAFF;
-          border-color: #1A1617;
+          border-color: #2B1418;
         }
         .products-grid {
           display: grid;

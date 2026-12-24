@@ -176,7 +176,7 @@ export default function GiftingEditSection({
 
       <style jsx>{`
         .genz-gifting-section {
-          background: #F2F9FF;
+          background: #FFF5F6;
           padding: 76px 0 68px 0;
           position: relative;
           overflow: hidden;

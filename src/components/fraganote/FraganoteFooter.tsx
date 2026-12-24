@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { formatImageUrl } from '@/lib/formatImageUrl';
+import SantaSleigh from '@/components/SantaSleigh';
 
 export interface FooterLinkItem {
   label: string;
@@ -181,6 +182,7 @@ export default function FraganoteFooter({
 
   return (
     <footer className="fraganote-footer">
+      <SantaSleigh variant="footer" />
       <div className="container">
         {/* Top Grid */}
         <div className="footer-grid" style={{ gridTemplateColumns: colTemplate }}>
@@ -324,8 +326,11 @@ export default function FraganoteFooter({
 
       <style jsx>{`
         .fraganote-footer {
-          background: #1A1617;
-          color: #F4FAFF;
+          position: relative;
+          overflow: hidden;
+          background: linear-gradient(180deg, #9B1C2E 0%, #68111E 100%);
+          border-top: 2px solid #F7D97E;
+          color: #FFF5F6;
           padding: 80px 0 46px 0;
           font-family: var(--font-sans, system-ui);
         }
@@ -375,7 +380,7 @@ export default function FraganoteFooter({
         .newsletter-form {
           display: flex;
           align-items: center;
-          background: #F2F9FF;
+          background: #FFF5F6;
           border-radius: 9999px;
           padding: 4px 6px 4px 18px;
           max-width: 320px;
@@ -385,7 +390,7 @@ export default function FraganoteFooter({
           border: none;
           outline: none;
           font-size: 0.85rem;
-          color: #1A1617;
+          color: #2B1418;
           flex-grow: 1;
           padding: 8px 0;
         }
@@ -393,8 +398,8 @@ export default function FraganoteFooter({
           color: #7A6E6A;
         }
         .newsletter-submit-btn {
-          background: #D99458;
-          color: #1A1617;
+          background: #C81E32;
+          color: #FFFFFF;
           border: none;
           width: 34px;
           height: 34px;
@@ -444,7 +449,7 @@ export default function FraganoteFooter({
         .footer-links li a:focus,
         .footer-link:hover,
         .footer-link:focus {
-          color: #D99458 !important;
+          color: #C81E32 !important;
           text-decoration: none !important;
         }
         .contact-phone {
@@ -457,7 +462,7 @@ export default function FraganoteFooter({
           transition: color 0.2s ease;
         }
         .contact-phone:hover {
-          color: #D99458 !important;
+          color: #C81E32 !important;
         }
         .contact-hours {
           font-size: 0.82rem;
@@ -493,7 +498,7 @@ export default function FraganoteFooter({
         .footer-brand-section :global(a.footer-wordmark:focus),
         .footer-wordmark:hover,
         .footer-wordmark:focus {
-          color: #D99458 !important;
+          color: #C81E32 !important;
           text-decoration: none !important;
         }
         .footer-tagline {
@@ -518,7 +523,7 @@ export default function FraganoteFooter({
         }
         .social-icon-btn:hover {
           opacity: 1;
-          color: #D99458;
+          color: #C81E32;
           transform: translateY(-2px);
         }
         .custom-social-icon-img {
@@ -548,7 +553,7 @@ export default function FraganoteFooter({
           text-decoration: none !important;
         }
         .footer-bottom-links :global(a:hover) {
-          color: #D99458 !important;
+          color: #C81E32 !important;
         }
         .footer-disclaimer {
           font-size: 0.72rem;

@@ -63,6 +63,14 @@ export default function ProductDetailClient({
           </nav>
         </div>
 
+        <div className="pps-xmas-banner" role="note">
+          <span className="pps-xmas-icon" aria-hidden="true">❄</span>
+          <span className="pps-xmas-text">
+            <strong>Christmas Gifting Edition</strong> — Complimentary Festive Packaging &amp; Free Express Shipping Across India
+          </span>
+          <span className="pps-xmas-icon" aria-hidden="true">❄</span>
+        </div>
+
         <ProductPurchaseShowcase
           product={product}
           richData={richData}

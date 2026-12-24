@@ -202,10 +202,10 @@ export default function FloatingCart() {
           width: 60px;
           height: 60px;
           border-radius: 50%;
-          background: linear-gradient(135deg, rgba(20, 20, 20, 0.9) 0%, rgba(5, 5, 5, 0.95) 100%);
+          background: linear-gradient(135deg, rgba(185, 28, 44, 0.96) 0%, rgba(127, 29, 29, 0.98) 100%);
           backdrop-filter: blur(12px);
           -webkit-backdrop-filter: blur(12px);
-          border: 1px solid rgba(212, 175, 55, 0.25);
+          border: 1px solid rgba(247, 217, 126, 0.65);
           color: #ffffff;
           display: flex;
           align-items: center;

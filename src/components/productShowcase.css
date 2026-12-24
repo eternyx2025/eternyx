@@ -1,11 +1,70 @@
 /* Shared Image-2 Inspired Perfume Product Showcase (Light Sky Theme) */
 
 .pps-page-shell {
-  background: var(--pps-bg, #F2F9FF);
+  background: var(--pps-bg, #FFF5F6);
   min-height: 100vh;
   padding: 20px 24px 80px;
-  color: var(--pps-text, #1A1617);
+  color: var(--pps-text, #2B1418);
   transition: background 0.35s ease, color 0.35s ease;
+  position: relative;
+}
+
+.pps-page-shell::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #C81E32 0px,
+    #C81E32 10px,
+    #FFF5F6 10px,
+    #FFF5F6 18px,
+    #D4AF37 18px,
+    #D4AF37 20px
+  );
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.pps-xmas-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 9px 16px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(200, 30, 50, 0.08), rgba(247, 217, 126, 0.16), rgba(200, 30, 50, 0.08));
+  border: 1px solid rgba(200, 30, 50, 0.25);
+  font-size: 0.78rem;
+  color: var(--pps-text, #2B1418);
+  text-align: center;
+}
+
+.pps-xmas-banner strong {
+  color: #C81E32;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.pps-xmas-icon {
+  color: #C81E32;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.is-dark-theme .pps-xmas-banner {
+  background: linear-gradient(90deg, rgba(200, 30, 50, 0.22), rgba(247, 217, 126, 0.18), rgba(200, 30, 50, 0.22));
+  border-color: rgba(247, 217, 126, 0.35);
+  color: #FFF5F6;
+}
+
+.is-dark-theme .pps-xmas-banner strong,
+.is-dark-theme .pps-xmas-icon {
+  color: #F7D97E;
 }
 
 .pps-page-inner {
@@ -27,8 +86,8 @@
   align-items: center;
   gap: 4px;
   background: #FFFFFF;
-  border: 1px solid #DCECF9;
-  color: #1A1617;
+  border: 1px solid #F6D0D6;
+  color: #2B1418;
   border-radius: 999px;
   padding: 5px 13px;
   font-size: 0.72rem;
@@ -39,8 +98,8 @@
 }
 
 .pps-back-pill:hover {
-  border-color: #D99458;
-  color: #D99458;
+  border-color: #C81E32;
+  color: #C81E32;
 }
 
 .is-dark-theme .pps-back-pill {
@@ -68,11 +127,11 @@
 }
 
 .pps-breadcrumb a:hover {
-  color: #D99458;
+  color: #C81E32;
 }
 
 .pps-breadcrumb-curr {
-  color: var(--pps-text, #1A1617);
+  color: var(--pps-text, #2B1418);
 }
 
 .is-dark-theme .pps-breadcrumb,
@@ -81,7 +140,7 @@
 }
 
 .is-dark-theme .pps-breadcrumb a:hover {
-  color: #D99458;
+  color: #C81E32;
 }
 
 .pps-split-grid {
@@ -114,12 +173,32 @@
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
-  max-height: 520px;
   background: #FFFFFF;
-  border: 1px solid #DCECF9;
+  border: 1.5px solid rgba(200, 30, 50, 0.32);
   border-radius: 18px;
   overflow: hidden;
-  box-shadow: 0 12px 32px rgba(26, 22, 23, 0.05);
+  box-shadow:
+    0 12px 32px rgba(26, 22, 23, 0.08),
+    0 0 0 3px rgba(247, 217, 126, 0.22);
+}
+
+.pps-main-image-card::after {
+  content: '❄ Holiday Edition';
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: linear-gradient(135deg, #C81E32, #9B1C2E);
+  color: #FFF5F6;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(247, 217, 126, 0.7);
+  box-shadow: 0 4px 12px rgba(200, 30, 50, 0.32);
+  z-index: 2;
+  pointer-events: none;
 }
 
 .pps-main-img {
@@ -141,6 +220,7 @@
   left: 16px;
   background: rgba(26, 22, 23, 0.88);
   color: #F4FAFF;
+  border: 1px solid rgba(247, 217, 126, 0.45);
   font-size: 0.64rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -166,7 +246,7 @@
   width: 68px;
   height: 68px;
   border-radius: 10px;
-  border: 1.5px solid #DCECF9;
+  border: 1.5px solid #F6D0D6;
   background: #FFFFFF;
   overflow: hidden;
   cursor: pointer;
@@ -179,7 +259,7 @@
 .pps-thumb-btn:hover,
 .pps-thumb-btn.active {
   opacity: 1;
-  border-color: #D99458;
+  border-color: #C81E32;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(217, 148, 88, 0.2);
 }
@@ -193,7 +273,7 @@
 
 .pps-pyramid-card {
   background: #FFFFFF;
-  border: 1px solid #DCECF9;
+  border: 1px solid #F6D0D6;
   border-radius: 14px;
   padding: 14px 16px;
   margin-bottom: 16px;
@@ -203,7 +283,7 @@
   font-size: 0.62rem;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  color: #D99458;
+  color: #C81E32;
   font-weight: 700;
   margin-bottom: 6px;
 }
@@ -219,7 +299,7 @@
   align-items: start;
   gap: 8px;
   padding: 9px 0;
-  border-bottom: 1px solid #EAF3FB;
+  border-bottom: 1px solid #FDECEF;
 }
 
 .pps-note-row:last-child {
@@ -246,9 +326,9 @@
 .pps-note-pill {
   font-size: 0.72rem;
   font-weight: 600;
-  color: #1A1617;
-  background: #F2F9FF;
-  border: 1px solid #DCECF9;
+  color: #2B1418;
+  background: #FFF5F6;
+  border: 1px solid #F6D0D6;
   padding: 4px 11px;
   border-radius: 999px;
   white-space: nowrap;
@@ -278,7 +358,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  color: #D99458;
+  color: #C81E32;
   margin-bottom: 4px;
 }
 
@@ -286,7 +366,7 @@
   font-family: var(--font-sans, 'Inter', sans-serif);
   font-size: clamp(1.75rem, 2.8vw, 2.25rem);
   font-weight: 800;
-  color: var(--pps-text, #1A1617);
+  color: var(--pps-text, #2B1418);
   letter-spacing: -0.02em;
   line-height: 1.15;
   text-transform: none;
@@ -296,8 +376,8 @@
 .pps-volume-pill {
   flex-shrink: 0;
   background: #FFFFFF;
-  border: 1px solid #DCECF9;
-  color: #1A1617;
+  border: 1px solid #F6D0D6;
+  color: #2B1418;
   font-size: 0.74rem;
   font-weight: 600;
   padding: 5px 12px;
@@ -317,7 +397,7 @@
 .pps-price-now {
   font-size: 1.65rem;
   font-weight: 800;
-  color: var(--pps-text, #1A1617);
+  color: var(--pps-text, #2B1418);
   line-height: 1;
 }
 
@@ -351,16 +431,16 @@
   align-items: center;
   gap: 4px;
   background: #FFFFFF;
-  border: 1px solid #DCECF9;
+  border: 1px solid #F6D0D6;
   border-radius: 999px;
   padding: 4px 11px;
   font-size: 0.74rem;
   font-weight: 700;
-  color: #1A1617;
+  color: #2B1418;
 }
 
 .pps-rating-chip span:first-child {
-  color: #D99458;
+  color: #C81E32;
 }
 
 /* Feature Check Pills (Image 2 style) */
@@ -376,17 +456,17 @@
   align-items: center;
   gap: 6px;
   background: #FFFFFF;
-  border: 1px solid #DCECF9;
+  border: 1px solid #F6D0D6;
   border-radius: 999px;
   padding: 6px 13px;
   font-size: 0.76rem;
   font-weight: 600;
-  color: #1A1617;
+  color: #2B1418;
   box-shadow: 0 1px 4px rgba(26, 22, 23, 0.03);
 }
 
 .pps-check-icon {
-  color: #D99458;
+  color: #C81E32;
   font-weight: 800;
 }
 
@@ -407,7 +487,7 @@
   font-family: var(--font-sans, 'Inter', sans-serif);
   font-size: clamp(1.3rem, 2.2vw, 1.65rem);
   font-weight: 800;
-  color: var(--pps-text, #1A1617);
+  color: var(--pps-text, #2B1418);
   text-transform: none;
   letter-spacing: -0.02em;
   line-height: 1.25;
@@ -431,7 +511,7 @@
 }
 
 .pps-why-list li strong {
-  color: var(--pps-text, #1A1617);
+  color: var(--pps-text, #2B1418);
 }
 
 /* Sizes */
@@ -461,20 +541,20 @@
 .pps-size-btn {
   padding: 8px 18px;
   background: #FFFFFF;
-  border: 1px solid #DCECF9;
+  border: 1px solid #F6D0D6;
   border-radius: 8px;
   font-size: 0.74rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #1A1617;
+  color: #2B1418;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .pps-size-btn.active {
-  background: #1A1617;
-  border-color: #1A1617;
+  background: #2B1418;
+  border-color: #2B1418;
   color: #F4FAFF;
 }
 
@@ -496,14 +576,14 @@
 .pps-qty-label {
   font-size: 0.84rem;
   font-weight: 600;
-  color: var(--pps-text, #1A1617);
+  color: var(--pps-text, #2B1418);
 }
 
 .pps-qty-box {
   display: inline-flex;
   align-items: center;
   background: #FFFFFF;
-  border: 1px solid #DCECF9;
+  border: 1px solid #F6D0D6;
   border-radius: 10px;
   height: 46px;
   overflow: hidden;
@@ -514,7 +594,7 @@
   height: 100%;
   border: none;
   background: transparent;
-  color: #1A1617;
+  color: #2B1418;
   font-size: 1.05rem;
   font-weight: 600;
   cursor: pointer;
@@ -522,7 +602,7 @@
 }
 
 .pps-qty-box button:hover {
-  background: #F2F9FF;
+  background: #FFF5F6;
 }
 
 .pps-qty-box span {
@@ -530,7 +610,7 @@
   text-align: center;
   font-size: 0.9rem;
   font-weight: 700;
-  color: #1A1617;
+  color: #2B1418;
 }
 
 .pps-btn-primary {
@@ -538,9 +618,9 @@
   min-width: 170px;
   height: 46px;
   border-radius: 10px;
-  border: 1px solid #D99458;
-  background: #D99458;
-  color: #1A1617;
+  border: 1px solid rgba(247, 217, 126, 0.55);
+  background: linear-gradient(135deg, #C81E32 0%, #9B1C2E 100%);
+  color: #FFFFFF;
   font-size: 0.86rem;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -550,21 +630,22 @@
   justify-content: center;
   gap: 8px;
   transition: all 0.2s ease;
-  box-shadow: 0 4px 14px rgba(217, 148, 88, 0.26);
+  box-shadow: 0 6px 18px rgba(200, 30, 50, 0.34);
 }
 
 .pps-btn-primary:hover {
-  background: #c78347;
-  border-color: #c78347;
+  background: linear-gradient(135deg, #DC2626 0%, #B91C2C 100%);
+  border-color: #F7D97E;
   color: #FFFFFF;
+  transform: translateY(-1px);
 }
 
 .pps-btn-buy {
   height: 46px;
   padding: 0 20px;
   border-radius: 10px;
-  border: 1px solid #1A1617;
-  background: #1A1617;
+  border: 1px solid #2B1418;
+  background: #2B1418;
   color: #F4FAFF;
   font-size: 0.8rem;
   font-weight: 700;
@@ -583,7 +664,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   background: #FFFFFF;
-  border: 1px solid #DCECF9;
+  border: 1px solid #F6D0D6;
   border-radius: 12px;
   overflow: hidden;
   margin-bottom: 10px;
@@ -597,7 +678,7 @@
   align-items: center;
   justify-content: center;
   gap: 3px;
-  border-right: 1px solid #DCECF9;
+  border-right: 1px solid #F6D0D6;
 }
 
 .pps-dispatch-cell:last-child {
@@ -614,7 +695,7 @@
 }
 
 .pps-dispatch-icon {
-  color: #D99458;
+  color: #C81E32;
   display: inline-flex;
   align-items: center;
 }
@@ -622,7 +703,7 @@
 .pps-dispatch-val {
   font-size: 0.78rem;
   font-weight: 700;
-  color: #1A1617;
+  color: #2B1418;
 }
 
 .pps-dispatch-val.countdown {
@@ -652,12 +733,12 @@
 }
 
 .pps-policy-link-btn:hover {
-  color: #D99458;
+  color: #C81E32;
 }
 
 .pps-policy-drawer {
   background: #FFFFFF;
-  border: 1px solid #DCECF9;
+  border: 1px solid #F6D0D6;
   border-radius: 10px;
   padding: 14px 16px;
   margin-bottom: 16px;
@@ -673,7 +754,7 @@
   align-items: center;
   margin-bottom: 6px;
   font-weight: 700;
-  color: #1A1617;
+  color: #2B1418;
 }
 
 .pps-policy-drawer-close {
@@ -686,7 +767,7 @@
 
 /* Accordion Rows (Image 2 style) */
 .pps-accordions {
-  border-top: 1px solid #DCECF9;
+  border-top: 1px solid #F6D0D6;
   margin-bottom: 16px;
 }
 
@@ -696,7 +777,7 @@
 }
 
 .pps-acc-item {
-  border-bottom: 1px solid #DCECF9;
+  border-bottom: 1px solid #F6D0D6;
 }
 
 .pps-acc-trigger {
@@ -709,14 +790,14 @@
   align-items: center;
   font-size: 0.9rem;
   font-weight: 700;
-  color: var(--pps-text, #1A1617);
+  color: var(--pps-text, #2B1418);
   cursor: pointer;
   text-align: left;
   transition: color 0.15s;
 }
 
 .pps-acc-trigger:hover {
-  color: #D99458;
+  color: #C81E32;
 }
 
 .pps-acc-sign {
@@ -745,7 +826,7 @@
   gap: 12px;
   align-items: flex-start;
   background: #FFFFFF;
-  border: 1px solid #DCECF9;
+  border: 1px solid #F6D0D6;
   border-radius: 10px;
   padding: 12px;
 }
@@ -765,7 +846,7 @@
   margin: 0 0 3px;
   font-size: 0.84rem;
   font-weight: 700;
-  color: #1A1617;
+  color: #2B1418;
 }
 
 .pps-journey-step p {
@@ -778,14 +859,14 @@
   width: 100%;
   border-collapse: collapse;
   background: #FFFFFF;
-  border: 1px solid #DCECF9;
+  border: 1px solid #F6D0D6;
   border-radius: 10px;
   overflow: hidden;
 }
 
 .pps-specs-grid td {
   padding: 10px 14px;
-  border-bottom: 1px solid #DCECF9;
+  border-bottom: 1px solid #F6D0D6;
   font-size: 0.8rem;
 }
 
@@ -803,7 +884,7 @@
 }
 
 .pps-spec-val {
-  color: #1A1617;
+  color: #2B1418;
   font-weight: 600;
 }
 
@@ -818,14 +899,14 @@
   gap: 8px;
   font-size: 0.86rem;
   font-weight: 700;
-  color: var(--pps-text, #1A1617);
+  color: var(--pps-text, #2B1418);
   margin-bottom: 12px;
 }
 
 .pps-offers-bar {
   width: 3px;
   height: 15px;
-  background: #D99458;
+  background: #C81E32;
   border-radius: 2px;
 }
 
@@ -856,7 +937,7 @@
 .pps-offer-title {
   font-size: 0.92rem;
   font-weight: 800;
-  color: #1A1617;
+  color: #2B1418;
   margin-bottom: 3px;
 }
 
@@ -869,7 +950,7 @@
 .pps-offer-stub {
   width: 142px;
   flex-shrink: 0;
-  background: #1A1617;
+  background: #2B1418;
   color: #F4FAFF;
   padding: 12px 10px;
   display: flex;
@@ -889,7 +970,7 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: var(--pps-bg, #F2F9FF);
+  background: var(--pps-bg, #FFF5F6);
 }
 
 .pps-offer-stub::before {
@@ -910,7 +991,7 @@
 .pps-copy-btn {
   background: transparent;
   border: none;
-  color: #D99458;
+  color: #C81E32;
   font-size: 0.7rem;
   font-weight: 600;
   cursor: pointer;
@@ -926,7 +1007,7 @@
 
 /* Reviews Section (Light Sky Theme) */
 .pps-reviews-box {
-  border-top: 1px solid #DCECF9;
+  border-top: 1px solid #F6D0D6;
   padding-top: 22px;
 }
 
@@ -936,12 +1017,12 @@
 
 .is-dark-theme .pps-btn-buy {
   background: #FFFFFF;
-  color: #1A1617;
+  color: #2B1418;
   border-color: #FFFFFF;
 }
 
 .is-dark-theme .pps-btn-buy:hover {
-  background: #F2F9FF;
+  background: #FFF5F6;
 }
 
 .pps-reviews-head {
@@ -954,8 +1035,8 @@
 
 .pps-write-review-btn {
   background: #FFFFFF;
-  border: 1px solid #D99458;
-  color: #1A1617;
+  border: 1px solid #C81E32;
+  color: #2B1418;
   padding: 6px 14px;
   border-radius: 999px;
   font-size: 0.7rem;
@@ -967,14 +1048,14 @@
 }
 
 .pps-write-review-btn:hover {
-  background: #D99458;
-  color: #1A1617;
+  background: #C81E32;
+  color: #FFFFFF;
 }
 
 .pps-reviews-empty {
   padding: 22px 18px;
   background: #FFFFFF;
-  border: 1px solid #DCECF9;
+  border: 1px solid #F6D0D6;
   border-radius: 12px;
   text-align: center;
 }
@@ -988,7 +1069,7 @@
 .pps-reviews-empty .sub {
   margin-top: 4px;
   font-size: 0.76rem;
-  color: #D99458;
+  color: #C81E32;
   font-weight: 600;
 }
 
@@ -1000,7 +1081,7 @@
 
 .pps-review-card {
   background: #FFFFFF;
-  border: 1px solid #DCECF9;
+  border: 1px solid #F6D0D6;
   border-radius: 12px;
   padding: 16px;
 }
@@ -1029,7 +1110,7 @@
 .pps-review-author {
   font-size: 0.82rem;
   font-weight: 700;
-  color: #1A1617;
+  color: #2B1418;
 }
 
 .pps-review-date {
@@ -1039,7 +1120,7 @@
 
 .pps-review-stars {
   margin-left: auto;
-  color: #D99458;
+  color: #C81E32;
   font-size: 0.82rem;
 }
 
@@ -1064,8 +1145,8 @@
   padding: 11px 22px;
   border-radius: 999px;
   background: #FFFFFF;
-  border: 1px solid #DCECF9;
-  color: #1A1617 !important;
+  border: 1px solid #F6D0D6;
+  color: #2B1418 !important;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -1075,16 +1156,16 @@
 }
 
 .pps-full-link:hover {
-  background: #1A1617;
-  border-color: #1A1617;
+  background: #2B1418;
+  border-color: #2B1418;
   color: #F4FAFF !important;
 }
 
 /* Dark Bottle Theme Frosted Glass Cards & Contrast */
 .is-dark-theme .pps-main-image-card,
 .is-dark-theme .pps-thumb-btn {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 255, 255, 0.14);
+  background: #FFFFFF;
+  border-color: rgba(247, 217, 126, 0.45);
 }
 
 .is-dark-theme .pps-pyramid-card,
@@ -1125,9 +1206,9 @@
 }
 
 .is-dark-theme .pps-size-btn.active {
-  background: #D99458;
-  border-color: #D99458;
-  color: #1A1617;
+  background: #C81E32;
+  border-color: #C81E32;
+  color: #FFFFFF;
 }
 
 .is-dark-theme .pps-qty-box button,
@@ -1168,8 +1249,8 @@
 }
 
 .is-dark-theme .pps-write-review-btn:hover {
-  background: #D99458;
-  color: #1A1617;
+  background: #C81E32;
+  color: #FFFFFF;
 }
 
 .is-dark-theme .pps-full-link,
@@ -1181,9 +1262,9 @@
 }
 
 .is-dark-theme .pps-full-link:hover {
-  background: #D99458;
-  border-color: #D99458;
-  color: #1A1617 !important;
+  background: #C81E32;
+  border-color: #C81E32;
+  color: #FFFFFF !important;
 }
 
 @media (max-width: 960px) {
@@ -1250,8 +1331,8 @@
     z-index: 40;
     padding: 10px 12px;
     border-radius: 16px;
-    background: color-mix(in srgb, var(--pps-bg, #F2F9FF) 92%, transparent);
-    border: 1px solid #DCECF9;
+    background: color-mix(in srgb, var(--pps-bg, #FFF5F6) 92%, transparent);
+    border: 1px solid #F6D0D6;
     box-shadow: 0 8px 28px rgba(26, 22, 23, 0.18);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
@@ -1281,7 +1362,7 @@
     gap: 6px;
     font-size: 1.15rem;
     font-weight: 800;
-    color: var(--pps-text, #1A1617);
+    color: var(--pps-text, #2B1418);
   }
   .pps-mobile-footer-size {
     font-size: 0.72rem;
@@ -1360,7 +1441,7 @@
   }
   .pps-dispatch-cell {
     border-right: none;
-    border-bottom: 1px solid #DCECF9;
+    border-bottom: 1px solid #F6D0D6;
     flex-direction: row;
     justify-content: space-between;
     padding: 10px 14px;

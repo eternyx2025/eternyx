@@ -94,7 +94,7 @@ export default function PromoPopupModal({ popup }: PromoPopupModalProps) {
         }
         .popup-dialog {
           background: #FFFFFF;
-          border: 1px solid #DCECF9;
+          border: 1px solid #F6D0D6;
           border-radius: 18px;
           overflow: hidden;
           width: 100%;
@@ -122,13 +122,13 @@ export default function PromoPopupModal({ popup }: PromoPopupModalProps) {
           transition: background 0.2s ease;
         }
         .popup-close-btn:hover {
-          background: #1A1617;
+          background: #2B1418;
         }
         .popup-banner-container {
           width: 100%;
           height: 250px;
           overflow: hidden;
-          background: #F2F9FF;
+          background: #FFF5F6;
         }
         .popup-banner-image {
           width: 100%;
@@ -143,7 +143,7 @@ export default function PromoPopupModal({ popup }: PromoPopupModalProps) {
           font-family: var(--font-sans, system-ui);
           font-size: 1.35rem;
           font-weight: 800;
-          color: #1A1617;
+          color: #2B1418;
           margin: 0 0 10px 0;
           letter-spacing: -0.01em;
         }
@@ -157,7 +157,7 @@ export default function PromoPopupModal({ popup }: PromoPopupModalProps) {
         .popup-cta-btn {
           display: inline-block;
           width: 100%;
-          background: #1A1617;
+          background: #2B1418;
           color: #F4FAFF;
           padding: 12px 24px;
           border-radius: 9999px;

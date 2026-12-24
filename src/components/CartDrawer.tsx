@@ -367,8 +367,8 @@ export default function CartDrawer() {
           width: 100%;
           max-width: 440px;
           height: 100%;
-          background: #F2F9FF;
-          border-left: 1px solid #DCECF9;
+          background: #FFF5F6;
+          border-left: 1px solid #F6D0D6;
           box-shadow: -12px 0 50px rgba(26, 22, 23, 0.12);
           display: flex;
           flex-direction: column;
@@ -398,14 +398,14 @@ export default function CartDrawer() {
           align-items: center;
           padding: 18px 24px;
           background: #FFFFFF;
-          border-bottom: 1px solid #DCECF9;
+          border-bottom: 1px solid #F6D0D6;
           flex-shrink: 0;
         }
 
         .cart-header h2 {
           font-family: var(--font-serif);
           font-size: 1.25rem;
-          color: #1A1617;
+          color: #2B1418;
           font-weight: 500;
           letter-spacing: 0.05em;
           margin: 0;
@@ -413,7 +413,7 @@ export default function CartDrawer() {
 
         .shipping-bar-container {
           background: #FFFFFF;
-          border-bottom: 1px solid #DCECF9;
+          border-bottom: 1px solid #F6D0D6;
           padding: 12px 20px;
           display: flex;
           flex-direction: column;
@@ -422,7 +422,7 @@ export default function CartDrawer() {
 
         .shipping-bar-text {
           font-size: 0.72rem;
-          color: #1A1617;
+          color: #2B1418;
           text-align: center;
           font-weight: 500;
         }
@@ -430,14 +430,14 @@ export default function CartDrawer() {
         .shipping-bar-track {
           width: 100%;
           height: 5px;
-          background: #DCECF9;
+          background: #F6D0D6;
           border-radius: 999px;
           overflow: hidden;
         }
 
         .shipping-bar-fill {
           height: 100%;
-          background: #D99458;
+          background: #C81E32;
           border-radius: 999px;
           transition: width 0.4s ease;
         }
@@ -455,7 +455,7 @@ export default function CartDrawer() {
         }
 
         .close-btn:hover {
-          color: #1A1617;
+          color: #2B1418;
         }
 
         .cart-content, .checkout-content, .success-content {
@@ -479,13 +479,13 @@ export default function CartDrawer() {
           font-family: var(--font-serif);
           font-style: italic;
           font-size: 1.15rem;
-          color: #1A1617;
+          color: #2B1418;
           margin: 0;
         }
 
         .shop-btn {
-          background: #1A1617;
-          border: 1px solid #1A1617;
+          background: #2B1418;
+          border: 1px solid #2B1418;
           color: #F4FAFF;
           padding: 12px 24px;
           font-size: 0.72rem;
@@ -498,9 +498,9 @@ export default function CartDrawer() {
         }
 
         .shop-btn:hover {
-          background: #D99458;
-          border-color: #D99458;
-          color: #1A1617;
+          background: #C81E32;
+          border-color: #C81E32;
+          color: #FFFFFF;
         }
 
         .cart-items-list {
@@ -515,7 +515,7 @@ export default function CartDrawer() {
           gap: 14px;
           padding: 14px;
           background: #FFFFFF;
-          border: 1px solid #DCECF9;
+          border: 1px solid #F6D0D6;
           border-radius: 12px;
           position: relative;
           box-shadow: 0 2px 8px rgba(26, 22, 23, 0.02);
@@ -524,12 +524,12 @@ export default function CartDrawer() {
         .item-image {
           width: 76px;
           height: 96px;
-          background: #F2F9FF;
+          background: #FFF5F6;
           border-radius: 8px;
           overflow: hidden;
           flex-shrink: 0;
           position: relative;
-          border: 1px solid #DCECF9;
+          border: 1px solid #F6D0D6;
         }
 
         .item-image img {
@@ -561,7 +561,7 @@ export default function CartDrawer() {
         .item-header-row h3 {
           font-family: var(--font-serif);
           font-size: 0.95rem;
-          color: #1A1617;
+          color: #2B1418;
           margin: 0;
           font-weight: 600;
           letter-spacing: 0.01em;
@@ -601,16 +601,16 @@ export default function CartDrawer() {
         .quantity-controls {
           display: flex;
           align-items: center;
-          border: 1px solid #DCECF9;
+          border: 1px solid #F6D0D6;
           border-radius: 6px;
-          background: #F2F9FF;
+          background: #FFF5F6;
           height: 26px;
         }
 
         .quantity-controls button {
           background: none;
           border: none;
-          color: #1A1617;
+          color: #2B1418;
           width: 24px;
           height: 100%;
           cursor: pointer;
@@ -624,15 +624,15 @@ export default function CartDrawer() {
         }
 
         .quantity-controls button:hover {
-          color: #D99458;
-          background: #DCECF9;
+          color: #C81E32;
+          background: #F6D0D6;
         }
 
         .quantity-controls span {
           width: 20px;
           text-align: center;
           font-size: 0.75rem;
-          color: #1A1617;
+          color: #2B1418;
           font-weight: 600;
           line-height: 1;
           display: flex;
@@ -642,7 +642,7 @@ export default function CartDrawer() {
 
         .item-price {
           font-size: 0.95rem;
-          color: #1A1617;
+          color: #2B1418;
           font-family: var(--font-serif);
           font-weight: 600;
           margin: 0;
@@ -651,7 +651,7 @@ export default function CartDrawer() {
         /* Cart Footer Styles */
         .cart-footer {
           padding: 16px 20px 20px 20px;
-          border-top: 1px solid #DCECF9;
+          border-top: 1px solid #F6D0D6;
           background: #FFFFFF;
           display: flex;
           flex-direction: column;
@@ -664,7 +664,7 @@ export default function CartDrawer() {
           display: flex;
           flex-direction: column;
           width: 100%;
-          border-bottom: 1px solid #DCECF9;
+          border-bottom: 1px solid #F6D0D6;
           padding-bottom: 8px;
           margin-bottom: 2px;
         }
@@ -688,7 +688,7 @@ export default function CartDrawer() {
         }
 
         .promo-toggle-btn:hover {
-          color: #D99458;
+          color: #C81E32;
         }
 
         .promo-collapse-content {
@@ -717,9 +717,9 @@ export default function CartDrawer() {
           flex: 1;
           width: 100%;
           box-sizing: border-box;
-          background: #F2F9FF;
-          border: 1px solid #DCECF9;
-          color: #1A1617;
+          background: #FFF5F6;
+          border: 1px solid #F6D0D6;
+          color: #2B1418;
           padding: 8px 12px;
           font-size: 0.72rem;
           border-radius: 6px;
@@ -731,12 +731,12 @@ export default function CartDrawer() {
 
         .promo-form input:focus {
           outline: none;
-          border-color: #D99458;
+          border-color: #C81E32;
         }
 
         .promo-btn {
-          background: #1A1617;
-          border: 1px solid #1A1617;
+          background: #2B1418;
+          border: 1px solid #2B1418;
           color: #F4FAFF;
           padding: 8px 16px;
           font-size: 0.68rem;
@@ -749,9 +749,9 @@ export default function CartDrawer() {
         }
 
         .promo-btn:hover:not(:disabled) {
-          background: #D99458;
-          color: #1A1617;
-          border-color: #D99458;
+          background: #C81E32;
+          color: #FFFFFF;
+          border-color: #C81E32;
         }
 
         .promo-btn:disabled {
@@ -790,7 +790,7 @@ export default function CartDrawer() {
           flex-direction: column;
           gap: 6px;
           margin: 4px 0 6px 0;
-          border-top: 1px solid #DCECF9;
+          border-top: 1px solid #F6D0D6;
           padding-top: 10px;
         }
 
@@ -805,7 +805,7 @@ export default function CartDrawer() {
         }
 
         .summary-row span:last-child {
-          color: #1A1617;
+          color: #2B1418;
           font-weight: 600;
         }
 
@@ -820,21 +820,21 @@ export default function CartDrawer() {
         }
 
         .total-row {
-          border-top: 1px solid #DCECF9;
+          border-top: 1px solid #F6D0D6;
           padding-top: 8px;
           margin-top: 4px;
         }
 
         .total-row span:first-child {
           font-weight: 700;
-          color: #1A1617;
+          color: #2B1418;
           font-size: 0.9rem;
         }
 
         .total-price {
           font-family: var(--font-serif);
           font-size: 1.3rem;
-          color: #1A1617;
+          color: #2B1418;
           font-weight: 700;
         }
 
@@ -847,9 +847,9 @@ export default function CartDrawer() {
         }
 
         .checkout-btn {
-          background: #1A1617;
+          background: #2B1418;
           color: #F4FAFF;
-          border: 1px solid #1A1617;
+          border: 1px solid #2B1418;
           padding: 14px;
           font-size: 0.75rem;
           font-weight: 700;
@@ -868,7 +868,7 @@ export default function CartDrawer() {
 
         .checkout-btn:hover:not(:disabled) {
           background: #2D2527;
-          border-color: #D99458;
+          border-color: #C81E32;
           color: #FFFFFF;
           box-shadow: 0 4px 16px rgba(26, 22, 23, 0.15);
         }

@@ -559,14 +559,14 @@ export default function AuthModal() {
         }
         .auth-modal-box {
           background: #FFFFFF;
-          border: 1px solid #DCECF9;
+          border: 1px solid #F6D0D6;
           box-shadow: 0 20px 50px rgba(26, 22, 23, 0.15);
           border-radius: 8px;
           width: 100%;
           max-width: 440px;
           padding: 36px 32px;
           position: relative;
-          color: #1A1617;
+          color: #2B1418;
           animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
         }
         @keyframes slideUp {
@@ -588,7 +588,7 @@ export default function AuthModal() {
           transition: color 0.2s;
         }
         .auth-close-btn:hover {
-          color: #1A1617;
+          color: #2B1418;
         }
         .auth-header {
           text-align: center;
@@ -607,7 +607,7 @@ export default function AuthModal() {
           font-family: var(--font-sans, 'Inter', sans-serif);
           font-weight: 900;
           letter-spacing: 0.16em;
-          color: #1A1617;
+          color: #2B1418;
           margin: 0 0 4px 0;
         }
         .auth-subtitle {
@@ -618,7 +618,7 @@ export default function AuthModal() {
         }
         .auth-tabs {
           display: flex;
-          border-bottom: 1px solid #DCECF9;
+          border-bottom: 1px solid #F6D0D6;
           margin-bottom: 24px;
         }
         .auth-tab {
@@ -636,7 +636,7 @@ export default function AuthModal() {
           font-weight: 500;
         }
         .auth-tab.active {
-          color: #1A1617;
+          color: #2B1418;
           font-weight: 600;
         }
         .auth-tab.active::after {
@@ -646,7 +646,7 @@ export default function AuthModal() {
           left: 0;
           right: 0;
           height: 2px;
-          background: #D99458;
+          background: #C81E32;
           box-shadow: 0 0 10px rgba(217, 148, 88, 0.4);
         }
         .auth-alert {
@@ -700,16 +700,16 @@ export default function AuthModal() {
         }
         .form-group input {
           background: #FFFFFF;
-          border: 1.5px solid #DCECF9;
+          border: 1.5px solid #F6D0D6;
           border-radius: 4px;
           padding: 11px 14px;
-          color: #1A1617;
+          color: #2B1418;
           font-size: 0.88rem;
           transition: border-color 0.2s;
           outline: none;
         }
         .form-group input:focus {
-          border-color: #D99458;
+          border-color: #C81E32;
         }
         .input-password-wrap {
           position: relative;
@@ -733,7 +733,7 @@ export default function AuthModal() {
           justify-content: center;
         }
         .eye-toggle:hover {
-          color: #1A1617;
+          color: #2B1418;
         }
         .otp-input-code {
           font-family: monospace;
@@ -744,7 +744,7 @@ export default function AuthModal() {
           font-weight: 700;
         }
         .btn-gold-submit {
-          background: #1A1617;
+          background: #2B1418;
           color: #F4FAFF;
           border: none;
           padding: 13px 20px;
@@ -776,16 +776,16 @@ export default function AuthModal() {
           content: '';
           flex: 1;
           height: 1px;
-          background: #DCECF9;
+          background: #F6D0D6;
         }
         .auth-divider span {
           padding: 0 12px;
           letter-spacing: 0.1em;
         }
         .btn-ghost-secondary {
-          background: #F2F9FF;
-          border: 1.5px solid #DCECF9;
-          color: #1A1617;
+          background: #FFF5F6;
+          border: 1.5px solid #F6D0D6;
+          color: #2B1418;
           padding: 11px 16px;
           border-radius: 4px;
           font-size: 0.78rem;
@@ -799,7 +799,7 @@ export default function AuthModal() {
         }
         .btn-ghost-secondary:hover {
           background: #FFFFFF;
-          border-color: #D99458;
+          border-color: #C81E32;
         }
         .auth-hint {
           font-size: 0.74rem;
@@ -819,13 +819,13 @@ export default function AuthModal() {
           transition: color 0.2s;
         }
         .btn-link-back:hover {
-          color: #1A1617;
+          color: #2B1418;
         }
         .section-title {
           font-family: Georgia, serif;
           font-size: 1.25rem;
           font-weight: 400;
-          color: #1A1617;
+          color: #2B1418;
           margin: 0 0 6px 0;
           text-align: center;
         }

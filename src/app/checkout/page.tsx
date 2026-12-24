@@ -511,8 +511,8 @@ function CheckoutContent() {
         <style jsx>{`
           .checkout-success-view {
             min-height: 100vh;
-            background: #F2F9FF;
-            color: #1A1617;
+            background: #FFF5F6;
+            color: #2B1418;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -520,7 +520,7 @@ function CheckoutContent() {
           }
           .success-card {
             background: #FFFFFF;
-            border: 1px solid #DCECF9;
+            border: 1px solid #F6D0D6;
             max-width: 480px;
             width: 100%;
             padding: 40px;
@@ -545,7 +545,7 @@ function CheckoutContent() {
             font-size: 1.8rem;
             letter-spacing: 0.05em;
             margin-bottom: 12px;
-            color: #1A1617;
+            color: #2B1418;
           }
           .success-sub {
             font-size: 0.88rem;
@@ -554,8 +554,8 @@ function CheckoutContent() {
             font-style: italic;
           }
           .receipt-box {
-            background: #F2F9FF;
-            border: 1px solid #DCECF9;
+            background: #FFF5F6;
+            border: 1px solid #F6D0D6;
             border-radius: 10px;
             padding: 20px;
             margin-bottom: 30px;
@@ -566,7 +566,7 @@ function CheckoutContent() {
             justify-content: space-between;
             align-items: center;
             padding: 10px 0;
-            border-bottom: 1px solid #DCECF9;
+            border-bottom: 1px solid #F6D0D6;
           }
           .receipt-line:last-child {
             border-bottom: none;
@@ -581,18 +581,18 @@ function CheckoutContent() {
           .receipt-line .value {
             font-size: 0.88rem;
             font-family: monospace;
-            color: #1A1617;
+            color: #2B1418;
             font-weight: 600;
           }
           .receipt-line .value.tracking {
-            color: #D99458;
+            color: #C81E32;
             font-family: var(--font-sans);
             font-size: 0.78rem;
             font-weight: 600;
           }
           .save-account-box {
-            background: #F2F9FF;
-            border: 1px solid #DCECF9;
+            background: #FFF5F6;
+            border: 1px solid #F6D0D6;
             border-radius: 10px;
             padding: 20px;
             text-align: left;
@@ -601,7 +601,7 @@ function CheckoutContent() {
           .save-account-box h3 {
             font-size: 0.9rem;
             letter-spacing: 0.02em;
-            color: #1A1617;
+            color: #2B1418;
             margin-bottom: 8px;
             text-transform: none;
             font-weight: 600;
@@ -620,20 +620,20 @@ function CheckoutContent() {
           .input-group input {
             flex: 1;
             background: #FFFFFF;
-            border: 1px solid #DCECF9;
-            color: #1A1617;
+            border: 1px solid #F6D0D6;
+            color: #2B1418;
             padding: 10px 14px;
             font-size: 0.82rem;
             border-radius: 6px;
           }
           .input-group input:focus {
             outline: none;
-            border-color: #D99458;
+            border-color: #C81E32;
           }
           .input-group button {
-            background: #1A1617;
+            background: #2B1418;
             color: #F4FAFF;
-            border: 1px solid #1A1617;
+            border: 1px solid #2B1418;
             padding: 0 20px;
             font-size: 0.75rem;
             font-weight: 700;
@@ -644,9 +644,9 @@ function CheckoutContent() {
             transition: all 0.25s;
           }
           .input-group button:hover {
-            background: #D99458;
-            border-color: #D99458;
-            color: #1A1617;
+            background: #C81E32;
+            border-color: #C81E32;
+            color: #FFFFFF;
           }
           .save-success {
             display: flex;
@@ -663,8 +663,8 @@ function CheckoutContent() {
             margin-bottom: 10px;
           }
           .back-store-btn {
-            background: #1A1617;
-            border: 1px solid #1A1617;
+            background: #2B1418;
+            border: 1px solid #2B1418;
             color: #F4FAFF;
             width: 100%;
             padding: 14px;
@@ -678,7 +678,7 @@ function CheckoutContent() {
           }
           .back-store-btn:hover {
             background: #2D2527;
-            border-color: #D99458;
+            border-color: #C81E32;
             color: #FFFFFF;
           }
         `}</style>
@@ -866,7 +866,7 @@ function CheckoutContent() {
                     <div 
                       onClick={() => setPaymentMethod('razorpay')}
                       style={{
-                        border: paymentMethod === 'razorpay' ? '1.5px solid #D99458' : '1px solid #DCECF9',
+                        border: paymentMethod === 'razorpay' ? '1.5px solid #C81E32' : '1px solid #F6D0D6',
                         background: paymentMethod === 'razorpay' ? 'rgba(217, 148, 88, 0.08)' : '#FFFFFF',
                         padding: '14px 16px',
                         borderRadius: '8px',
@@ -881,9 +881,9 @@ function CheckoutContent() {
                           name="paymentMethod" 
                           checked={paymentMethod === 'razorpay'} 
                           onChange={() => setPaymentMethod('razorpay')}
-                          style={{ accentColor: '#D99458', cursor: 'pointer' }}
+                          style={{ accentColor: '#C81E32', cursor: 'pointer' }}
                         />
-                        <span style={{ fontSize: '0.88rem', fontWeight: 600, color: '#1A1617' }}>Online Payment</span>
+                        <span style={{ fontSize: '0.88rem', fontWeight: 600, color: '#2B1418' }}>Online Payment</span>
                       </div>
                       <p style={{ margin: '4px 0 0 22px', fontSize: '0.72rem', color: '#7A6E6A', lineHeight: 1.4 }}>
                         UPI, Cards, NetBanking
@@ -898,7 +898,7 @@ function CheckoutContent() {
                       <div 
                         onClick={() => setPaymentMethod('cod')}
                         style={{
-                          border: paymentMethod === 'cod' ? '1.5px solid #D99458' : '1px solid #DCECF9',
+                          border: paymentMethod === 'cod' ? '1.5px solid #C81E32' : '1px solid #F6D0D6',
                           background: paymentMethod === 'cod' ? 'rgba(217, 148, 88, 0.08)' : '#FFFFFF',
                           padding: '14px 16px',
                           borderRadius: '8px',
@@ -913,9 +913,9 @@ function CheckoutContent() {
                             name="paymentMethod" 
                             checked={paymentMethod === 'cod'} 
                             onChange={() => setPaymentMethod('cod')}
-                            style={{ accentColor: '#D99458', cursor: 'pointer' }}
+                            style={{ accentColor: '#C81E32', cursor: 'pointer' }}
                           />
-                          <span style={{ fontSize: '0.88rem', fontWeight: 600, color: '#1A1617' }}>Cash on Delivery</span>
+                          <span style={{ fontSize: '0.88rem', fontWeight: 600, color: '#2B1418' }}>Cash on Delivery</span>
                         </div>
                         <p style={{ margin: '4px 0 0 22px', fontSize: '0.72rem', color: '#7A6E6A', lineHeight: 1.4 }}>
                           Pay cash or UPI upon delivery
@@ -1071,7 +1071,7 @@ function CheckoutContent() {
       <style jsx>{`
         .checkout-page-wrapper {
           min-height: 100vh;
-          background-color: #F2F9FF;
+          background-color: #FFF5F6;
           width: 100%;
         }
         .checkout-container {
@@ -1079,14 +1079,14 @@ function CheckoutContent() {
           margin: 0 auto;
           padding: 130px 24px 70px 24px;
           background: transparent;
-          color: #1A1617;
+          color: #2B1418;
         }
         .checkout-header {
           display: flex;
           flex-direction: column;
           gap: 10px;
           margin-bottom: 28px;
-          border-bottom: 1px solid #DCECF9;
+          border-bottom: 1px solid #F6D0D6;
           padding-bottom: 20px;
         }
         .back-btn {
@@ -1103,7 +1103,7 @@ function CheckoutContent() {
           padding: 0;
         }
         .back-btn:hover {
-          color: #D99458;
+          color: #C81E32;
         }
         h1 {
           font-family: var(--font-serif);
@@ -1111,7 +1111,7 @@ function CheckoutContent() {
           font-size: 1.9rem;
           letter-spacing: -0.01em;
           margin: 0;
-          color: #1A1617;
+          color: #2B1418;
         }
         .checkout-progress {
           display: flex;
@@ -1131,11 +1131,11 @@ function CheckoutContent() {
           text-decoration: line-through;
         }
         .progress-step.active {
-          color: #D99458;
+          color: #C81E32;
           font-weight: 700;
         }
         .progress-separator {
-          color: #DCECF9;
+          color: #F6D0D6;
         }
         .checkout-grid {
           display: grid;
@@ -1150,7 +1150,7 @@ function CheckoutContent() {
         }
         .auth-card, .shipping-card, .summary-card {
           background: #FFFFFF;
-          border: 1px solid #DCECF9;
+          border: 1px solid #F6D0D6;
           padding: 26px;
           border-radius: 12px;
           box-shadow: 0 4px 20px rgba(26, 22, 23, 0.03);
@@ -1159,7 +1159,7 @@ function CheckoutContent() {
           display: flex;
           justify-content: space-between;
           align-items: center;
-          border-bottom: 1px solid #DCECF9;
+          border-bottom: 1px solid #F6D0D6;
           padding-bottom: 12px;
           margin-bottom: 18px;
           flex-wrap: wrap;
@@ -1170,13 +1170,13 @@ function CheckoutContent() {
           font-size: 1.15rem;
           font-weight: 500;
           letter-spacing: 0.02em;
-          color: #1A1617;
+          color: #2B1418;
           margin: 0;
         }
         .text-link-btn {
           background: none;
           border: none;
-          color: #D99458;
+          color: #C81E32;
           font-size: 0.72rem;
           font-weight: 600;
           text-decoration: underline;
@@ -1185,7 +1185,7 @@ function CheckoutContent() {
           padding: 0;
         }
         .text-link-btn:hover {
-          color: #1A1617;
+          color: #2B1418;
         }
         .subtext {
           font-size: 0.78rem;
@@ -1199,9 +1199,9 @@ function CheckoutContent() {
           align-items: center;
           gap: 10px;
           font-size: 0.72rem;
-          color: #1A1617;
-          background: #F2F9FF;
-          border: 1px solid #DCECF9;
+          color: #2B1418;
+          background: #FFF5F6;
+          border: 1px solid #F6D0D6;
           padding: 4px 12px;
           border-radius: 20px;
           font-weight: 500;
@@ -1247,8 +1247,8 @@ function CheckoutContent() {
         }
         .field-group input {
           background: #FFFFFF;
-          border: 1px solid #DCECF9;
-          color: #1A1617;
+          border: 1px solid #F6D0D6;
+          color: #2B1418;
           padding: 11px 14px;
           font-size: 0.85rem;
           border-radius: 6px;
@@ -1259,13 +1259,13 @@ function CheckoutContent() {
         }
         .field-group input:focus {
           outline: none;
-          border-color: #D99458;
+          border-color: #C81E32;
           box-shadow: 0 0 0 2px rgba(217, 148, 88, 0.15);
         }
         .field-group input:disabled {
           opacity: 0.6;
           cursor: not-allowed;
-          background: #F2F9FF;
+          background: #FFF5F6;
         }
         .row-group {
           display: flex;
@@ -1278,8 +1278,8 @@ function CheckoutContent() {
           display: flex;
           align-items: center;
           gap: 10px;
-          background: #F2F9FF;
-          border: 1px solid #DCECF9;
+          background: #FFF5F6;
+          border: 1px solid #F6D0D6;
           padding: 12px 14px;
           border-radius: 8px;
           font-size: 0.74rem;
@@ -1288,9 +1288,9 @@ function CheckoutContent() {
           margin-top: 5px;
         }
         .action-btn {
-          background: #1A1617;
+          background: #2B1418;
           color: #F4FAFF;
-          border: 1px solid #1A1617;
+          border: 1px solid #2B1418;
           padding: 14px;
           font-size: 0.78rem;
           font-weight: 700;
@@ -1305,7 +1305,7 @@ function CheckoutContent() {
         .action-btn:hover:not(:disabled) {
           background: #2D2527;
           color: #FFFFFF;
-          border-color: #D99458;
+          border-color: #C81E32;
           box-shadow: 0 4px 16px rgba(26, 22, 23, 0.15);
         }
         .action-btn:disabled {
@@ -1322,7 +1322,7 @@ function CheckoutContent() {
           top: 115px;
         }
         .summary-card h2 {
-          border-bottom: 1px solid #DCECF9;
+          border-bottom: 1px solid #F6D0D6;
           padding-bottom: 12px;
           margin-bottom: 18px;
         }
@@ -1340,7 +1340,7 @@ function CheckoutContent() {
           align-items: flex-start;
           gap: 12px;
           padding-bottom: 14px;
-          border-bottom: 1px solid #DCECF9;
+          border-bottom: 1px solid #F6D0D6;
         }
         .summary-item:last-child {
           border-bottom: none;
@@ -1350,10 +1350,10 @@ function CheckoutContent() {
           width: 48px;
           height: 60px;
           border-radius: 6px;
-          background: #F2F9FF;
+          background: #FFF5F6;
           overflow: hidden;
           flex-shrink: 0;
-          border: 1px solid #DCECF9;
+          border: 1px solid #F6D0D6;
         }
         .item-thumbnail img {
           width: 100%;
@@ -1377,7 +1377,7 @@ function CheckoutContent() {
           font-weight: 600;
           letter-spacing: 0.01em;
           margin: 0;
-          color: #1A1617;
+          color: #2B1418;
           text-transform: none;
           white-space: nowrap;
           overflow: hidden;
@@ -1398,8 +1398,8 @@ function CheckoutContent() {
         .qty-selector {
           display: flex;
           align-items: center;
-          border: 1px solid #DCECF9;
-          background: #F2F9FF;
+          border: 1px solid #F6D0D6;
+          background: #FFF5F6;
           border-radius: 6px;
           height: 24px;
           width: fit-content;
@@ -1407,7 +1407,7 @@ function CheckoutContent() {
         .qty-btn {
           background: none;
           border: none;
-          color: #1A1617;
+          color: #2B1418;
           width: 22px;
           height: 100%;
           cursor: pointer;
@@ -1419,12 +1419,12 @@ function CheckoutContent() {
           transition: all 0.2s;
         }
         .qty-btn:hover {
-          color: #D99458;
-          background: #DCECF9;
+          color: #C81E32;
+          background: #F6D0D6;
         }
         .qty-value {
           font-size: 0.75rem;
-          color: #1A1617;
+          color: #2B1418;
           font-weight: 600;
           padding: 0 6px;
           min-width: 12px;
@@ -1433,7 +1433,7 @@ function CheckoutContent() {
         .item-price {
           font-size: 0.88rem;
           font-family: var(--font-serif);
-          color: #1A1617;
+          color: #2B1418;
           font-weight: 600;
         }
         .item-remove-btn {
@@ -1459,9 +1459,9 @@ function CheckoutContent() {
         }
         .promo-box input {
           flex: 1;
-          background: #F2F9FF;
-          border: 1px solid #DCECF9;
-          color: #1A1617;
+          background: #FFF5F6;
+          border: 1px solid #F6D0D6;
+          color: #2B1418;
           padding: 9px 12px;
           font-size: 0.75rem;
           border-radius: 6px;
@@ -1470,11 +1470,11 @@ function CheckoutContent() {
         }
         .promo-box input:focus {
           outline: none;
-          border-color: #D99458;
+          border-color: #C81E32;
         }
         .promo-btn {
-          background: #1A1617;
-          border: 1px solid #1A1617;
+          background: #2B1418;
+          border: 1px solid #2B1418;
           color: #F4FAFF;
           padding: 9px 16px;
           font-size: 0.7rem;
@@ -1485,9 +1485,9 @@ function CheckoutContent() {
           transition: all 0.2s;
         }
         .promo-btn:hover:not(:disabled) {
-          background: #D99458;
-          border-color: #D99458;
-          color: #1A1617;
+          background: #C81E32;
+          border-color: #C81E32;
+          color: #FFFFFF;
         }
         .promo-btn.remove {
           border-color: rgba(239, 68, 68, 0.3);
@@ -1510,7 +1510,7 @@ function CheckoutContent() {
           font-weight: 600;
         }
         .price-breakdown {
-          border-top: 1px solid #DCECF9;
+          border-top: 1px solid #F6D0D6;
           padding-top: 16px;
           display: flex;
           flex-direction: column;
@@ -1528,21 +1528,21 @@ function CheckoutContent() {
           font-weight: 600;
         }
         .breakdown-row .shipping-text {
-          color: #1A1617;
+          color: #2B1418;
           font-weight: 600;
         }
         .breakdown-row.total {
-          border-top: 1px solid #DCECF9;
+          border-top: 1px solid #F6D0D6;
           padding-top: 12px;
           margin-top: 4px;
           font-size: 0.88rem;
-          color: #1A1617;
+          color: #2B1418;
           font-weight: 700;
         }
         .total-price {
           font-family: var(--font-serif);
           font-size: 1.35rem;
-          color: #1A1617;
+          color: #2B1418;
           font-weight: 700;
         }
 
@@ -1588,14 +1588,14 @@ export default function CheckoutPage() {
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            background: #F2F9FF;
-            color: #1A1617;
+            background: #FFF5F6;
+            color: #2B1418;
           }
           .spinner {
             width: 40px;
             height: 40px;
-            border: 2px solid #DCECF9;
-            border-top: 2px solid #D99458;
+            border: 2px solid #F6D0D6;
+            border-top: 2px solid #C81E32;
             border-radius: 50%;
             animation: spin 1s linear infinite;
             margin-bottom: 20px;

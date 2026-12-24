@@ -47,9 +47,9 @@ export default function CategoryPillsBar({
 
       <style jsx>{`
         .fraganote-category-bar {
-          background: #F2F9FF;
+          background: #FFF5F6;
           padding: 8px 0 10px 0;
-          border-bottom: 1px solid #DCECF9;
+          border-bottom: 1px solid #F6D0D6;
           position: relative;
           width: 100%;
           margin: 0;
@@ -73,7 +73,7 @@ export default function CategoryPillsBar({
         }
         .category-pill {
           background: #FFFFFF;
-          color: #1A1617;
+          color: #2B1418;
           border: 1px solid #E2D3CD;
           border-radius: 9999px;
           padding: 6px 18px;
@@ -87,13 +87,13 @@ export default function CategoryPillsBar({
           flex-shrink: 0;
         }
         .category-pill:hover {
-          border-color: #D99458;
-          color: #D99458;
+          border-color: #C81E32;
+          color: #C81E32;
         }
         .category-pill.active {
-          background: #1A1617;
+          background: #2B1418;
           color: #F4FAFF;
-          border-color: #1A1617;
+          border-color: #2B1418;
         }
       `}</style>
     </div>

@@ -95,8 +95,8 @@ export default function CustomerAccountPage() {
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            background: #F2F9FF;
-            color: #1A1617;
+            background: #FFF5F6;
+            color: #2B1418;
             gap: 16px;
             font-size: 0.85rem;
             letter-spacing: 0.15em;
@@ -106,7 +106,7 @@ export default function CustomerAccountPage() {
             width: 36px;
             height: 36px;
             border: 2px solid rgba(217, 148, 88, 0.25);
-            border-top-color: #D99458;
+            border-top-color: #C81E32;
             border-radius: 50%;
             animation: spin 0.8s linear infinite;
           }
@@ -147,13 +147,13 @@ export default function CustomerAccountPage() {
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #F2F9FF;
+            background: #FFF5F6;
             padding: 120px 24px 80px 24px;
-            color: #1A1617;
+            color: #2B1418;
           }
           .guest-card {
             background: #FFFFFF;
-            border: 1px solid #DCECF9;
+            border: 1px solid #F6D0D6;
             box-shadow: 0 12px 40px rgba(26, 22, 23, 0.05);
             padding: 50px 40px;
             text-align: center;
@@ -174,7 +174,7 @@ export default function CustomerAccountPage() {
             font-size: 1.9rem;
             font-weight: 400;
             margin: 0 0 14px 0;
-            color: #1A1617;
+            color: #2B1418;
           }
           .guest-card p {
             color: #7A6E6A;
@@ -189,7 +189,7 @@ export default function CustomerAccountPage() {
             margin-bottom: 24px;
           }
           .btn-gold-account {
-            background: #1A1617;
+            background: #2B1418;
             color: #F4FAFF;
             border: none;
             padding: 14px 24px;
@@ -207,8 +207,8 @@ export default function CustomerAccountPage() {
           }
           .btn-ghost-account {
             background: #FFFFFF;
-            border: 1.5px solid #DCECF9;
-            color: #1A1617;
+            border: 1.5px solid #F6D0D6;
+            color: #2B1418;
             padding: 13px 24px;
             font-size: 0.8rem;
             font-weight: 500;
@@ -218,8 +218,8 @@ export default function CustomerAccountPage() {
             transition: all 0.2s;
           }
           .btn-ghost-account:hover {
-            border-color: #D99458;
-            background: #F2F9FF;
+            border-color: #C81E32;
+            background: #FFF5F6;
           }
           .guest-note {
             font-size: 0.74rem !important;
@@ -317,7 +317,7 @@ export default function CustomerAccountPage() {
                           </span>
                           <span className="payment-pill" style={{
                             background: order.payment_method === 'COD' ? 'rgba(217, 148, 88, 0.12)' : '#FFFFFF',
-                            borderColor: order.payment_method === 'COD' ? 'rgba(217, 148, 88, 0.35)' : '#DCECF9',
+                            borderColor: order.payment_method === 'COD' ? 'rgba(217, 148, 88, 0.35)' : '#F6D0D6',
                             color: order.payment_method === 'COD' ? '#B66D31' : '#7A6E6A'
                           }}>
                             {order.payment_method === 'COD' 
@@ -527,8 +527,8 @@ export default function CustomerAccountPage() {
       <style jsx>{`
         .account-page {
           min-height: 100vh;
-          background: #F2F9FF;
-          color: #1A1617;
+          background: #FFF5F6;
+          color: #2B1418;
           padding: 120px 24px 80px 24px;
         }
         .account-container {
@@ -542,7 +542,7 @@ export default function CustomerAccountPage() {
           flex-wrap: wrap;
           gap: 24px;
           padding-bottom: 30px;
-          border-bottom: 1px solid #DCECF9;
+          border-bottom: 1px solid #F6D0D6;
           margin-bottom: 32px;
         }
         .client-badge {
@@ -558,7 +558,7 @@ export default function CustomerAccountPage() {
           font-family: Georgia, serif;
           font-size: 2.2rem;
           font-weight: 400;
-          color: #1A1617;
+          color: #2B1418;
           margin: 0 0 6px 0;
         }
         .client-contact {
@@ -574,7 +574,7 @@ export default function CustomerAccountPage() {
         }
         .stat-pill {
           background: #FFFFFF;
-          border: 1px solid #DCECF9;
+          border: 1px solid #F6D0D6;
           padding: 8px 16px;
           border-radius: 6px;
           display: flex;
@@ -595,7 +595,7 @@ export default function CustomerAccountPage() {
         }
         .btn-signout {
           background: #FFFFFF;
-          border: 1px solid #DCECF9;
+          border: 1px solid #F6D0D6;
           color: #7A6E6A;
           padding: 10px 18px;
           border-radius: 4px;
@@ -613,7 +613,7 @@ export default function CustomerAccountPage() {
         .account-nav-tabs {
           display: flex;
           gap: 12px;
-          border-bottom: 1px solid #DCECF9;
+          border-bottom: 1px solid #F6D0D6;
           margin-bottom: 32px;
           overflow-x: auto;
         }
@@ -634,7 +634,7 @@ export default function CustomerAccountPage() {
           white-space: nowrap;
         }
         .tab-btn.active {
-          color: #1A1617;
+          color: #2B1418;
           font-weight: 600;
         }
         .tab-btn.active::after {
@@ -644,7 +644,7 @@ export default function CustomerAccountPage() {
           left: 0;
           right: 0;
           height: 2px;
-          background: #D99458;
+          background: #C81E32;
           box-shadow: 0 0 10px rgba(217, 148, 88, 0.4);
         }
         .tab-count {
@@ -662,20 +662,20 @@ export default function CustomerAccountPage() {
         }
         .order-card {
           background: #FFFFFF;
-          border: 1px solid #DCECF9;
+          border: 1px solid #F6D0D6;
           border-radius: 6px;
           overflow: hidden;
           box-shadow: 0 4px 16px rgba(26, 22, 23, 0.03);
           transition: border-color 0.2s, box-shadow 0.2s;
         }
         .order-card:hover {
-          border-color: #D99458;
+          border-color: #C81E32;
           box-shadow: 0 6px 20px rgba(217, 148, 88, 0.08);
         }
         .order-card-header {
           padding: 20px 24px;
-          background: #F2F9FF;
-          border-bottom: 1px solid #DCECF9;
+          background: #FFF5F6;
+          border-bottom: 1px solid #F6D0D6;
           display: flex;
           justify-content: space-between;
           align-items: center;
@@ -731,7 +731,7 @@ export default function CustomerAccountPage() {
           font-size: 0.72rem;
           color: #7A6E6A;
           background: #FFFFFF;
-          border: 1px solid #DCECF9;
+          border: 1px solid #F6D0D6;
         }
         .order-items-list {
           padding: 20px 24px;
@@ -750,14 +750,14 @@ export default function CustomerAccountPage() {
           height: 52px;
           object-fit: cover;
           border-radius: 4px;
-          background: #F2F9FF;
-          border: 1px solid #DCECF9;
+          background: #FFF5F6;
+          border: 1px solid #F6D0D6;
         }
         .order-item-img.placeholder {
           display: flex;
           align-items: center;
           justify-content: center;
-          color: #D99458;
+          color: #C81E32;
           font-size: 0.9rem;
         }
         .order-item-meta {
@@ -767,7 +767,7 @@ export default function CustomerAccountPage() {
           margin: 0 0 3px 0;
           font-size: 0.92rem;
           font-weight: 500;
-          color: #1A1617;
+          color: #2B1418;
         }
         .order-item-size {
           font-size: 0.75rem;
@@ -781,12 +781,12 @@ export default function CustomerAccountPage() {
         .order-item-subtotal {
           font-size: 0.92rem;
           font-weight: 600;
-          color: #1A1617;
+          color: #2B1418;
         }
         .order-card-footer {
           padding: 16px 24px;
-          background: #F2F9FF;
-          border-top: 1px solid #DCECF9;
+          background: #FFF5F6;
+          border-top: 1px solid #F6D0D6;
           display: flex;
           justify-content: space-between;
           align-items: center;
@@ -806,15 +806,15 @@ export default function CustomerAccountPage() {
         .total-val {
           font-size: 1.15rem;
           font-weight: 700;
-          color: #1A1617;
+          color: #2B1418;
         }
         .btn-track-order {
           display: flex;
           align-items: center;
           gap: 8px;
           background: #FFFFFF;
-          border: 1.5px solid #DCECF9;
-          color: #1A1617;
+          border: 1.5px solid #F6D0D6;
+          color: #2B1418;
           padding: 10px 18px;
           border-radius: 4px;
           font-size: 0.78rem;
@@ -825,21 +825,21 @@ export default function CustomerAccountPage() {
           transition: all 0.2s;
         }
         .btn-track-order:hover {
-          background: #1A1617;
+          background: #2B1418;
           color: #F4FAFF;
-          border-color: #1A1617;
+          border-color: #2B1418;
           box-shadow: 0 4px 12px rgba(26, 22, 23, 0.15);
         }
         .empty-orders-card {
           padding: 60px 24px;
           text-align: center;
           background: #FFFFFF;
-          border: 1px dashed #DCECF9;
+          border: 1px dashed #F6D0D6;
           border-radius: 6px;
         }
         .empty-icon {
           font-size: 2rem;
-          color: #D99458;
+          color: #C81E32;
           margin-bottom: 12px;
         }
         .empty-orders-card h3 {
@@ -847,7 +847,7 @@ export default function CustomerAccountPage() {
           font-size: 1.4rem;
           font-weight: 400;
           margin: 0 0 8px 0;
-          color: #1A1617;
+          color: #2B1418;
         }
         .empty-orders-card p {
           color: #7A6E6A;
@@ -857,7 +857,7 @@ export default function CustomerAccountPage() {
         }
         .btn-explore {
           display: inline-block;
-          background: #1A1617;
+          background: #2B1418;
           color: #F4FAFF;
           padding: 12px 24px;
           font-size: 0.78rem;
@@ -873,7 +873,7 @@ export default function CustomerAccountPage() {
         }
         .address-card, .security-card {
           background: #FFFFFF;
-          border: 1px solid #DCECF9;
+          border: 1px solid #F6D0D6;
           border-radius: 6px;
           padding: 32px;
           box-shadow: 0 4px 16px rgba(26, 22, 23, 0.03);
@@ -882,7 +882,7 @@ export default function CustomerAccountPage() {
           font-family: Georgia, serif;
           font-size: 1.3rem;
           font-weight: 400;
-          color: #1A1617;
+          color: #2B1418;
           margin: 0 0 6px 0;
         }
         .card-sub {
@@ -892,14 +892,14 @@ export default function CustomerAccountPage() {
           margin: 0 0 24px 0;
         }
         .address-box {
-          background: #F2F9FF;
-          border: 1px solid #DCECF9;
+          background: #FFF5F6;
+          border: 1px solid #F6D0D6;
           padding: 20px;
           border-radius: 6px;
           margin-bottom: 20px;
         }
         .address-recipient {
-          color: #1A1617;
+          color: #2B1418;
           font-size: 0.92rem;
           margin: 0 0 6px 0;
         }
@@ -915,8 +915,8 @@ export default function CustomerAccountPage() {
           margin: 12px 0 0 0;
         }
         .no-address-box {
-          background: #F2F9FF;
-          border: 1px dashed #DCECF9;
+          background: #FFF5F6;
+          border: 1px dashed #F6D0D6;
           padding: 24px;
           border-radius: 6px;
           color: #7A6E6A;
@@ -945,9 +945,9 @@ export default function CustomerAccountPage() {
           margin-bottom: 16px;
         }
         .btn-edit-toggle {
-          background: #F2F9FF;
-          border: 1px solid #DCECF9;
-          color: #1A1617;
+          background: #FFF5F6;
+          border: 1px solid #F6D0D6;
+          color: #2B1418;
           padding: 5px 14px;
           border-radius: 4px;
           font-size: 0.75rem;
@@ -956,7 +956,7 @@ export default function CustomerAccountPage() {
           transition: all 0.2s;
         }
         .btn-edit-toggle:hover {
-          border-color: #D99458;
+          border-color: #C81E32;
           background: #FFFFFF;
         }
         .security-form {
@@ -978,19 +978,19 @@ export default function CustomerAccountPage() {
         }
         .form-item input {
           background: #FFFFFF;
-          border: 1.5px solid #DCECF9;
+          border: 1.5px solid #F6D0D6;
           border-radius: 4px;
           padding: 11px 14px;
-          color: #1A1617;
+          color: #2B1418;
           font-size: 0.88rem;
           outline: none;
           transition: border-color 0.2s;
         }
         .form-item input:focus {
-          border-color: #D99458;
+          border-color: #C81E32;
         }
         .btn-save-security {
-          background: #1A1617;
+          background: #2B1418;
           color: #F4FAFF;
           border: none;
           padding: 12px 20px;
@@ -1007,8 +1007,8 @@ export default function CustomerAccountPage() {
           background: #2D2527;
         }
         .btn-cancel {
-          background: #F2F9FF;
-          border: 1px solid #DCECF9;
+          background: #FFF5F6;
+          border: 1px solid #F6D0D6;
           color: #7A6E6A;
           padding: 12px 20px;
           border-radius: 4px;
@@ -1017,7 +1017,7 @@ export default function CustomerAccountPage() {
           transition: all 0.2s;
         }
         .btn-cancel:hover {
-          color: #1A1617;
+          color: #2B1418;
           border-color: #7A6E6A;
         }
         .form-actions-row {
@@ -1055,14 +1055,14 @@ export default function CustomerAccountPage() {
           display: flex;
           justify-content: space-between;
           padding-bottom: 10px;
-          border-bottom: 1px solid #DCECF9;
+          border-bottom: 1px solid #F6D0D6;
           font-size: 0.85rem;
         }
         .detail-row .lbl {
           color: #7A6E6A;
         }
         .detail-row .val {
-          color: #1A1617;
+          color: #2B1418;
           font-weight: 500;
         }
         .detail-row .val.gold {

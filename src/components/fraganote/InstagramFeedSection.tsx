@@ -87,7 +87,7 @@ export default function InstagramFeedSection({
 
       <style jsx>{`
         .fraganote-insta-section {
-          background: #F2F9FF;
+          background: #FFF5F6;
           padding: 60px 0;
         }
         .container {
@@ -100,7 +100,7 @@ export default function InstagramFeedSection({
           font-family: var(--font-sans, system-ui);
           font-size: 1.85rem;
           font-weight: 900;
-          color: #1A1617;
+          color: #2B1418;
           text-align: center;
           letter-spacing: -0.02em;
           text-transform: uppercase;
@@ -125,8 +125,8 @@ export default function InstagramFeedSection({
           border-radius: 50%;
           background: #FFFFFF;
           box-shadow: 0 4px 14px rgba(26, 22, 23, 0.12);
-          color: #1A1617;
-          border: 1px solid #DCECF9;
+          color: #2B1418;
+          border: 1px solid #F6D0D6;
           font-size: 1.8rem;
           line-height: 1;
           display: flex;
@@ -137,7 +137,7 @@ export default function InstagramFeedSection({
           transition: all 0.2s ease;
         }
         .carousel-arrow:hover {
-          background: #1A1617;
+          background: #2B1418;
           color: #F4FAFF;
         }
         .carousel-arrow.prev {
@@ -170,8 +170,8 @@ export default function InstagramFeedSection({
           overflow: hidden;
           position: relative;
           display: block;
-          background: #F2F9FF;
-          border: 1px solid #DCECF9;
+          background: #FFF5F6;
+          border: 1px solid #F6D0D6;
           box-shadow: 0 4px 14px rgba(26, 22, 23, 0.05);
         }
         @media (max-width: 900px) {

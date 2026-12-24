@@ -136,10 +136,10 @@ export default function AlchemyPage() {
           <div className="svg-container">
             <svg viewBox="0 0 800 350" className="chart-svg">
               {/* Grids */}
-              <line x1="50" y1="50" x2="750" y2="50" stroke="#DCECF9" />
-              <line x1="50" y1="125" x2="750" y2="125" stroke="#DCECF9" />
-              <line x1="50" y1="200" x2="750" y2="200" stroke="#DCECF9" />
-              <line x1="50" y1="275" x2="750" y2="275" stroke="#DCECF9" />
+              <line x1="50" y1="50" x2="750" y2="50" stroke="#F6D0D6" />
+              <line x1="50" y1="125" x2="750" y2="125" stroke="#F6D0D6" />
+              <line x1="50" y1="200" x2="750" y2="200" stroke="#F6D0D6" />
+              <line x1="50" y1="275" x2="750" y2="275" stroke="#F6D0D6" />
               
               {/* Axes */}
               <line x1="50" y1="300" x2="750" y2="300" stroke="#7A6E6A" strokeWidth="1.5" />
@@ -162,7 +162,7 @@ export default function AlchemyPage() {
               <path 
                 d="M 50 150 C 150 40 250 100 450 300 L 750 300" 
                 fill="none" 
-                stroke="#D99458" 
+                stroke="#C81E32" 
                 strokeWidth="3.5"
                 opacity={activeTab === 'heart' ? 1 : 0.25}
                 className="curve-path"
@@ -183,7 +183,7 @@ export default function AlchemyPage() {
               {/* Top notes peak */}
               <circle cx="50" cy="40" r="5" fill="#c53030" opacity={activeTab === 'top' ? 1 : 0.4} />
               {/* Heart notes peak */}
-              <circle cx="180" cy="55" r="6" fill="#D99458" opacity={activeTab === 'heart' ? 1 : 0.4} />
+              <circle cx="180" cy="55" r="6" fill="#C81E32" opacity={activeTab === 'heart' ? 1 : 0.4} />
               {/* Base notes transition */}
               <circle cx="300" cy="200" r="5" fill="#3182ce" opacity={activeTab === 'base' ? 1 : 0.4} />
 
@@ -226,12 +226,12 @@ export default function AlchemyPage() {
       <style jsx>{`
         .alchemy-container {
           min-height: 100vh;
-          background-color: #F2F9FF;
+          background-color: #FFF5F6;
           padding: 140px 50px 80px 50px;
           display: flex;
           flex-direction: column;
           align-items: center;
-          color: #1A1617;
+          color: #2B1418;
         }
 
         .alchemy-hero {
@@ -252,7 +252,7 @@ export default function AlchemyPage() {
         .alchemy-title {
           font-family: var(--font-serif);
           font-size: 2.75rem;
-          color: #1A1617;
+          color: #2B1418;
           font-weight: 400;
           letter-spacing: 0.05em;
           margin-bottom: 16px;
@@ -290,7 +290,7 @@ export default function AlchemyPage() {
           flex-direction: column;
           align-items: center;
           background: #FFFFFF;
-          border: 1px solid #DCECF9;
+          border: 1px solid #F6D0D6;
           border-radius: 6px;
           padding: 40px;
           box-shadow: 0 4px 16px rgba(26, 22, 23, 0.03);
@@ -300,7 +300,7 @@ export default function AlchemyPage() {
           font-family: var(--font-serif);
           font-size: 1.35rem;
           margin-bottom: 8px;
-          color: #1A1617;
+          color: #2B1418;
           font-weight: 400;
         }
 
@@ -321,8 +321,8 @@ export default function AlchemyPage() {
 
         .pyramid-layer {
           width: 100%;
-          background: #F2F9FF;
-          border: 1.5px solid #DCECF9;
+          background: #FFF5F6;
+          border: 1.5px solid #F6D0D6;
           color: #7A6E6A;
           padding: 24px 20px;
           cursor: pointer;
@@ -375,14 +375,14 @@ export default function AlchemyPage() {
 
         .pyramid-layer:hover {
           background: #FFFFFF;
-          border-color: #D99458;
-          color: #1A1617;
+          border-color: #C81E32;
+          color: #2B1418;
         }
 
         .pyramid-layer.active {
           background: rgba(217, 148, 88, 0.12);
-          border-color: #D99458;
-          color: #1A1617;
+          border-color: #C81E32;
+          color: #2B1418;
           box-shadow: 0 4px 16px rgba(217, 148, 88, 0.15);
         }
 
@@ -404,7 +404,7 @@ export default function AlchemyPage() {
 
         .glass-card {
           background: #FFFFFF;
-          border: 1px solid #DCECF9;
+          border: 1px solid #F6D0D6;
           border-radius: 6px;
           box-shadow: 0 4px 16px rgba(26, 22, 23, 0.03);
         }
@@ -431,7 +431,7 @@ export default function AlchemyPage() {
         .details-title {
           font-family: var(--font-serif);
           font-size: 1.75rem;
-          color: #1A1617;
+          color: #2B1418;
           margin-bottom: 16px;
           font-weight: 400;
         }
@@ -444,7 +444,7 @@ export default function AlchemyPage() {
         }
 
         .ingredients-list {
-          border-top: 1px solid #DCECF9;
+          border-top: 1px solid #F6D0D6;
           padding-top: 24px;
         }
 
@@ -459,10 +459,10 @@ export default function AlchemyPage() {
 
         .ingredient-item {
           margin-bottom: 16px;
-          background: #F2F9FF;
+          background: #FFF5F6;
           padding: 14px 18px;
           border-radius: 6px;
-          border: 1px solid #DCECF9;
+          border: 1px solid #F6D0D6;
         }
 
         .ing-header {
@@ -473,7 +473,7 @@ export default function AlchemyPage() {
         }
 
         .ing-name {
-          color: #1A1617;
+          color: #2B1418;
           font-weight: 500;
         }
 
@@ -508,7 +508,7 @@ export default function AlchemyPage() {
         .chart-header h3 {
           font-family: var(--font-serif);
           font-size: 1.45rem;
-          color: #1A1617;
+          color: #2B1418;
           margin-bottom: 6px;
           font-weight: 400;
         }
@@ -520,8 +520,8 @@ export default function AlchemyPage() {
 
         .svg-container {
           width: 100%;
-          background: #F2F9FF;
-          border: 1px solid #DCECF9;
+          background: #FFF5F6;
+          border: 1px solid #F6D0D6;
           border-radius: 6px;
           padding: 20px;
           margin-bottom: 24px;
@@ -555,7 +555,7 @@ export default function AlchemyPage() {
         }
 
         .legend-item:hover {
-          color: #1A1617;
+          color: #2B1418;
         }
 
         .legend-dot {
@@ -565,7 +565,7 @@ export default function AlchemyPage() {
         }
 
         .color-top { background-color: #c53030; }
-        .color-heart { background-color: #D99458; }
+        .color-heart { background-color: #C81E32; }
         .color-base { background-color: #3182ce; }
 
         @media (max-width: 768px) {

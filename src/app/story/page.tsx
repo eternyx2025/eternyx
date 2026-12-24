@@ -110,12 +110,12 @@ export default function StoryPage() {
       <style jsx>{`
         .story-container {
           min-height: 100vh;
-          background-color: #F2F9FF;
+          background-color: #FFF5F6;
           padding: 140px 50px 80px 50px;
           display: flex;
           flex-direction: column;
           align-items: center;
-          color: #1A1617;
+          color: #2B1418;
         }
 
         .story-hero {
@@ -136,7 +136,7 @@ export default function StoryPage() {
         .story-title {
           font-family: var(--font-serif);
           font-size: 3rem;
-          color: #1A1617;
+          color: #2B1418;
           font-weight: 400;
           letter-spacing: 0.05em;
           margin-bottom: 16px;
@@ -171,7 +171,7 @@ export default function StoryPage() {
 
         .philosophy-text h2 {
           font-size: 1.6rem;
-          color: #1A1617;
+          color: #2B1418;
           margin-bottom: 24px;
           font-weight: 400;
           font-family: var(--font-serif);
@@ -191,7 +191,7 @@ export default function StoryPage() {
           align-items: center;
           justify-content: center;
           background: #FFFFFF;
-          border: 1px solid #DCECF9;
+          border: 1px solid #F6D0D6;
           border-radius: 6px;
           padding: 40px;
           position: relative;
@@ -206,7 +206,7 @@ export default function StoryPage() {
         .gold-accent-line {
           width: 40px;
           height: 1.5px;
-          background-color: #D99458;
+          background-color: #C81E32;
           margin: 0 auto 24px auto;
         }
 
@@ -215,7 +215,7 @@ export default function StoryPage() {
           font-size: 1.15rem;
           font-style: italic;
           line-height: 1.6;
-          color: #1A1617;
+          color: #2B1418;
           font-weight: 400;
         }
 
@@ -232,7 +232,7 @@ export default function StoryPage() {
 
         .timeline-header h2 {
           font-size: 1.6rem;
-          color: #1A1617;
+          color: #2B1418;
           margin-bottom: 8px;
           font-family: var(--font-serif);
           font-weight: 400;
@@ -284,8 +284,8 @@ export default function StoryPage() {
           width: 12px;
           height: 12px;
           border-radius: 50%;
-          background: #F2F9FF;
-          border: 2px solid #D99458;
+          background: #FFF5F6;
+          border: 2px solid #C81E32;
           z-index: 2;
           margin-top: 24px;
         }
@@ -293,7 +293,7 @@ export default function StoryPage() {
         .node-line {
           flex: 1;
           width: 1.5px;
-          background: #DCECF9;
+          background: #F6D0D6;
           z-index: 1;
         }
 
@@ -309,7 +309,7 @@ export default function StoryPage() {
 
         .glass-card {
           background: #FFFFFF;
-          border: 1px solid #DCECF9;
+          border: 1px solid #F6D0D6;
           border-radius: 6px;
           box-shadow: 0 4px 16px rgba(26, 22, 23, 0.03);
         }
@@ -320,7 +320,7 @@ export default function StoryPage() {
         }
 
         .node-card:hover {
-          border-color: #D99458;
+          border-color: #C81E32;
           box-shadow: 0 6px 20px rgba(217, 148, 88, 0.08);
         }
 
@@ -336,7 +336,7 @@ export default function StoryPage() {
 
         .node-title {
           font-size: 1.15rem;
-          color: #1A1617;
+          color: #2B1418;
           margin-bottom: 12px;
           font-weight: 500;
         }
@@ -367,7 +367,7 @@ export default function StoryPage() {
         .closing-quote {
           font-family: var(--font-serif);
           font-size: 1.45rem;
-          color: #1A1617;
+          color: #2B1418;
           line-height: 1.6;
           font-weight: 400;
           letter-spacing: 0.04em;

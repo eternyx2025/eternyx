@@ -44,10 +44,10 @@ export default function PressMarquee({ items = [], title = 'FEATURED IN' }: Pres
 
       <style jsx>{`
         .fraganote-press-section {
-          background: #F2F9FF;
+          background: #FFF5F6;
           padding: 36px 0 28px 0;
           overflow: hidden;
-          border-bottom: 1px solid #DCECF9;
+          border-bottom: 1px solid #F6D0D6;
         }
         .container {
           max-width: 1400px;
@@ -60,7 +60,7 @@ export default function PressMarquee({ items = [], title = 'FEATURED IN' }: Pres
           font-size: 0.95rem;
           font-weight: 800;
           letter-spacing: 0.15em;
-          color: #1A1617;
+          color: #2B1418;
           text-transform: uppercase;
           margin: 0 0 24px 0;
         }
@@ -92,7 +92,7 @@ export default function PressMarquee({ items = [], title = 'FEATURED IN' }: Pres
           font-family: var(--font-serif, 'Times New Roman', serif);
           font-size: 1.25rem;
           font-weight: 700;
-          color: #1A1617;
+          color: #2B1418;
           letter-spacing: 0.14em;
           text-transform: uppercase;
           opacity: 0.85;
@@ -100,7 +100,7 @@ export default function PressMarquee({ items = [], title = 'FEATURED IN' }: Pres
         }
         .press-item:hover .press-name-text {
           opacity: 1;
-          color: #D99458;
+          color: #C81E32;
         }
         .press-logo-img {
           height: 28px;

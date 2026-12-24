@@ -31,13 +31,13 @@ export default async function OrderDetailPage({ params }: Props) {
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #F2F9FF;
-            color: #1A1617;
+            background: #FFF5F6;
+            color: #2B1418;
             padding: 120px 24px;
           }
           .not-found-card {
             background: #FFFFFF;
-            border: 1px solid #DCECF9;
+            border: 1px solid #F6D0D6;
             box-shadow: 0 10px 30px rgba(26, 22, 23, 0.04);
             padding: 48px;
             text-align: center;
@@ -55,7 +55,7 @@ export default async function OrderDetailPage({ params }: Props) {
           .not-found-card h1 {
             font-size: 1.8rem;
             font-weight: 400;
-            color: #1A1617;
+            color: #2B1418;
             margin-bottom: 12px;
           }
           .not-found-card p {
@@ -65,7 +65,7 @@ export default async function OrderDetailPage({ params }: Props) {
           }
           .btn-gold {
             display: inline-block;
-            background: #1A1617;
+            background: #2B1418;
             color: #F4FAFF;
             padding: 12px 28px;
             font-size: 0.8rem;
@@ -308,8 +308,8 @@ export default async function OrderDetailPage({ params }: Props) {
       <style>{`
         .order-detail-page {
           min-height: 100vh;
-          background: #F2F9FF;
-          color: #1A1617;
+          background: #FFF5F6;
+          color: #2B1418;
           padding: 120px 24px 80px 24px;
         }
         .order-detail-wrapper {
@@ -324,7 +324,7 @@ export default async function OrderDetailPage({ params }: Props) {
           gap: 20px;
           margin-bottom: 32px;
           padding-bottom: 24px;
-          border-bottom: 1px solid #DCECF9;
+          border-bottom: 1px solid #F6D0D6;
         }
         .order-tag {
           font-size: 0.72rem;
@@ -338,7 +338,7 @@ export default async function OrderDetailPage({ params }: Props) {
         .order-page-header h1 {
           font-size: 2rem;
           font-weight: 400;
-          color: #1A1617;
+          color: #2B1418;
           margin: 0 0 6px 0;
           font-family: serif;
         }
@@ -375,13 +375,13 @@ export default async function OrderDetailPage({ params }: Props) {
           border-radius: 999px;
           background: #FFFFFF;
           color: #7A6E6A;
-          border: 1px solid #DCECF9;
+          border: 1px solid #F6D0D6;
         }
 
         /* Tracking Section Card */
         .tracking-section-card {
           background: #FFFFFF;
-          border: 1px solid #DCECF9;
+          border: 1px solid #F6D0D6;
           padding: 32px;
           border-radius: 6px;
           margin-bottom: 32px;
@@ -416,8 +416,8 @@ export default async function OrderDetailPage({ params }: Props) {
           font-family: monospace;
           font-size: 0.85rem;
           color: #4A403E;
-          background: #F2F9FF;
-          border: 1px solid #DCECF9;
+          background: #FFF5F6;
+          border: 1px solid #F6D0D6;
           padding: 4px 10px;
           border-radius: 4px;
         }
@@ -434,12 +434,12 @@ export default async function OrderDetailPage({ params }: Props) {
           left: 40px;
           right: 40px;
           height: 2px;
-          background: #DCECF9;
+          background: #F6D0D6;
           z-index: 1;
         }
         .stepper-line-fill {
           height: 100%;
-          background: #D99458;
+          background: #C81E32;
           transition: width 0.4s ease;
         }
         .stepper-nodes {
@@ -458,8 +458,8 @@ export default async function OrderDetailPage({ params }: Props) {
           width: 32px;
           height: 32px;
           border-radius: 50%;
-          background: #F2F9FF;
-          border: 2px solid #DCECF9;
+          background: #FFF5F6;
+          border: 2px solid #F6D0D6;
           color: #7A6E6A;
           display: flex;
           align-items: center;
@@ -469,13 +469,13 @@ export default async function OrderDetailPage({ params }: Props) {
           transition: all 0.3s;
         }
         .step-node.completed .node-circle {
-          border-color: #D99458;
-          background: #D99458;
+          border-color: #C81E32;
+          background: #C81E32;
           color: #F4FAFF;
         }
         .step-node.current .node-circle {
           box-shadow: 0 0 14px rgba(217, 148, 88, 0.4);
-          border-color: #D99458;
+          border-color: #C81E32;
         }
         .node-label {
           font-size: 0.75rem;
@@ -492,7 +492,7 @@ export default async function OrderDetailPage({ params }: Props) {
         .timeline-block {
           margin-top: 32px;
           padding-top: 24px;
-          border-top: 1px solid #DCECF9;
+          border-top: 1px solid #F6D0D6;
         }
         .timeline-title {
           font-size: 0.85rem;
@@ -515,7 +515,7 @@ export default async function OrderDetailPage({ params }: Props) {
           width: 8px;
           height: 8px;
           border-radius: 50%;
-          background: #D99458;
+          background: #C81E32;
           margin-top: 6px;
           flex-shrink: 0;
         }
@@ -550,7 +550,7 @@ export default async function OrderDetailPage({ params }: Props) {
           gap: 16px;
           margin-top: 28px;
           padding-top: 20px;
-          border-top: 1px solid #DCECF9;
+          border-top: 1px solid #F6D0D6;
         }
         .tracking-note {
           font-size: 0.82rem;
@@ -581,7 +581,7 @@ export default async function OrderDetailPage({ params }: Props) {
         }
         .grid-card {
           background: #FFFFFF;
-          border: 1px solid #DCECF9;
+          border: 1px solid #F6D0D6;
           padding: 28px;
           border-radius: 6px;
           box-shadow: 0 4px 16px rgba(26, 22, 23, 0.03);
@@ -589,11 +589,11 @@ export default async function OrderDetailPage({ params }: Props) {
         .grid-card h2 {
           font-size: 1.1rem;
           font-weight: 500;
-          color: #1A1617;
+          color: #2B1418;
           margin-top: 0;
           margin-bottom: 20px;
           padding-bottom: 12px;
-          border-bottom: 1px solid #DCECF9;
+          border-bottom: 1px solid #F6D0D6;
         }
         .items-list {
           display: flex;
@@ -611,11 +611,11 @@ export default async function OrderDetailPage({ params }: Props) {
           height: 54px;
           object-fit: cover;
           border-radius: 4px;
-          background: #F2F9FF;
-          border: 1px solid #DCECF9;
+          background: #FFF5F6;
+          border: 1px solid #F6D0D6;
         }
         .item-img.placeholder {
-          background: #F2F9FF;
+          background: #FFF5F6;
         }
         .item-info {
           flex: 1;
@@ -624,7 +624,7 @@ export default async function OrderDetailPage({ params }: Props) {
           margin: 0 0 4px 0;
           font-size: 0.9rem;
           font-weight: 500;
-          color: #1A1617;
+          color: #2B1418;
         }
         .item-size {
           font-size: 0.75rem;
@@ -639,11 +639,11 @@ export default async function OrderDetailPage({ params }: Props) {
         .item-total {
           font-size: 0.9rem;
           font-weight: 600;
-          color: #1A1617;
+          color: #2B1418;
         }
 
         .price-summary {
-          border-top: 1px solid #DCECF9;
+          border-top: 1px solid #F6D0D6;
           padding-top: 16px;
           display: flex;
           flex-direction: column;
@@ -663,14 +663,14 @@ export default async function OrderDetailPage({ params }: Props) {
           font-weight: 600;
         }
         .summary-row.grand-total {
-          border-top: 1px solid #DCECF9;
+          border-top: 1px solid #F6D0D6;
           padding-top: 12px;
           font-size: 1.05rem;
-          color: #1A1617;
+          color: #2B1418;
           font-weight: 700;
         }
         .summary-row.grand-total span:last-child {
-          color: #1A1617;
+          color: #2B1418;
         }
 
         .address-box, .contact-box, .support-box {
@@ -680,7 +680,7 @@ export default async function OrderDetailPage({ params }: Props) {
           color: #4A403E;
         }
         .recipient-name {
-          color: #1A1617;
+          color: #2B1418;
           font-weight: 600;
           margin-bottom: 4px;
         }
@@ -695,9 +695,9 @@ export default async function OrderDetailPage({ params }: Props) {
         .btn-contact {
           display: inline-block;
           margin-top: 10px;
-          background: #F2F9FF;
-          border: 1px solid #DCECF9;
-          color: #1A1617;
+          background: #FFF5F6;
+          border: 1px solid #F6D0D6;
+          color: #2B1418;
           padding: 8px 18px;
           font-size: 0.75rem;
           letter-spacing: 0.1em;
@@ -708,9 +708,9 @@ export default async function OrderDetailPage({ params }: Props) {
           transition: all 0.2s;
         }
         .btn-contact:hover {
-          background: #1A1617;
+          background: #2B1418;
           color: #F4FAFF;
-          border-color: #1A1617;
+          border-color: #2B1418;
         }
       `}</style>
     </div>

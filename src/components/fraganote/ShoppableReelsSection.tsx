@@ -181,7 +181,7 @@ export default function ShoppableReelsSection({
 
       <style jsx>{`
         .fraganote-reels-section {
-          background: #F2F9FF;
+          background: #FFF5F6;
           padding: 32px 0;
         }
         .container {
@@ -194,7 +194,7 @@ export default function ShoppableReelsSection({
           font-family: var(--font-sans, system-ui);
           font-size: 1.85rem;
           font-weight: 900;
-          color: #1A1617;
+          color: #2B1418;
           text-align: center;
           letter-spacing: -0.02em;
           text-transform: uppercase;
@@ -219,8 +219,8 @@ export default function ShoppableReelsSection({
           border-radius: 50%;
           background: #FFFFFF;
           box-shadow: 0 4px 14px rgba(26, 22, 23, 0.12);
-          color: #1A1617;
-          border: 1px solid #DCECF9;
+          color: #2B1418;
+          border: 1px solid #F6D0D6;
           font-size: 1.8rem;
           line-height: 1;
           display: flex;
@@ -231,7 +231,7 @@ export default function ShoppableReelsSection({
           transition: all 0.2s ease;
         }
         .carousel-arrow:hover {
-          background: #1A1617;
+          background: #2B1418;
           color: #F4FAFF;
         }
         .carousel-arrow.prev {
@@ -280,7 +280,7 @@ export default function ShoppableReelsSection({
           aspect-ratio: 9 / 15;
           border-radius: 18px;
           overflow: hidden;
-          background: #1A1617;
+          background: #2B1418;
           cursor: pointer;
           box-shadow: 0 8px 24px rgba(26, 22, 23, 0.08);
         }
@@ -311,7 +311,7 @@ export default function ShoppableReelsSection({
           font-family: var(--font-sans, system-ui);
           font-size: 0.88rem;
           font-weight: 800;
-          color: #1A1617;
+          color: #2B1418;
           margin: 0 0 4px 0;
           white-space: nowrap;
           overflow: hidden;
@@ -326,7 +326,7 @@ export default function ShoppableReelsSection({
         .reel-prod-price {
           font-size: 0.95rem;
           font-weight: 800;
-          color: #1A1617;
+          color: #2B1418;
         }
         .reel-prod-mrp {
           font-size: 0.78rem;
@@ -340,7 +340,7 @@ export default function ShoppableReelsSection({
         }
         .reel-add-cart-btn {
           width: 100%;
-          background: #1A1617;
+          background: #2B1418;
           color: #F4FAFF;
           border: none;
           padding: 9px 12px;

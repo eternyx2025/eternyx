@@ -181,8 +181,8 @@ export default function TermsPage() {
       <style>{`
         .terms-page-container {
           min-height: 100vh;
-          background: #F2F9FF;
-          color: #1A1617;
+          background: #FFF5F6;
+          color: #2B1418;
           padding: 140px 24px 80px 24px;
           display: flex;
           flex-direction: column;
@@ -209,7 +209,7 @@ export default function TermsPage() {
           font-size: clamp(2.2rem, 4.5vw, 3.4rem);
           font-weight: 400;
           letter-spacing: 0.04em;
-          color: #1A1617;
+          color: #2B1418;
           line-height: 1.15;
           margin-bottom: 18px;
         }
@@ -235,7 +235,7 @@ export default function TermsPage() {
           letter-spacing: 0.08em;
           text-transform: uppercase;
           color: #7A6E6A;
-          border: 1px solid #DCECF9;
+          border: 1px solid #F6D0D6;
           border-radius: 20px;
           padding: 6px 14px;
           transition: all 0.2s ease;
@@ -245,9 +245,9 @@ export default function TermsPage() {
         }
 
         .pill-link:hover {
-          color: #1A1617;
-          border-color: #D99458;
-          background: #F2F9FF;
+          color: #2B1418;
+          border-color: #C81E32;
+          background: #FFF5F6;
         }
 
         .terms-content-section {
@@ -257,7 +257,7 @@ export default function TermsPage() {
 
         .terms-card {
           background: #FFFFFF;
-          border: 1px solid #DCECF9;
+          border: 1px solid #F6D0D6;
           border-radius: 12px;
           padding: 48px 40px;
           box-shadow: 0 4px 20px rgba(26, 22, 23, 0.03);
@@ -297,7 +297,7 @@ export default function TermsPage() {
           font-family: var(--font-cormorant, 'Cormorant Garamond', Georgia, serif);
           font-size: 1.45rem;
           font-weight: 400;
-          color: #1A1617;
+          color: #2B1418;
           letter-spacing: 0.03em;
           margin: 0;
         }
@@ -315,13 +315,13 @@ export default function TermsPage() {
         }
 
         .terms-section-block strong {
-          color: #1A1617;
+          color: #2B1418;
           font-weight: 600;
         }
 
         .address-box {
-          background: #F2F9FF;
-          border-left: 3px solid #D99458;
+          background: #FFF5F6;
+          border-left: 3px solid #C81E32;
           padding: 16px 20px;
           border-radius: 0 6px 6px 0;
           margin-top: 14px;
@@ -347,12 +347,12 @@ export default function TermsPage() {
         }
 
         .terms-link:hover {
-          color: #1A1617;
+          color: #2B1418;
         }
 
         .terms-divider {
           height: 1px;
-          background: #DCECF9;
+          background: #F6D0D6;
           margin: 32px 0;
         }
 
@@ -361,7 +361,7 @@ export default function TermsPage() {
           gap: 16px;
           margin-top: 40px;
           padding-top: 24px;
-          border-top: 1px solid #DCECF9;
+          border-top: 1px solid #F6D0D6;
           flex-wrap: wrap;
         }
 
@@ -378,9 +378,9 @@ export default function TermsPage() {
         }
 
         .terms-action-btn.primary {
-          background: #1A1617;
+          background: #2B1418;
           color: #F4FAFF;
-          border: 1px solid #1A1617;
+          border: 1px solid #2B1418;
         }
 
         .terms-action-btn.primary:hover {
@@ -389,14 +389,14 @@ export default function TermsPage() {
         }
 
         .terms-action-btn.secondary {
-          background: #F2F9FF;
-          color: #1A1617;
-          border: 1px solid #DCECF9;
+          background: #FFF5F6;
+          color: #2B1418;
+          border: 1px solid #F6D0D6;
         }
 
         .terms-action-btn.secondary:hover {
-          color: #1A1617;
-          border-color: #D99458;
+          color: #2B1418;
+          border-color: #C81E32;
           background: #FFFFFF;
         }
       `}</style>

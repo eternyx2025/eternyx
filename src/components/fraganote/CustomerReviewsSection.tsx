@@ -110,7 +110,7 @@ export default function CustomerReviewsSection({
 
       <style jsx>{`
         .fraganote-reviews-section {
-          background: #F2F9FF;
+          background: #FFF5F6;
           padding: 24px 0 56px 0;
         }
         .container {
@@ -122,7 +122,7 @@ export default function CustomerReviewsSection({
           font-family: var(--font-sans, system-ui);
           font-size: 1.85rem;
           font-weight: 900;
-          color: #1A1617;
+          color: #2B1418;
           text-align: center;
           letter-spacing: -0.02em;
           text-transform: uppercase;
@@ -145,7 +145,7 @@ export default function CustomerReviewsSection({
           }
         }
         .review-card {
-          border: 1px solid #DCECF9;
+          border: 1px solid #F6D0D6;
           border-radius: 20px;
           padding: 24px;
           display: flex;
@@ -164,7 +164,7 @@ export default function CustomerReviewsSection({
           height: 130px;
           border-radius: 14px;
           overflow: hidden;
-          background: #F2F9FF;
+          background: #FFF5F6;
           flex-shrink: 0;
         }
         .review-prod-img {
@@ -181,7 +181,7 @@ export default function CustomerReviewsSection({
           font-family: var(--font-sans, system-ui);
           font-size: 0.95rem;
           font-weight: 800;
-          color: #1A1617;
+          color: #2B1418;
           text-transform: uppercase;
           margin: 0 0 8px 0;
           letter-spacing: 0.02em;
@@ -193,7 +193,7 @@ export default function CustomerReviewsSection({
           margin-bottom: 8px;
         }
         .stars {
-          color: #D99458;
+          color: #C81E32;
           font-size: 0.85rem;
           letter-spacing: 2px;
         }
@@ -207,7 +207,7 @@ export default function CustomerReviewsSection({
           font-family: var(--font-sans, system-ui);
           font-size: 0.9rem;
           font-weight: 800;
-          color: #1A1617;
+          color: #2B1418;
           margin: 0 0 8px 0;
         }
         .review-comment {
@@ -227,7 +227,7 @@ export default function CustomerReviewsSection({
           font-family: var(--font-sans, system-ui);
           font-size: 0.82rem;
           font-weight: 800;
-          color: #1A1617;
+          color: #2B1418;
         }
       `}</style>
     </section>

@@ -80,10 +80,10 @@ export default function RetailPartnersSection({
 
       <style jsx>{`
         .fraganote-retail-section {
-          background: #F2F9FF;
+          background: #FFF5F6;
           padding: 36px 0 28px 0;
-          border-top: 1px solid #DCECF9;
-          border-bottom: 1px solid #DCECF9;
+          border-top: 1px solid #F6D0D6;
+          border-bottom: 1px solid #F6D0D6;
           overflow: hidden;
         }
         .container {
@@ -96,7 +96,7 @@ export default function RetailPartnersSection({
           font-family: var(--font-sans, system-ui);
           font-size: 0.95rem;
           font-weight: 800;
-          color: #1A1617;
+          color: #2B1418;
           letter-spacing: 0.15em;
           text-transform: uppercase;
           margin: 0 0 24px 0;
@@ -149,11 +149,11 @@ export default function RetailPartnersSection({
           font-size: 1.35rem;
           font-weight: 800;
           letter-spacing: -0.02em;
-          color: #1A1617;
+          color: #2B1418;
           transition: color 0.2s ease;
         }
         .retail-logo-item:hover .partner-name-text {
-          color: #D99458;
+          color: #C81E32;
         }
         .partner-logo-img {
           height: 26px;

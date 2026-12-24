@@ -97,8 +97,10 @@ export default function BuildBundleSection({
 
       <style jsx>{`
         .fraganote-bundle-section {
-          background: #F2F9FF;
-          padding: 28px 0;
+          background: linear-gradient(180deg, #FFF5F6 0%, #FCE8EC 50%, #FFF5F6 100%);
+          padding: 32px 0;
+          border-top: 1px solid #F6D0D6;
+          border-bottom: 1px solid #F6D0D6;
         }
         .container {
           max-width: 1240px;
@@ -109,7 +111,7 @@ export default function BuildBundleSection({
           font-family: var(--font-sans, system-ui);
           font-size: 1.85rem;
           font-weight: 900;
-          color: #1A1617;
+          color: #2B1418;
           text-align: center;
           letter-spacing: -0.02em;
           text-transform: uppercase;
@@ -121,9 +123,9 @@ export default function BuildBundleSection({
           width: 100%;
           border-radius: 26px;
           overflow: hidden;
-          background: #141112;
-          border: 1px solid rgba(217, 148, 88, 0.28);
-          box-shadow: 0 20px 46px rgba(26, 22, 23, 0.14);
+          background: #7F1D1D;
+          border: 2px solid rgba(212, 175, 55, 0.6);
+          box-shadow: 0 20px 46px rgba(14, 38, 28, 0.24);
           cursor: pointer;
           transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
         }
@@ -184,8 +186,8 @@ export default function BuildBundleSection({
           width: 7px;
           height: 7px;
           border-radius: 50%;
-          background: #D99458;
-          box-shadow: 0 0 8px #D99458;
+          background: #C81E32;
+          box-shadow: 0 0 8px #C81E32;
         }
         .bundle-heading {
           font-family: var(--font-sans, system-ui);
@@ -198,7 +200,7 @@ export default function BuildBundleSection({
           margin: 0 0 10px 0;
         }
         .bundle-discount-badge {
-          color: #D99458;
+          color: #C81E32;
           font-size: 0.95rem;
           font-weight: 800;
           letter-spacing: 0.08em;
@@ -206,8 +208,8 @@ export default function BuildBundleSection({
           margin: 0 0 24px 0;
         }
         .bundle-cta-btn {
-          background: #D99458;
-          color: #141112;
+          background: #C81E32;
+          color: #FFFFFF;
           border: none;
           padding: 13px 28px;
           border-radius: 9999px;
@@ -221,7 +223,7 @@ export default function BuildBundleSection({
           transition: background 0.2s ease, transform 0.15s ease;
         }
         .bundle-cta-btn:hover {
-          background: #F2F9FF;
+          background: #FFF5F6;
           transform: scale(1.03);
         }
         @media (max-width: 768px) {

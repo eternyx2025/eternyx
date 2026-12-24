@@ -284,7 +284,7 @@ export default function FraganoteProductCard({
         }
         .fraganote-card {
           background: #FFFFFF;
-          border: 1px solid #DCECF9;
+          border: 1px solid #F6D0D6;
           border-radius: 16px;
           overflow: hidden;
           display: flex;
@@ -303,7 +303,7 @@ export default function FraganoteProductCard({
         .fraganote-card:hover {
           transform: translateY(-4px);
           box-shadow: 0 12px 28px rgba(26, 22, 23, 0.08);
-          border-color: #D99458;
+          border-color: #C81E32;
         }
         .fraganote-card.gifting-card:hover {
           transform: translateY(-6px);
@@ -314,7 +314,7 @@ export default function FraganoteProductCard({
           position: relative;
           width: 100%;
           padding-top: 100%; /* 1:1 Aspect Ratio */
-          background: #F2F9FF;
+          background: #FFF5F6;
           overflow: hidden;
         }
         .gifting-card .card-media-wrapper {
@@ -371,7 +371,7 @@ export default function FraganoteProductCard({
           width: 7px;
           height: 7px;
           border-radius: 50%;
-          background: linear-gradient(135deg, #D99458, #E288AA);
+          background: linear-gradient(135deg, #C81E32, #E288AA);
           flex-shrink: 0;
         }
         .genz-scent-notes {
@@ -401,7 +401,7 @@ export default function FraganoteProductCard({
           font-weight: 800;
           color: #141112;
           background: #F5FAFF;
-          border: 1px solid #DCECF9;
+          border: 1px solid #F6D0D6;
           padding: 2px 8px;
           border-radius: 9999px;
           flex-shrink: 0;
@@ -434,8 +434,8 @@ export default function FraganoteProductCard({
           box-shadow: 0 6px 16px rgba(20, 17, 18, 0.14);
         }
         .gifting-card .card-cta-btn:hover {
-          background: #D99458;
-          color: #141112;
+          background: #C81E32;
+          color: #FFFFFF;
           transform: translateY(-1px) scale(1.02);
         }
         @media (max-width: 768px) {
@@ -469,7 +469,7 @@ export default function FraganoteProductCard({
           border-radius: 9999px;
         }
         .card-gender-badge {
-          background: #1A1617;
+          background: #2B1418;
           color: #F4FAFF;
           font-size: 0.62rem;
           font-weight: 700;
@@ -509,7 +509,7 @@ export default function FraganoteProductCard({
           font-family: var(--font-sans, system-ui);
           font-size: 0.92rem;
           font-weight: 800;
-          color: #1A1617;
+          color: #2B1418;
           text-transform: uppercase;
           letter-spacing: 0.04em;
           margin: 0 0 8px 0;
@@ -527,10 +527,10 @@ export default function FraganoteProductCard({
         }
         .rating-star {
           font-weight: 700;
-          color: #D99458;
+          color: #C81E32;
         }
         .rating-divider {
-          color: #DCECF9;
+          color: #F6D0D6;
         }
         .verified-check {
           display: inline-flex;
@@ -546,13 +546,13 @@ export default function FraganoteProductCard({
           margin-bottom: 12px;
         }
         .note-pill {
-          background: #F2F9FF;
-          color: #1A1617;
+          background: #FFF5F6;
+          color: #2B1418;
           font-size: 0.65rem;
           font-weight: 600;
           padding: 3px 8px;
           border-radius: 9999px;
-          border: 1px solid #DCECF9;
+          border: 1px solid #F6D0D6;
         }
         .card-price-row {
           display: flex;
@@ -581,7 +581,7 @@ export default function FraganoteProductCard({
         .current-price {
           font-size: 1.05rem;
           font-weight: 800;
-          color: #1A1617;
+          color: #2B1418;
         }
         .original-price {
           font-size: 0.8rem;
@@ -599,7 +599,7 @@ export default function FraganoteProductCard({
         }
         .card-cta-btn {
           width: 100%;
-          background: #1A1617;
+          background: #2B1418;
           color: #F4FAFF;
           border: none;
           padding: 10px 16px;
@@ -616,9 +616,9 @@ export default function FraganoteProductCard({
           transform: scale(1.02);
         }
         .card-cta-btn.out-of-stock {
-          background: #F2F9FF;
+          background: #FFF5F6;
           color: #7A6E6A;
-          border: 1px solid #DCECF9;
+          border: 1px solid #F6D0D6;
         }
       `}</style>
     </div>

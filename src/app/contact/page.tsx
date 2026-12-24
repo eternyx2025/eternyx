@@ -181,12 +181,12 @@ export default function ContactPage() {
       <style jsx>{`
         .contact-container {
           min-height: 100vh;
-          background-color: #F2F9FF;
+          background-color: #FFF5F6;
           padding: 140px 50px 80px 50px;
           display: flex;
           flex-direction: column;
           align-items: center;
-          color: #1A1617;
+          color: #2B1418;
         }
 
         .contact-hero {
@@ -207,7 +207,7 @@ export default function ContactPage() {
         .contact-title {
           font-family: var(--font-serif);
           font-size: 2.75rem;
-          color: #1A1617;
+          color: #2B1418;
           font-weight: 400;
           letter-spacing: 0.05em;
           margin-bottom: 16px;
@@ -241,7 +241,7 @@ export default function ContactPage() {
 
         .glass-card {
           background: #FFFFFF;
-          border: 1px solid #DCECF9;
+          border: 1px solid #F6D0D6;
           border-radius: 6px;
           box-shadow: 0 4px 16px rgba(26, 22, 23, 0.03);
         }
@@ -253,7 +253,7 @@ export default function ContactPage() {
         .contact-card h2 {
           font-family: var(--font-serif);
           font-size: 1.5rem;
-          color: #1A1617;
+          color: #2B1418;
           margin-bottom: 8px;
           font-weight: 400;
         }
@@ -288,9 +288,9 @@ export default function ContactPage() {
         .form-group select,
         .form-group textarea {
           background: #FFFFFF;
-          border: 1.5px solid #DCECF9;
+          border: 1.5px solid #F6D0D6;
           padding: 11px 14px;
-          color: #1A1617;
+          color: #2B1418;
           font-size: 0.88rem;
           font-family: inherit;
           border-radius: 4px;
@@ -299,20 +299,20 @@ export default function ContactPage() {
 
         .form-group select option {
           background: #FFFFFF;
-          color: #1A1617;
+          color: #2B1418;
         }
 
         .form-group input:focus,
         .form-group select:focus,
         .form-group textarea:focus {
           outline: none;
-          border-color: #D99458;
+          border-color: #C81E32;
           background: #FFFFFF;
         }
 
         .submit-btn {
           margin-top: 10px;
-          background: #1A1617;
+          background: #2B1418;
           color: #F4FAFF;
           border: none;
           padding: 13px;
@@ -352,7 +352,7 @@ export default function ContactPage() {
         .success-state h3 {
           font-family: var(--font-serif);
           font-size: 1.35rem;
-          color: #1A1617;
+          color: #2B1418;
           margin-bottom: 10px;
           font-weight: 400;
         }
@@ -365,9 +365,9 @@ export default function ContactPage() {
         }
 
         .reset-btn {
-          background: #F2F9FF;
-          border: 1px solid #DCECF9;
-          color: #1A1617;
+          background: #FFF5F6;
+          border: 1px solid #F6D0D6;
+          color: #2B1418;
           padding: 10px 20px;
           font-size: 0.78rem;
           text-transform: uppercase;
@@ -379,14 +379,14 @@ export default function ContactPage() {
         }
 
         .reset-btn:hover {
-          border-color: #D99458;
+          border-color: #C81E32;
           background: #FFFFFF;
         }
 
         .boutiques-title {
           font-family: var(--font-serif);
           font-size: 1.5rem;
-          color: #1A1617;
+          color: #2B1418;
           margin-bottom: 8px;
           font-weight: 400;
         }
@@ -409,7 +409,7 @@ export default function ContactPage() {
         }
 
         .boutique-card:hover {
-          border-color: #D99458;
+          border-color: #C81E32;
           box-shadow: 0 6px 20px rgba(217, 148, 88, 0.08);
         }
 
@@ -426,7 +426,7 @@ export default function ContactPage() {
         .boutique-name {
           font-family: var(--font-serif);
           font-size: 1.15rem;
-          color: #1A1617;
+          color: #2B1418;
           font-weight: 500;
           margin-bottom: 16px;
         }
@@ -435,7 +435,7 @@ export default function ContactPage() {
           display: flex;
           flex-direction: column;
           gap: 12px;
-          border-top: 1px solid #DCECF9;
+          border-top: 1px solid #F6D0D6;
           padding-top: 16px;
         }
 

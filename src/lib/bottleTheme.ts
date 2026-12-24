@@ -5,14 +5,14 @@ export interface BottleTheme {
 }
 
 const BOTTLE_THEME_MAP: Record<string, { bg: string; text?: string }> = {
-  'AFTER MEET': { bg: '#1E120E', text: '#F8F3EE' },     // Rich espresso-mahogany bottle
+  'AFTER MEET': { bg: '#F9EFEA', text: '#2B1813' },     // Soft espresso-blush light theme
   'SOVARE': { bg: '#FBF0E4', text: '#1F140E' },         // Warm cognac amber bottle
   'AZURA': { bg: '#E3F5FC', text: '#0F2938' },          // Fresh ocean turquoise bottle
   'CANDY': { bg: '#E9EEFF', text: '#141B36' },          // Royal cobalt blue bottle
-  'MEMORABLE': { bg: '#151417', text: '#F4FAFF' },      // Matte jet-black & gold bottle
+  'MEMORABLE': { bg: '#F6F2F3', text: '#1F1618' },      // Soft pearl-champagne light theme
   'CHERRY BLOW': { bg: '#FBEBF0', text: '#2D0F18' },    // Cherry rose luxe bottle
-  'DARK THINKER': { bg: '#131D19', text: '#EEF7F3' },   // Deep forest noir bottle
-  'DARK REVENGE': { bg: '#1F1216', text: '#FAF2F4' },   // Midnight burgundy-noir bottle
+  'DARK THINKER': { bg: '#EEF5F2', text: '#172620' },   // Soft misty sage-white light theme
+  'DARK REVENGE': { bg: '#FBF0F3', text: '#2B141B' },   // Soft velvet rose-white light theme
   'DREAM DROP LET': { bg: '#EAF3FB', text: '#132333' }, // Cool silver-sky bottle
   'MY STORA': { bg: '#F3F6EA', text: '#1C2412' },       // Crisp citrus-sage bottle
 };
@@ -51,7 +51,7 @@ export function resolveProductTheme(
   const key = String(productName || '').toUpperCase().trim();
   const preset = BOTTLE_THEME_MAP[key];
 
-  const bg = (customBg && customBg.trim()) || preset?.bg || '#F2F9FF';
+  const bg = (customBg && customBg.trim()) || preset?.bg || '#FFF5F6';
   const darkBg = isDarkHex(bg);
 
   let text: string;
@@ -71,12 +71,12 @@ export function resolveProductTheme(
 }
 
 export const ADMIN_BOTTLE_PRESETS = [
-  { label: 'Light Sky (Default)', bg: '#F2F9FF', text: '#1A1617' },
-  { label: 'Mahogany Noir', bg: '#1E120E', text: '#F8F3EE' },
+  { label: 'Snow Rose (Default)', bg: '#FFF5F6', text: '#2B1418' },
+  { label: 'Espresso Blush', bg: '#F9EFEA', text: '#2B1813' },
   { label: 'Cognac Amber', bg: '#FBF0E4', text: '#1F140E' },
   { label: 'Ocean Azura', bg: '#E3F5FC', text: '#0F2938' },
-  { label: 'Obsidian Gold', bg: '#151417', text: '#F4FAFF' },
+  { label: 'Pearl Champagne', bg: '#F6F2F3', text: '#1F1618' },
   { label: 'Cherry Blush', bg: '#FBEBF0', text: '#2D0F18' },
   { label: 'Cobalt Ice', bg: '#E9EEFF', text: '#141B36' },
-  { label: 'Forest Noir', bg: '#131D19', text: '#EEF7F3' },
+  { label: 'Misty Sage', bg: '#EEF5F2', text: '#172620' },
 ];

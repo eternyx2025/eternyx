@@ -116,7 +116,7 @@ export default function ShopTheMomentSection({
 
       <style jsx>{`
         .fraganote-shop-moment {
-          background: #F2F9FF;
+          background: #FFF5F6;
           padding: 40px 0 24px 0;
         }
         .container {
@@ -128,7 +128,7 @@ export default function ShopTheMomentSection({
           font-family: var(--font-sans, system-ui);
           font-size: 1.85rem;
           font-weight: 900;
-          color: #1A1617;
+          color: #2B1418;
           text-align: center;
           letter-spacing: -0.02em;
           text-transform: uppercase;
@@ -144,8 +144,8 @@ export default function ShopTheMomentSection({
         }
         .moment-tab {
           background: #FFFFFF;
-          color: #1A1617;
-          border: 1px solid #DCECF9;
+          color: #2B1418;
+          border: 1px solid #F6D0D6;
           border-radius: 9999px;
           padding: 9px 22px;
           font-family: var(--font-sans, system-ui);
@@ -157,13 +157,13 @@ export default function ShopTheMomentSection({
           transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .moment-tab:hover {
-          border-color: #D99458;
-          color: #D99458;
+          border-color: #C81E32;
+          color: #C81E32;
         }
         .moment-tab.active {
-          background: #1A1617;
+          background: #2B1418;
           color: #F4FAFF;
-          border-color: #1A1617;
+          border-color: #2B1418;
         }
         .products-grid {
           display: grid;
@@ -200,7 +200,7 @@ export default function ShopTheMomentSection({
           transition: color 0.2s ease;
         }
         .view-all-link:hover {
-          color: #D99458;
+          color: #C81E32;
         }
       `}</style>
     </section>

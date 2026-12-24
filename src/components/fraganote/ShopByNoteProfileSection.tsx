@@ -87,7 +87,7 @@ export default function ShopByNoteProfileSection({
 
       <style jsx>{`
         .fraganote-note-section {
-          background: #F2F9FF;
+          background: #FFF5F6;
           padding: 60px 0;
         }
         .container {
@@ -99,7 +99,7 @@ export default function ShopByNoteProfileSection({
           font-family: var(--font-sans, system-ui);
           font-size: 1.85rem;
           font-weight: 900;
-          color: #1A1617;
+          color: #2B1418;
           text-align: center;
           letter-spacing: -0.02em;
           text-transform: uppercase;
@@ -142,12 +142,12 @@ export default function ShopByNoteProfileSection({
           height: 72px;
           border-radius: 16px;
           overflow: hidden;
-          background: #F2F9FF;
-          border: 2px solid #DCECF9;
+          background: #FFF5F6;
+          border: 2px solid #F6D0D6;
           transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
         .note-avatar-item.active .avatar-img-frame {
-          border-color: #D99458;
+          border-color: #C81E32;
           box-shadow: 0 0 0 3px rgba(217, 148, 88, 0.25);
         }
         .avatar-img {
@@ -163,7 +163,7 @@ export default function ShopByNoteProfileSection({
           letter-spacing: 0.02em;
         }
         .note-avatar-item.active .avatar-label {
-          color: #1A1617;
+          color: #2B1418;
           font-weight: 900;
         }
         .products-grid {

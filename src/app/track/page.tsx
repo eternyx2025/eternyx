@@ -193,14 +193,14 @@ function TrackContent() {
           align-items: center;
           justify-content: center;
           padding: 130px 20px 80px 20px;
-          background: #F2F9FF;
-          color: #1A1617;
+          background: #FFF5F6;
+          color: #2B1418;
           font-family: var(--font-sans);
         }
 
         .track-card {
           background: #FFFFFF;
-          border: 1px solid #DCECF9;
+          border: 1px solid #F6D0D6;
           border-radius: 16px;
           padding: 48px;
           width: 100%;
@@ -217,7 +217,7 @@ function TrackContent() {
           font-size: 0.68rem;
           text-transform: uppercase;
           letter-spacing: 0.25em;
-          color: #D99458;
+          color: #C81E32;
           margin-bottom: 10px;
           font-weight: 700;
         }
@@ -225,7 +225,7 @@ function TrackContent() {
           font-family: var(--font-serif);
           font-size: 2.1rem;
           font-weight: 500;
-          color: #1A1617;
+          color: #2B1418;
           letter-spacing: -0.01em;
           margin: 0 0 12px 0;
         }
@@ -247,14 +247,14 @@ function TrackContent() {
           display: flex;
           align-items: center;
           gap: 10px;
-          background: #F2F9FF;
-          border: 1px solid #DCECF9;
+          background: #FFF5F6;
+          border: 1px solid #F6D0D6;
           border-radius: 8px;
           padding: 12px 16px;
           transition: border-color 0.2s;
         }
         .input-wrap:focus-within {
-          border-color: #D99458;
+          border-color: #C81E32;
           box-shadow: 0 0 0 2px rgba(217, 148, 88, 0.15);
         }
         .input-wrap svg {
@@ -263,16 +263,16 @@ function TrackContent() {
         .input-wrap input {
           background: none;
           border: none;
-          color: #1A1617;
+          color: #2B1418;
           font-size: 0.92rem;
           outline: none;
           width: 100%;
           font-weight: 500;
         }
         .track-btn {
-          background: #1A1617;
+          background: #2B1418;
           color: #F4FAFF;
-          border: 1px solid #1A1617;
+          border: 1px solid #2B1418;
           padding: 0 24px;
           font-size: 0.82rem;
           font-weight: 700;
@@ -284,9 +284,9 @@ function TrackContent() {
           white-space: nowrap;
         }
         .track-btn:hover:not(:disabled) {
-          background: #D99458;
-          border-color: #D99458;
-          color: #1A1617;
+          background: #C81E32;
+          border-color: #C81E32;
+          color: #FFFFFF;
         }
         .track-btn:disabled {
           opacity: 0.4;
@@ -307,13 +307,13 @@ function TrackContent() {
         /* Results */
         .track-result-section {
           animation: fadeIn 0.3s ease;
-          border-top: 1px solid #DCECF9;
+          border-top: 1px solid #F6D0D6;
           padding-top: 28px;
         }
 
         .status-banner {
-          background: #F2F9FF;
-          border: 1px solid #DCECF9;
+          background: #FFF5F6;
+          border: 1px solid #F6D0D6;
           border-radius: 10px;
           padding: 20px 24px;
           display: flex;
@@ -360,19 +360,19 @@ function TrackContent() {
         }
         .meta-val {
           font-size: 0.9rem;
-          color: #1A1617;
+          color: #2B1418;
           font-weight: 600;
         }
         .font-mono {
           font-family: monospace;
-          color: #D99458;
+          color: #C81E32;
         }
 
         .order-summary-chip {
           display: flex;
           gap: 20px;
           background: #FFFFFF;
-          border: 1px solid #DCECF9;
+          border: 1px solid #F6D0D6;
           border-radius: 8px;
           padding: 12px 20px;
           margin-bottom: 28px;
@@ -392,7 +392,7 @@ function TrackContent() {
         }
         .chip-val {
           font-size: 0.85rem;
-          color: #1A1617;
+          color: #2B1418;
           font-weight: 600;
         }
 
@@ -400,7 +400,7 @@ function TrackContent() {
         .timeline-container h3 {
           font-size: 0.95rem;
           font-weight: 600;
-          color: #1A1617;
+          color: #2B1418;
           letter-spacing: 0.06em;
           text-transform: uppercase;
           margin: 0 0 24px 0;
@@ -428,7 +428,7 @@ function TrackContent() {
           width: 18px;
           height: 18px;
           border-radius: 50%;
-          border: 2px solid #DCECF9;
+          border: 2px solid #F6D0D6;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -436,22 +436,22 @@ function TrackContent() {
           z-index: 2;
         }
         .timeline-step.current .outer-circle {
-          border-color: #D99458;
+          border-color: #C81E32;
           background: rgba(217, 148, 88, 0.15);
         }
         .inner-dot {
           width: 6px;
           height: 6px;
           border-radius: 50%;
-          background: #DCECF9;
+          background: #F6D0D6;
         }
         .timeline-step.current .inner-dot {
-          background: #D99458;
+          background: #C81E32;
         }
         .step-line {
           width: 2px;
           flex: 1;
-          background: #DCECF9;
+          background: #F6D0D6;
           margin: 4px 0;
           min-height: 44px;
         }
@@ -461,13 +461,13 @@ function TrackContent() {
         }
         .step-desc {
           font-size: 0.9rem;
-          color: #1A1617;
+          color: #2B1418;
           margin: 0 0 4px 0;
           line-height: 1.4;
           font-weight: 500;
         }
         .timeline-step.current .step-desc {
-          color: #D99458;
+          color: #C81E32;
           font-weight: 600;
         }
         .step-meta {
@@ -480,8 +480,8 @@ function TrackContent() {
           text-align: center;
           color: #7A6E6A;
           font-size: 0.85rem;
-          background: #F2F9FF;
-          border: 1px solid #DCECF9;
+          background: #FFF5F6;
+          border: 1px solid #F6D0D6;
           border-radius: 8px;
         }
 
@@ -497,7 +497,7 @@ function TrackContent() {
           transition: color 0.2s;
         }
         .back-link:hover {
-          color: #D99458;
+          color: #C81E32;
         }
 
         @keyframes pulse {

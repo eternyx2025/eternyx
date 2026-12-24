@@ -7,6 +7,7 @@ import { CustomerAuthProvider } from "@/context/CustomerAuthContext";
 import AuthModal from "@/components/AuthModal";
 import CartDrawer from "@/components/CartDrawer";
 import FloatingCart from "@/components/FloatingCart";
+import ChristmasThemeLayer from "@/components/ChristmasThemeLayer";
 import StyledJsxRegistry from "./registry";
 import Script from "next/script";
 import StorefrontFooterWrapper from "@/components/StorefrontFooterWrapper";
@@ -106,6 +107,7 @@ export default function RootLayout({
         <StyledJsxRegistry>
           <CustomerAuthProvider>
             <CartProvider>
+              <ChristmasThemeLayer />
               <Navbar />
               <CartDrawer />
               <FloatingCart />

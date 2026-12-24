@@ -53,7 +53,7 @@ export default function AnnouncementBar({ announcements = [] }: AnnouncementBarP
 
       <style jsx>{`
         .fraganote-announcement-bar {
-          background: #1A1617;
+          background: #2B1418;
           color: #F4FAFF;
           height: 38px;
           display: flex;
@@ -91,7 +91,7 @@ export default function AnnouncementBar({ announcements = [] }: AnnouncementBarP
           padding: 0 28px;
         }
         .marquee-sparkle {
-          color: #D99458;
+          color: #C81E32;
           font-size: 0.8rem;
         }
         .marquee-text {
@@ -99,7 +99,7 @@ export default function AnnouncementBar({ announcements = [] }: AnnouncementBarP
         }
         .coupon-pill {
           background: rgba(217, 148, 88, 0.15);
-          color: #D99458;
+          color: #C81E32;
           border: 1px solid rgba(217, 148, 88, 0.35);
           border-radius: 9999px;
           padding: 2px 8px;
@@ -112,8 +112,8 @@ export default function AnnouncementBar({ announcements = [] }: AnnouncementBarP
           transition: all 0.2s ease;
         }
         .coupon-pill:hover {
-          background: #D99458;
-          color: #1A1617;
+          background: #C81E32;
+          color: #FFFFFF;
         }
         .code-action {
           font-size: 0.58rem;

@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { useCart } from '@/context/CartContext';
 import { useCustomerAuth } from '@/context/CustomerAuthContext';
 import { DEFAULT_CATEGORIES } from '@/lib/types';
+import SantaSleigh from './SantaSleigh';
 
 interface NavAnnouncement {
   text: string;
@@ -150,6 +151,7 @@ export default function Navbar() {
         </div>
 
         <nav className="navbar">
+          <SantaSleigh variant="header" />
           {/* Hamburger Icon on Mobile/Tablet */}
           <button
             className="nav-hamburger"
@@ -193,8 +195,21 @@ export default function Navbar() {
             <Link href="/track" className="nav-link">Track My Order</Link>
           </div>
 
-          <Link href="/" className="nav-logo" onClick={close}>
-            ETERNYX
+          <Link href="/" className="nav-logo nav-logo-xmas" onClick={close}>
+            <span className="nav-santa-cap" aria-hidden="true">
+              <svg width="26" height="22" viewBox="0 0 28 24" fill="none">
+                <path
+                  d="M4 17 C6 6 16 2 24 8 C22 8 20 9 19 11 C15 11 10 13 4 17 Z"
+                  fill="#C81E32"
+                  stroke="#9B1C2E"
+                  strokeWidth="0.6"
+                />
+                <rect x="2.5" y="15.5" width="18" height="4.8" rx="2.4" fill="#FFFFFF" stroke="#F6D0D6" strokeWidth="0.8" />
+                <circle cx="24.5" cy="9" r="3" fill="#FFFFFF" stroke="#F6D0D6" strokeWidth="0.8" />
+              </svg>
+            </span>
+            <span className="nav-logo-text">ETERNYX</span>
+            <span className="nav-logo-sparkle" aria-hidden="true">✦</span>
           </Link>
 
           <div className="nav-icons">
